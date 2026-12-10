@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top Funnel</title>
+<meta name="claude:search" content="Top Funnel is a fresher-friendly, India-focused home for marketers: internships and first jobs with salaries in LPA, 50 free CV templates with fresher versions, a skill check and free YouTube roadmaps in English or Hindi for 10 marketing roles, Indian brand case studies from The Hard Copy, this week's Indian marketing news, a swipeable highlights carousel, and a form to book a mentoring call with Lewin Tikariha. Light, off-white and playful with cobalt, lime and pink.">
+<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE fun but clean: a tidy, friendly toolkit for marketers that smiles at you
+   IDEA a marketing funnel: messy stuff in the top, a sharper you out the bottom; every section is one clear stop on that funnel
+   PICTURE a glossy cobalt funnel swallowing job, CV, skill and people chips and popping out lime stickers; real CV thumbnails below
+   COLOUR warm off-white ground, white cards, soft ink for text only, cobalt for action, lime, pink and sun as pastel section bands
+   TYPE Onest throughout: medium-weight headings with tight tracking, Figtree as fallback
+   LAYOUT mobile first: one column, tinted full-width bands with a clear head per section, bottom tab bar; desktop widens into grids */
+:root{color-scheme:light;--bg:#faf7f2;--surface:#ffffff;--ink:#24222f;--mute:#676473;--line:#ebe4d8;--cob:#3b4cff;--cob-d:#2a37d4;--cob-s:#eef0ff;--lime:#d4f35a;--lime-d:#5f8a00;--lime-s:#f4fadc;--pink:#ff6f9f;--pink-d:#c4245c;--pink-s:#fff0f5;--sun:#ffcf3d;--sun-s:#fff7dc;--dur-1:120ms;--dur-2:220ms;--dur-3:360ms;--ease-out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.22,1,.36,1);--tabh:66px;--hd:Onest,"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--tabh) + 22px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:var(--hd);margin:0;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(38px,10.5vw,72px);line-height:1.04;font-weight:700;letter-spacing:-.04em}
+h2{font-size:clamp(28px,7vw,42px);line-height:1.08;font-weight:700}
+h3{font-family:var(--hd);font-size:18px;line-height:1.25;font-weight:700;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--cob);outline-offset:3px;border-radius:10px}
+.pad{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:56ch}
+.small{font-size:13.5px;color:var(--mute)}
+.nowrap{white-space:nowrap}
+.sr{position:absolute;left:-9999px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgb(250 247 242/.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--hd);font-weight:700;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.dnav{display:none;gap:2px}
+.dnav a{text-decoration:none;font-weight:600;padding:8px 13px;border-radius:999px;color:var(--mute);transition:color var(--dur-2),background-color var(--dur-2)}
+.dnav a:hover{color:var(--ink);background:var(--surface)}
+.dnav a[aria-current=page]{background:var(--cob-s);color:var(--cob)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--cob);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--cob-d);transition:transform var(--dur-1) var(--ease-out),box-shadow var(--dur-1),background-color var(--dur-2)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--cob-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cob-d)}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:0 3px 0 #a9c93a}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn svg{width:18px;height:18px}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* bottom tab bar */
+.tabs{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:var(--tabh);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgb(255 255 255/.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:6px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgb(36 34 47/.1)}
+.tabs a{position:relative;z-index:1;display:grid;place-items:center;gap:1px;align-content:center;text-decoration:none;color:var(--mute);font-size:11px;font-weight:700;border-radius:16px;transition:color var(--dur-2)}
+.tabs a svg{width:22px;height:22px}
+.tabs a[aria-current=page]{color:var(--cob)}
+.tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);background:var(--cob-s);border-radius:16px;transition:transform .45s var(--spring)}
+
+/* bands: every section is a full-width tinted band with its own head */
+.band{padding-block:6px;border-top:0}
+.t-white{background:var(--surface)}
+.t-cob{background:#f4f1ea}
+.t-pink{background:#f4f1ea}
+.t-lime{background:#f4f1ea}
+.t-sun{background:#f4f1ea}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-bottom:22px}
+.shead .ttl{display:flex;gap:14px;align-items:flex-start;flex:1 1 280px}
+.sbadge{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;background:var(--c);color:var(--ci,#fff);transform:rotate(-6deg);box-shadow:0 3px 0 rgb(36 34 47/.12)}
+.sbadge svg{width:24px;height:24px}
+.shead .lede{margin-top:6px;font-size:16px}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--cob);text-decoration:none;min-height:44px}
+.more svg{width:18px;height:18px;transition:transform var(--dur-3) var(--spring)}
+.more:hover svg{transform:translateX(4px)}
+
+.view[hidden]{display:none}
+.pop.in{}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+
+/* hero */
+.hero{padding-top:28px;padding-bottom:36px}
+.hero .lede{margin-top:14px}
+.hero h1 .w{display:inline-block}
+.search{margin-top:20px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;max-width:620px;transition:border-color var(--dur-2),box-shadow var(--dur-2)}
+.search:focus-within{border-color:var(--cob);box-shadow:0 0 0 4px rgb(59 76 255/.14)}
+.search svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.search input{flex:1;border:0;background:none;font:500 16px Onest,Figtree,sans-serif;color:var(--ink);min-height:44px;outline:none}
+.search select{border:0;background:var(--cob-s);color:var(--cob);font:700 14px Onest,Figtree,sans-serif;border-radius:999px;min-height:40px;padding:0 10px;max-width:100px}
+
+/* explore tiles */
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{display:grid;gap:8px;align-content:start;padding:16px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-2)}
+.tile:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tile:active{transform:scale(.97)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:var(--ci,#fff)}
+.tile .ic svg{width:22px;height:22px}
+.tile b{font-family:var(--hd);font-size:18px;line-height:1.2}
+.tile span{font-size:13.5px;color:var(--mute);line-height:1.4}
+
+/* cards shared */
+.card{background:var(--surface);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:4px;margin-inline:calc(-1*max(18px,env(safe-area-inset-left,0px)));padding-inline:max(18px,env(safe-area-inset-left,0px));scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:40px;padding:0 15px;border-radius:999px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);transition:background-color var(--dur-2),color var(--dur-2),transform var(--dur-1),box-shadow var(--dur-2)}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--cob)}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--cob);color:#fff;box-shadow:none}
+.tag{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bg);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
+.tag.lime{background:var(--lime);box-shadow:none}
+.tag.cob{background:var(--cob-s);color:var(--cob);box-shadow:none}
+.tag.pink{background:var(--pink-s);color:var(--pink-d);box-shadow:none}
+.field{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:16px;padding:0 14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--cob),0 0 0 4px rgb(59 76 255/.12)}
+.field svg{width:18px;height:18px;color:var(--mute);flex:none}
+.field input{flex:1;border:0;background:none;min-height:48px;font:500 16px Onest,Figtree,sans-serif;color:var(--ink);outline:none}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.switch input{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background-color var(--dur-2);margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.2);transition:transform var(--dur-3) var(--spring)}
+.switch input:checked{background:var(--cob)}
+.switch input:checked::after{transform:translateX(18px)}
+.empty{padding:28px;text-align:center;color:var(--mute);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+.phead{display:grid;gap:10px}
+.phead .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* jobs */
+.jobs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.job{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;border:0;width:100%;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-2)}
+.job:hover{box-shadow:inset 0 0 0 1.5px var(--cob);transform:translateY(-2px)}
+.job:active{transform:scale(.985)}
+.mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--hd);font-weight:700;font-size:19px;color:#fff;grid-row:span 3}
+.job h3{font-size:17px}
+.job .co{color:var(--mute);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.heart{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;grid-row:span 2;color:var(--mute)}
+.heart svg{width:20px;height:20px}
+.heart[aria-pressed=true]{color:var(--pink)}
+.heart[aria-pressed=true] svg{fill:currentColor}
+@keyframes beat{40%{transform:scale(1.15)}}
+.sal{grid-column:3;justify-self:end;font-weight:700;font-size:14px;white-space:nowrap;align-self:end}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgb(36 34 47/.32);opacity:0;pointer-events:none;transition:opacity var(--dur-3)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:90svh;overflow:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .45s var(--ease-out);box-shadow:0 -10px 40px rgb(36 34 47/.16)}
+.sheet.on{transform:none}
+.sheet:not(.on){visibility:hidden;transition:transform .45s var(--ease-out),visibility 0s .45s}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 16px}
+.sheet .x{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:15px}
+.sheet h2{font-size:30px;margin-top:10px}
+.sheet ul{padding-left:20px;margin:8px 0 0}
+.sheet li{margin-bottom:6px}
+.acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.acts .btn{flex:1 1 150px}
+
+/* CV templates */
+.cvgrid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvc{display:grid;gap:8px;text-align:left;border:0;background:none;padding:0;cursor:pointer}
+.thumb{position:relative;aspect-ratio:794/1123;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 16px rgb(36 34 47/.06);transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-2)}
+.cvc:hover .thumb{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--cob),0 12px 24px rgb(59 76 255/.14)}
+.cvc:active .thumb{transform:scale(.97)}
+.thumb .cv{position:absolute;left:0;top:0;transform:scale(var(--s,.2));transform-origin:0 0;pointer-events:none}
+.cvc b{font-family:var(--hd);font-size:15px;line-height:1.25}
+.cvc .small{font-size:12.5px}
+.cvhrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(18px,env(safe-area-inset-left,0px)));padding:4px max(18px,env(safe-area-inset-left,0px)) 8px}
+.cvhrail::-webkit-scrollbar{display:none}
+.cvhrail .cvc{flex:none;width:150px;scroll-snap-align:start}
+.cvprev{position:relative;width:100%;aspect-ratio:794/1123;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line);background:#fff;margin-top:8px}
+.cvprev .cv{position:absolute;left:0;top:0;transform-origin:0 0}
+.tips{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.tip{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.tip i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pink-s);color:var(--pink-d);font-style:normal;font-family:var(--hd);font-weight:700}
+
+/* roadmaps */
+.rhead{display:grid;gap:14px;padding:20px;border-radius:26px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.rprog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar{height:12px;border-radius:6px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:6px;background:var(--cob);transition:width .7s var(--ease-out)}
+.skills{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.skill .lv{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.skill .lv i{height:6px;border-radius:3px;background:var(--line)}
+.skill .lv i.on{background:var(--c)}
+.road{position:relative;display:grid;gap:22px;padding-left:30px}
+.road::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:4px;border-radius:2px;background:repeating-linear-gradient(var(--cob) 0 10px,transparent 10px 18px)}
+.stage2 h3{display:flex;align-items:center;gap:10px}
+.stage2 h3::before{content:"";position:absolute;left:2px;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.stage2{position:relative;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow var(--dur-2),background-color var(--dur-2)}
+.step.done{background:var(--lime-s);box-shadow:inset 0 0 0 1px #dbe9a8}
+.step input{appearance:none;width:30px;height:30px;border-radius:10px;border:2px solid var(--line);background:var(--bg);margin:0;cursor:pointer;display:grid;place-items:center;transition:background-color var(--dur-2),border-color var(--dur-2)}
+.step input:checked{background:var(--cob);border-color:var(--cob)}
+.step input:checked::after{content:"✓";color:#fff;font-weight:700}
+.step b{display:block;font-size:16px;line-height:1.35}
+.step .why{font-size:14px;color:var(--mute);margin-top:2px}
+.yt{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff1f1;color:#c4151c;font-weight:700;font-size:14px;text-decoration:none;box-shadow:inset 0 0 0 1px #ffd6d6;transition:transform var(--dur-1)}
+.yt:active{transform:scale(.96)}
+.yt svg{width:20px;height:20px}
+
+/* read */
+.feat{display:grid;border-radius:26px;overflow:hidden;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.feat .txt{padding:20px 22px 24px;display:grid;gap:10px}
+.feat h3{font-size:clamp(24px,6vw,34px);line-height:1.1;letter-spacing:-.02em}
+.reads{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.read{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;border-radius:20px;padding:8px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:transform var(--dur-3) var(--spring)}
+.read:hover{transform:translateY(-2px)}
+.read .cover{aspect-ratio:1;border-radius:14px}
+.read h3{font-size:16px}
+.wire ol{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.wire li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.wire li:first-child{border-top:0}
+.wire time{font-weight:700;white-space:nowrap;color:var(--cob)}
+
+/* people */
+.globe{position:relative;aspect-ratio:1;max-height:480px;width:100%;margin:0 auto}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.people{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.person{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--hd);font-weight:700;color:#fff;font-size:18px;position:relative}
+.av .live{position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;background:#7fc300;border:2.5px solid #fff}
+.person .btn[aria-pressed=true]{background:var(--lime);color:var(--ink);box-shadow:0 3px 0 #a9c93a}
+
+/* newsletter + footer */
+.news{display:grid;gap:14px;padding:26px 22px;border-radius:28px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.news>*{position:relative;z-index:1}
+.news form{display:flex;gap:8px;flex-wrap:wrap}
+.news input{flex:1 1 200px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font:500 16px Onest,Figtree,sans-serif}
+.news input:focus{outline:none;border-color:var(--cob)}
+.msg{font-weight:700;min-height:1.4em;flex-basis:100%;font-size:14px}
+footer{background:var(--surface);border-top:1px solid var(--line);padding-block:34px}
+footer .grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+footer .brand{grid-column:1/-1}
+footer h3{font-size:14px;color:var(--mute);margin-bottom:8px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cob)}
+footer .fine{margin-top:26px;font-size:13px;color:var(--mute)}
+
+/* toast + confetti */
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(var(--tabh) + 26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity var(--dur-2),transform var(--dur-3) var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;z-index:60;width:9px;height:9px;pointer-events:none;border-radius:2px}
+
+/* ---------- CV template styles (A4 at 794px) ---------- */
+.cv{width:794px;height:1123px;background:#fff;color:#22202e;font:13px/1.5 Onest,Figtree,Arial,sans-serif;overflow:hidden;position:relative;--a:#3b4cff}
+.cv h4{font-family:Onest,Arial,sans-serif;font-size:15px;margin:0 0 8px;color:var(--a)}
+.cv .nm{font-family:Onest,Arial,sans-serif;font-weight:700;font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.cv .rl{font-size:17px;font-weight:600;margin-top:4px}
+.cv .ct{font-size:12.5px;color:#676473;margin-top:8px}
+.cv .sec{margin-top:22px}
+.cv .job2{margin-bottom:14px}
+.cv .job2 .h{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.cv .job2 .h span:last-child{color:#676473;font-weight:500;white-space:nowrap}
+.cv .job2 .c{color:var(--a);font-weight:600;font-size:12.5px}
+.cv ul{margin:6px 0 0;padding-left:18px}
+.cv li{margin-bottom:3px}
+.cv .chips2{display:flex;flex-wrap:wrap;gap:6px}
+.cv .chips2 span{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--a) 12%,#fff);color:#22202e}
+.cv-classic{padding:56px 64px}
+.cv-classic header{text-align:center;padding-bottom:18px;border-bottom:2px solid var(--a)}
+.cv-classic h4{color:#22202e;border-bottom:1px solid #e5e5e5;padding-bottom:4px}
+.cv-modern{display:grid;grid-template-columns:250px 1fr}
+.cv-modern aside{background:color-mix(in srgb,var(--a) 10%,#fff);padding:48px 28px;height:1123px}
+.cv-modern main{padding:48px 40px}
+.cv-modern .nm{font-size:34px}
+.cv-bold header{background:var(--a);color:#fff;padding:52px 60px 36px}
+.cv-bold header .ct{color:rgb(255 255 255/.85)}
+.cv-bold .body{padding:10px 60px 40px;display:grid;grid-template-columns:1fr 220px;gap:36px}
+.cv-minimal{padding:72px 80px}
+.cv-minimal .nm{font-weight:600;font-size:36px;color:var(--a)}
+.cv-minimal h4{color:#676473;font-weight:600;font-size:13px}
+.cv-minimal .sec{border-top:1px solid #eee;padding-top:16px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+.cv-creative{padding:56px 56px}
+.cv-creative::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--a);opacity:.9}
+.cv-creative::after{content:"";position:absolute;right:120px;top:110px;width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,var(--a) 30%,#fff)}
+.cv-creative header{position:relative;z-index:1;max-width:460px}
+.cv-creative .cols{display:grid;grid-template-columns:1fr 230px;gap:34px}
+.cv-creative h4{display:inline-block;background:color-mix(in srgb,var(--a) 14%,#fff);padding:3px 10px;border-radius:8px;color:#22202e}
+
+/* ---------- v12: India, freshers, booking, skills, cases, news ---------- */
+[hidden]{display:none!important}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.bform{display:grid;gap:18px;margin-top:18px}
+.bform fieldset{border:0;margin:0;padding:0;min-width:0}
+.bform legend{font-weight:700;margin-bottom:10px;padding:0}
+.bform label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.bform input,.bform textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font:500 16px Onest,Figtree,sans-serif;color:var(--ink);resize:vertical}
+.bform input:focus,.bform textarea:focus{outline:none;border-color:var(--cob);box-shadow:0 0 0 4px rgb(59 76 255/.12)}
+.lt{background:linear-gradient(135deg,var(--cob),var(--pink-d))}
+.mentor-h{display:flex;gap:14px;align-items:center;margin-top:8px;padding-right:44px}
+.mentor-h .av{flex:none}
+.mcard{display:grid;gap:20px;padding:26px 22px;border-radius:28px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.mcard>*{position:relative;z-index:1}
+.mcard .av.big{width:88px;height:88px;font-size:32px}
+.mcard h2{margin-top:10px}
+.ticks{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:center;font-weight:600}
+.ticks li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.mrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.path li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.path .n{width:44px;height:44px;border-radius:14px;background:var(--cob-s);color:var(--cob);display:grid;place-items:center;font:700 20px var(--hd);transform:none}
+.path p{font-size:14.5px;color:var(--mute);margin-top:2px;line-height:1.45}
+.path .more{min-height:38px;font-size:14.5px}
+.faq{display:grid;gap:8px;margin-top:24px}
+.faq h3{margin-bottom:4px}
+.faq details{background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 24px var(--hd);color:var(--cob);flex:none;transition:transform var(--dur-3) var(--spring)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:16px;color:var(--mute)}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
+.seg button{min-height:38px;border:0;border-radius:10px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:700 12.5px Onest,Figtree,sans-serif;color:var(--mute);cursor:pointer;transition:background-color var(--dur-2),color var(--dur-2),transform var(--dur-1)}
+.seg button:active{transform:scale(.94)}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff;box-shadow:none}
+.skill .desc{grid-column:1/-1;font-size:13.5px;color:var(--mute);line-height:1.4}
+.ready{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--cob-s)}
+.ready svg{width:78px;height:78px;display:block}
+.ready b{font-family:var(--hd);font-size:18px}
+.proj{padding:16px;border-radius:18px;background:var(--lime-s);box-shadow:inset 0 0 0 1px #dbe9a8}
+.proj b{font-family:var(--hd)}
+.yt.hi{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);margin-left:6px}
+.ytrow{display:flex;flex-wrap:wrap;gap:0 0}
+.cases{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.case{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:8px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-2)}
+.case:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--cob)}
+.case:active{transform:scale(.98)}
+.case .cover{aspect-ratio:1;border-radius:16px;align-self:start}
+.ini{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:15px;background:#fff;display:grid;place-items:center;font:700 23px var(--hd);color:var(--ink);box-shadow:0 3px 0 rgb(36 34 47/.15)}
+.case .txt{display:grid;gap:5px;align-content:start;padding:4px 6px 6px 0}
+.case p{font-size:14px;color:var(--mute);line-height:1.45}
+.case .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:2px}
+.ext{font-weight:700;color:var(--cob);font-size:13.5px;white-space:nowrap}
+.newsl{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.ni{display:grid;gap:6px;align-content:start;padding:16px 18px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:transform var(--dur-3) var(--spring),box-shadow var(--dur-2)}
+.ni:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--cob)}
+.ni h3{font-size:16.5px}
+.ni .src{font-size:13px;font-weight:700;color:var(--cob)}
+.ni .tag{justify-self:start}
+.xrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.xchip{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.xchip b{font:700 15px var(--hd)}
+.note{font-size:13.5px;color:var(--mute);margin-bottom:14px;max-width:64ch}
+.bk{padding:16px 18px;display:grid;gap:6px}
+.bk-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bk select{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:700 14px Onest,Figtree,sans-serif;padding:0 8px;color:var(--ink)}
+.bk .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.ptag{margin-top:6px}
+.musts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+
+/* clean pass + logo + slider */
+.sbadge{background:#fff;color:var(--cob);box-shadow:inset 0 0 0 1px var(--line)}
+.ann{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:6px 16px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;text-align:center}
+.ann .tag{background:var(--lime);color:var(--ink);box-shadow:none;font-size:11.5px}
+.ann svg{width:16px;height:16px;transition:transform var(--dur-3) var(--ease-out)}
+.ann:hover svg{transform:translateX(3px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:34px}
+.stats div{padding:16px 0;border-top:1px solid var(--line)}
+.stats b{display:block;font:700 clamp(30px,8vw,42px)/1 var(--hd);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.logos{margin-top:26px;display:grid;gap:12px}
+.logos .small{font-weight:600}
+.mq{overflow:visible}
+.mqt{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px}
+.lg{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#8f8a80}
+.lg i{width:18px;height:18px;background:currentColor;flex:none}
+.lg0{font:700 20px var(--hd);letter-spacing:-.04em}.lg0 i{border-radius:50%}
+.lg1{font:italic 700 21px Georgia,serif}.lg1 i{display:none}
+.lg2{font:700 14px var(--hd);letter-spacing:.2em;text-transform:uppercase}.lg2 i{border-radius:4px;transform:rotate(45deg) scale(.8)}
+.lg3{font:600 20px Onest,Figtree,sans-serif;letter-spacing:-.02em;text-transform:lowercase}.lg3 i{border-radius:5px 50% 50% 50%}
+.stage{position:relative;margin-top:26px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 70px -40px rgb(36 34 47/.22);padding:18px;overflow:hidden;display:grid;gap:16px}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#e4ded2 1px,transparent 1.3px);background-size:18px 18px;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%);pointer-events:none}
+.stage>*{position:relative}
+.fhead{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.fhead .fm{margin-left:auto;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;white-space:nowrap}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--cob);flex:none}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgb(31 167 116/.45)}70%,100%{box-shadow:0 0 0 8px rgb(31 167 116/0)}}
+.fwrap{display:grid;gap:14px;justify-items:center;padding-block:2px}
+.fwrap canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.frow{position:relative;z-index:1;width:var(--w);height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.frow i{font-style:normal;color:var(--mute);font-weight:600;font-size:12px;margin-left:7px}
+.frow b{font:700 18px var(--hd);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.frow.last{color:#fff}
+.frow.last i{color:rgb(255 255 255/.8)}
+.ftoast{height:62px}
+.tcard{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 30px -16px rgb(36 34 47/.3)}
+.tcard .tm{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 15px var(--hd);flex:none}
+.tcard b{display:block;font-size:14px;line-height:1.3}
+.tcard span{font-size:12.5px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .tt{margin-left:auto;font-size:12px;color:var(--mute);flex:none;padding-left:6px}
+.ripple{position:fixed;z-index:60;border-radius:999px;border:2px solid var(--cob);pointer-events:none}
+.sbadge{width:40px;height:40px;border-radius:12px;transform:none;box-shadow:none}
+.sbadge svg{width:20px;height:20px}
+.shead{margin-bottom:26px}
+.shead h2{font-size:clamp(26px,6.4vw,38px)}
+.logo{gap:8px;font-size:21px;letter-spacing:-.035em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--cob);font-weight:700}
+.logo .drop{transform-box:fill-box;transform-origin:center}
+@keyframes drip{40%{transform:translateY(3px) scale(1.2,.8)}}
+.slider{margin-inline:calc(-1*max(18px,env(safe-area-inset-left,0px)))}
+.strack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(18px,env(safe-area-inset-left,0px)) 12px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px));outline-offset:-3px}
+.strack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 86%;scroll-snap-align:center;display:grid;gap:22px;align-content:space-between;min-height:340px;padding:26px 24px;border-radius:28px;background:var(--sc);color:var(--sf);position:relative;overflow:hidden;transition:transform .55s var(--spring),opacity .4s}
+.slide:not(.on){transform:scale(.95);opacity:.7}
+.slide>*{position:relative;z-index:1}
+.sk b{display:block;font:700 clamp(64px,17vw,104px)/1 var(--hd);letter-spacing:-.05em}
+.sk span{display:block;font-weight:700;margin-top:10px;opacity:.85}
+.slide h3{font-size:clamp(23px,5.8vw,32px);line-height:1.1;letter-spacing:-.02em}
+.slide p{margin-top:8px;opacity:.88;max-width:40ch}
+.slide .btn{margin-top:18px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(36 34 47/.08),0 3px 0 rgb(36 34 47/.12)}
+.snav{display:flex;gap:8px}
+.sbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:transform var(--dur-1),box-shadow var(--dur-2)}
+.sbtn:hover{box-shadow:inset 0 0 0 1.5px var(--cob)}
+.sbtn:active{transform:scale(.9)}
+.sbtn svg{width:20px;height:20px}
+.sdots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.sdots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sdots button::before{content:"";width:9px;height:9px;border-radius:5px;background:var(--line);transition:width .45s var(--spring),background-color .3s}
+.sdots button[aria-selected=true]::before{width:26px;background:var(--cob)}
+
+/* v14: dcluttr-inspired calm */
+:root{--bg:#f6f5f2;--ink:#0d0d12;--line:#e7e4dd}
+html,body{background:var(--bg)}
+.top{background:rgb(246 245 242/.88)}
+h1,h2{font-weight:500;letter-spacing:-.045em}
+h1{font-size:clamp(40px,10.5vw,76px);line-height:1.04}
+h1 em{font-style:normal;color:var(--cob)}
+h2{font-size:clamp(30px,7.4vw,50px);line-height:1.08}
+h3{font-weight:700;letter-spacing:-.015em}
+.lede{color:#6b6a72}
+.band{background:transparent}
+.band>.wrap{background:#fff;border-radius:28px;padding:44px 20px}
+.band.phero>.wrap{background:none;padding:30px 2px 10px;text-align:center}
+.band.phero .phead{justify-items:center}
+.band.phero .phead .row,.band.phero .musts{justify-content:center}
+.band.phero .lede{margin-inline:auto}
+.band.dark>.wrap{background:var(--ink);color:#fff}
+.dark .mcard{background:none;box-shadow:none;padding:0;color:#fff}
+.dark .lede,.dark .small{color:#a9a8b3}
+.dark .ticks li::before{color:var(--ink)}
+.dark .btn{background:#fff;color:var(--ink)}
+.dark .btn:hover{background:#ececf0}
+.shead{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:34px}
+.shead .ttl{flex-direction:column;align-items:center;flex:none}
+.shead .lede{margin-inline:auto;margin-top:12px}
+.sbadge{display:none}
+.more{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9c6be;min-height:40px}
+.more:hover{text-decoration-color:var(--ink)}
+.btn{background:var(--ink);border-radius:12px;box-shadow:none;font-weight:600}
+.btn:hover{background:#26252e;transform:none;box-shadow:none}
+.btn:active{transform:scale(.98);box-shadow:none}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #dedbd3}
+.btn.soft:hover{background:#faf9f7}
+.btn.big{min-height:54px;padding:0 26px;font-size:16px}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{padding-top:10px}
+.hero>.wrap{text-align:center;padding-top:52px}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--bg);font-size:13.5px;font-weight:600;color:#55545c;margin-bottom:22px}
+.hero h1{max-width:14ch;margin-inline:auto}
+.hero .lede{margin:18px auto 0;max-width:46ch}
+.hcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.hcta .btn{flex:1 1 240px;max-width:300px}
+.hero .stage{max-width:620px;margin:44px auto 0;text-align:left;box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgb(13 13 18/.25)}
+.stage::before{display:none}
+.frow{background:var(--fb);border-radius:14px;box-shadow:inset 0 0 0 1px rgb(59 76 255/.1)}
+.livedot{background:var(--cob)}
+.tcard{position:relative;inset:auto}
+.hero .stats{text-align:center;margin-top:44px}
+.hero .stats b{font-weight:500;letter-spacing:-.05em}
+.logos{justify-items:center;text-align:center;margin-top:30px}
+.mqt{justify-content:center}
+.job,.case,.ni,.person,.skill,.tip,.path li,.read,.empty,.card,.rhead,.step{box-shadow:inset 0 0 0 1px var(--line)}
+.path li,.ni,.case,.job,.person,.tip{background:#fff}
+.faq details{box-shadow:inset 0 0 0 1px var(--line)}
+
+.tag.lime,.dark .tag.lime{color:var(--ink)}
+.frow i{color:#3d4380}
+/* v15 motion: few, deliberate, one-shot */
+:root{--ease-expo:cubic-bezier(.16,1,.3,1)}
+.rv{opacity:0}
+.top{transition:box-shadow .5s var(--ease-expo),background-color .5s var(--ease-expo)}
+.top.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgb(13 13 18/.18);background:rgb(246 245 242/.8);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+.btn{transition:background-color .3s var(--ease-expo),transform .25s var(--ease-expo),box-shadow .3s var(--ease-expo)}
+.btn svg{transition:transform .45s var(--ease-expo)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.job,.case,.tile,.person,.ni,.tip,.path li{transition:transform .5s var(--ease-expo),box-shadow .5s var(--ease-expo)}
+.job:hover,.case:hover,.tile:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 24px 40px -28px rgb(13 13 18/.28)}
+.cvc .thumb{transition:transform .6s var(--ease-expo),box-shadow .6s var(--ease-expo)}
+.cvc:hover .thumb{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 28px 44px -26px rgb(13 13 18/.32)}
+.hero .stage{transition:transform .8s var(--ease-expo),box-shadow .8s var(--ease-expo)}
+.hero .stage:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 44px 80px -40px rgb(13 13 18/.32)}
+.frow{will-change:clip-path}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1}.job:hover,.case:hover,.tile:hover,.cvc:hover .thumb,.hero .stage:hover{transform:none}}
+
+/* v16: continuous, quiet */
+.hero>.wrap{position:relative;overflow:hidden;isolation:isolate}
+.glow{position:absolute;left:50%;top:46%;width:min(1100px,160%);height:720px;transform:translateX(-50%);z-index:-1;pointer-events:none;filter:blur(70px);opacity:1}
+.glow i{position:absolute;border-radius:50%;width:46%;height:56%}
+.glow i:nth-child(1){left:8%;top:18%;background:#c9d0ff;animation:g1 18s ease-in-out infinite alternate}
+.glow i:nth-child(2){right:6%;top:10%;background:#e7f6b0;animation:g2 22s ease-in-out infinite alternate}
+.glow i:nth-child(3){left:30%;top:42%;background:#ffd9e6;opacity:.7;animation:g3 26s ease-in-out infinite alternate}
+@keyframes g1{to{transform:translate(18%,12%) scale(1.15)}}
+@keyframes g2{to{transform:translate(-16%,18%) scale(.9)}}
+@keyframes g3{to{transform:translate(10%,-16%) scale(1.2)}}
+.ftoast{position:relative;height:64px}
+.ftoast .tcard{position:absolute;inset:0;overflow:hidden}
+.tbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--cob);opacity:.5;transform-origin:left;transform:scaleX(0)}
+.frow.last{overflow:hidden}
+.frow.last::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.35) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 4.8s cubic-bezier(.16,1,.3,1) 2.6s infinite}
+@keyframes sheen{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.mq{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mqt{flex-wrap:nowrap;width:max-content;gap:48px;justify-content:flex-start;animation:mq 50s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.glow i,.frow.last::after,.mqt{animation:none}.mqt{flex-wrap:wrap;width:auto;justify-content:center}}
+
+/* tablet and up */
+@media(min-width:700px){
+.pad{padding-inline:max(32px,env(safe-area-inset-left,0px))}
+.rail{margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible}
+.band{padding-block:8px}
+.jobs,.people,.tips,.cases,.newsl,.path{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet{left:50%;right:auto;width:min(640px,92vw);bottom:24px;border-radius:28px;transform:translate(-50%,calc(100% + 80px))}
+.sheet.on{transform:translate(-50%,0)}
+.news{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:36px}
+.mcard{grid-template-columns:110px minmax(0,1fr);padding:36px;align-items:start}
+.mcard .av.big{width:110px;height:110px;font-size:38px}
+footer .grid{grid-template-columns:2fr repeat(3,minmax(0,1fr))}
+footer .brand{grid-column:auto}
+.cvhrail .cvc{width:180px}
+.band>.wrap{padding:64px 44px}
+.band.phero>.wrap{padding:44px 0 14px}
+.slider{margin-inline:0}
+.strack{padding-inline:0;scroll-padding-inline:0}
+.slide{flex-basis:72%;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:36px;min-height:300px;padding:36px}
+}
+/* desktop */
+@media(min-width:980px){
+:root{--tabh:0px}
+body{padding-bottom:0}
+.tabs{display:none}
+.dnav{display:flex}
+.band{padding-block:8px}
+.hero .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px}
+.stage{margin-top:0}
+.jobs,.cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cvgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.people{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tips{grid-template-columns:repeat(5,minmax(0,1fr))}
+.path{grid-template-columns:repeat(5,minmax(0,1fr))}
+.path li{grid-template-columns:minmax(0,1fr)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.fgrid .faq{margin-top:0}
+.toast{bottom:28px}
+.slide{flex-basis:62%}
+.band>.wrap{padding:88px 64px}
+.hero>.wrap{padding-top:88px}
+.hero .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<a class="ann" href="#cv"><span class="tag">New</span>Fresher versions of all 50 CV templates are live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<header class="top pad">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span><b>funnel</b></a>
+    <nav class="dnav" aria-label="Main"><a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV templates</a><a href="#learn">Skills</a><a href="#read">Read</a><a href="#people">People</a></nav>
+    <a class="btn sm soft" id="bkbtn" href="#bookings" hidden>Bookings</a>
+    <button class="btn sm" type="button" data-book>Book a call</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<main class="view" id="v-home" data-view="home">
+  <section class="band pad hero">
+    <div class="wrap">
+      <span class="eyebrow">Built for freshers in India</span>
+      <h1 id="hl">Your first marketing job starts <em>here</em>.</h1>
+      <p class="lede">Fresher-friendly jobs, 50 CV templates, free skill roadmaps and real Indian case studies. One clean place to start your career.</p>
+      <div class="hcta"><a class="btn big" href="#jobs" data-lv="Freshers &amp; interns">Find fresher jobs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn soft big" href="#cv">Browse CV templates</a></div>
+      <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="stage" role="img" aria-label="Example job-hunt funnel for a fresher: 240 roles explored, 48 applications, 9 interviews and 2 offers">
+        <div class="fhead"><span class="livedot"></span><span>Example job hunt</span><span class="fm">Last 30 days</span></div>
+        <div class="fwrap">
+          <div class="frow" style="--w:100%;--fb:#f4f5ff"><span>Roles explored</span><b>240</b></div>
+          <div class="frow" style="--w:80%;--fb:#e8ebff"><span>Applied<i>20%</i></span><b>48</b></div>
+          <div class="frow" style="--w:68%;--fb:#d6dbff"><span>Interviews<i>19%</i></span><b>9</b></div>
+          <div class="frow last" style="--w:54%;--fb:#3b4cff"><span>Offers<i>22%</i></span><b>2</b></div>
+        </div>
+        <div class="ftoast" id="ftoast"><div class="tcard"><span class="tm" style="background:#2a37d4">K</span><div style="min-width:0"><b>Offer received</b><span>Associate Product Marketer · Kiraana Cloud</span></div><span class="tt">1h ago</span></div><i class="tbar"></i></div>
+      </div>
+      <div class="stats" id="stats">
+        <div><b>50</b><span>CV templates, each with a fresher version</span></div>
+        <div><b>90</b><span>free video lessons in 10 roadmaps</span></div>
+        <div><b>18</b><span>Indian brand case studies</span></div>
+        <div><b>12</b><span>industry stories this week</span></div>
+      </div>
+      <div class="logos"><span class="small">Hiring on Top Funnel this week</span><div class="mq"><div class="mqt" id="mqt"></div></div></div>
+    </div>
+  </section>
+
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--pink);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 0-5.5 1-8.5z"/></svg></span><div><h2>What's hot this week</h2><p class="lede">Indian marketing news in two minutes. Tap any story for the full read.</p></div></div><a class="more" href="#read" data-rtab="news">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="xrow" id="hx"></div>
+      <div class="newsl" id="hnews"></div>
+    </div>
+  </section>
+
+  <section class="band t-lime pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--lime);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 11.6V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4M21.5 9.5v5"/></svg></span><div><h2>New to marketing? Here's the shortcut.</h2><p class="lede">Five steps from "where do I even start" to your first offer letter. No MBA needed.</p></div></div></div>
+      <ol class="path" id="path"></ol>
+      <div class="faq" id="faq"><h3>Questions freshers ask us</h3></div>
+    </div>
+  </section>
+
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--cob)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg></span><div><h2>Hiring now. Freshers welcome.</h2><p class="lede">Internships and first jobs across India, with the salary right on the card.</p></div></div><a class="more" href="#jobs" data-lv="Freshers &amp; interns">All fresher jobs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="jobs" id="hjobs"></div>
+    </div>
+  </section>
+
+  <section class="band t-cob pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--sun);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span><div><h2>Built for your first move</h2><p class="lede">Swipe through what Top Funnel does best.</p></div></div><div class="snav"><button class="sbtn" type="button" id="sprev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="sbtn" type="button" id="snext" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+      <div class="slider" aria-roledescription="carousel" aria-label="Highlights"><div class="strack" id="strack" tabindex="0" aria-label="Highlights, use arrow keys to move"></div></div>
+      <div class="sdots" id="sdots" role="tablist" aria-label="Choose slide"></div>
+    </div>
+  </section>
+
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3 0 3-6 6-6s3 4 6 4 3-8 4-10"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="6" r="1.8"/></svg></span><div><h2>What each role really needs</h2><p class="lede">Six skills per role, how easy it is to break in, and a free way to learn them.</p></div></div><a class="more" href="#learn">Take the skill check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="rail" id="hroles" role="group" aria-label="Role"></div>
+      <div class="skills" id="hskills" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="band t-pink pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--pink);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/><circle cx="10" cy="8.5" r="1.2"/></svg></span><div><h2>50 CVs that get you shortlisted</h2><p class="lede">Ten roles, five styles and a fresher version of every one. Edit, download, done.</p></div></div><a class="more" href="#cv">Browse all 50 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="cvhrail" id="hcv"></div>
+    </div>
+  </section>
+
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--sun);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><div><h2>Learn from India's best brands</h2><p class="lede">How Licious, Kuku FM, boAt and more actually grew, via The Hard Copy.</p></div></div><a class="more" href="#read" data-rtab="cases">All case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="cases" id="hcases"></div>
+    </div>
+  </section>
+
+  <section class="band dark pad" id="mentor">
+    <div class="wrap">
+      <div class="mcard">
+        <span class="av lt big">LT</span>
+        <div>
+          <span class="tag lime">Freshers welcome</span>
+          <h2>Stuck? Talk to Lewin Tikariha.</h2>
+          <p class="lede" style="margin-top:8px" id="mbio"></p>
+          <ul class="ticks"><li>Your CV, fixed line by line</li><li>Which role suits you, and why</li><li>Mock interview and case-round prep</li></ul>
+          <div class="mrow"><button class="btn" type="button" data-book>Grab a slot</button><span class="small">30 min · video call · times in IST</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band t-white pad">
+    <div class="wrap news">
+      <div><h2>The Sunday Funnel</h2><p class="lede" style="margin-top:8px">Five fresher roles, one case study and one skill. Every Sunday, read in five minutes.</p></div>
+      <form id="nform" novalidate>
+        <label class="sr" for="nemail">Email</label><input id="nemail" type="email" placeholder="you@gmail.com" autocomplete="email">
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="msg" id="nmsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- JOBS -->
+<main class="view" id="v-jobs" data-view="jobs" hidden>
+  <section class="band phero pad">
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Hiring now. Freshers welcome.</h1><p class="lede pop" id="jcount"></p></div>
+  </section>
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div style="display:grid;gap:10px;margin-bottom:16px">
+        <label class="field pop" for="jq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="jq" type="search" placeholder="Search title, company or city" autocomplete="off"></label>
+        <div class="rail pop" id="jlv" role="group" aria-label="Experience"></div>
+        <div class="rail pop" id="jcats" role="group" aria-label="Discipline"></div>
+        <label class="switch pop" for="jremote"><input type="checkbox" id="jremote">Remote only</label>
+      </div>
+      <div class="jobs" id="jlist"></div>
+      <p class="small" style="margin-top:14px">Companies, roles and salaries are sample content. LPA means lakh per annum.</p>
+    </div>
+  </section>
+</main>
+
+<!-- CV TEMPLATES -->
+<main class="view" id="v-cv" data-view="cv" hidden>
+  <section class="band phero pad">
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">50 CVs that get you shortlisted.</h1><p class="lede pop">Ten roles, five styles. The fresher version swaps work history for internships, projects and college roles, so a blank CV never stops you.</p><div class="row pop"><span class="tag pink">Free</span><span class="tag">A4, prints to PDF</span><span class="tag">Easy for hiring software to read</span></div></div>
+  </section>
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div style="display:grid;gap:8px;margin-bottom:18px">
+        <label class="switch pop" for="cvfr"><input type="checkbox" id="cvfr" checked>Fresher version</label>
+        <div class="rail pop" id="cvroles" role="group" aria-label="Role"></div>
+        <div class="rail pop" id="cvstyles" role="group" aria-label="Style"></div>
+        <p class="small pop" id="cvcount"></p>
+      </div>
+      <div class="cvgrid" id="cvgrid"></div>
+    </div>
+  </section>
+  <section class="band t-sun pad">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><span class="sbadge" style="--c:var(--sun);--ci:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/><circle cx="10" cy="8.5" r="1.2"/></svg></span><div><h2>Five rules for a fresher CV</h2><p class="lede">What Indian hiring managers in marketing look for first.</p></div></div><button class="btn soft sm" type="button" data-book>Get my CV reviewed</button></div>
+      <div class="tips" id="tips"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SKILLS + ROADMAPS -->
+<main class="view" id="v-learn" data-view="learn" hidden>
+  <section class="band phero pad">
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Know the skills. Check yours. Learn the rest free.</h1><p class="lede pop">Pick a role, rate yourself on its six skills, and see how close you are to fresher-ready. Then follow a 16-week roadmap of YouTube lessons, in English or Hindi.</p>
+      <div class="pop"><p class="small" style="font-weight:700;margin-top:8px">Every marketer in India needs</p><div class="musts" id="musts"></div></div></div>
+  </section>
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="rail pop" id="lroles" role="group" aria-label="Role" style="margin-bottom:18px"></div>
+      <div class="lgrid">
+        <div id="lside"></div>
+        <div id="lroad"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- READ -->
+<main class="view" id="v-read" data-view="read" hidden>
+  <section class="band phero pad">
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Learn from India's best brands.</h1><p class="lede pop">Real case studies on how Indian brands grew, plus the week's industry news in two minutes.</p></div>
+  </section>
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="rail pop" id="rtabs" role="group" aria-label="Show" style="margin-bottom:16px"></div>
+      <div id="pcases">
+        <div class="rail" id="rcats" role="group" aria-label="Industry" style="margin-bottom:14px"></div>
+        <div class="cases" id="rcases"></div>
+        <p class="small" style="margin-top:14px">Case studies by <a href="https://thehardcopy.co/" target="_blank" rel="noopener">The Hard Copy</a>. The one-line summaries are ours; each card opens the full story on their site.</p>
+      </div>
+      <div id="pnews" hidden>
+        <p class="note">We can't pull posts from X directly, so these are this week's headlines from Indian trade media (updated 10 Dec 2026). For the live conversation, open a search on X:</p>
+        <div class="xrow" id="rx"></div>
+        <div class="newsl" id="rnews"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PEOPLE -->
+<main class="view" id="v-people" data-view="people" hidden>
+  <section class="band phero pad">
+    <div class="wrap pgrid">
+      <div class="phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Marketers across India.</h1><p class="lede pop">Meet people who do what you do, from Guwahati to Kochi. Many are happy to help freshers find their feet.</p></div>
+      <div class="globe pop"><canvas id="globe" role="img" aria-label="A dotted globe turned towards India, with glowing points in Indian cities where marketers are"></canvas></div>
+    </div>
+  </section>
+  <section class="band t-white pad">
+    <div class="wrap">
+      <div class="rail pop" id="pcats" role="group" aria-label="Filter" style="margin-bottom:16px"></div>
+      <div class="people" id="plist"></div>
+      <p class="small" style="margin-top:14px">People on this page are sample profiles.</p>
+    </div>
+  </section>
+</main>
+
+<!-- BOOKINGS (owner only) -->
+<main class="view" id="v-bookings" data-view="bookings" hidden>
+  <section class="band phero pad">
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(32px,8vw,52px)">Call requests</h1><p class="lede pop" id="bkintro">Only you, the owner, can see this list.</p><div class="row pop"><button class="btn sm soft" id="bkcsv" type="button">Download CSV</button></div></div>
+  </section>
+  <section class="band t-white pad"><div class="wrap"><div class="newsl" id="bklist"><div class="empty">Loading requests…</div></div></div></section>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <div class="grid">
+      <div class="brand"><a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span><b>funnel</b></a><p class="small" style="margin-top:8px;max-width:36ch">India's tidy home for marketers, from first internship onwards: jobs, CVs, skills, stories and people.</p></div>
+      <div><h3>Platform</h3><ul><li><a href="#jobs">Jobs</a></li><li><a href="#cv">CV templates</a></li><li><a href="#learn">Skills and roadmaps</a></li><li><a href="#read">Case studies and news</a></li><li><a href="#people">People</a></li></ul></div>
+      <div><h3>Freshers</h3><ul><li><a href="#jobs" data-lv="Freshers &amp; interns">Internships</a></li><li><a href="#cv">Fresher CVs</a></li><li><a href="#learn">Skill check</a></li></ul></div>
+      <div><h3>Talk to us</h3><ul><li><a href="#mentor" data-book>Book a call with Lewin</a></li></ul></div>
+    </div>
+    <p class="fine">© 2026 Top Funnel · v16. A concept site: jobs, companies, profiles and CV content are sample content. Case studies link to The Hard Copy and news links to its publishers; summaries are our own. YouTube buttons open a YouTube search.</p>
+  </div>
+</footer>
+
+<nav class="tabs" aria-label="Main">
+  <span class="ind" id="ind"></span>
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+  <a href="#jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg><span>Jobs</span></a>
+  <a href="#cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/><circle cx="10" cy="8.5" r="1.2"/></svg><span>CVs</span></a>
+  <a href="#learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3 0 3-6 6-6s3 4 6 4 3-8 4-10"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="6" r="1.8"/></svg><span>Skills</span></a>
+  <a href="#read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>Read</span></a>
+  <a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.6 4.5 5.3"/></svg><span>People</span></a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" tabindex="-1"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k,d){try{const v=localStorage.getItem("tf-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("tf-"+k,JSON.stringify(v))}catch(e){}}};
+const use=n=>{try{return window.claude&&window.claude.use?Promise.race([window.claude.use(n),new Promise(r=>setTimeout(()=>r(null),10000))]).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
+const YT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff0000"/><path d="m10 9 5.5 3-5.5 3z" fill="#fff"/></svg>';
+
+/* ---------- data (sample unless linked) ---------- */
+const JOBS=[
+ {id:"j1",t:"Marketing Intern",c:"Kulfi Commerce",l:"Bengaluru",r:false,s:"₹25k/month",k:"Growth",lv:"Internship",col:"#3b4cff",d:"1d"},
+ {id:"j2",t:"Social Media Executive",c:"Rangoli Beauty",l:"Mumbai",r:false,s:"₹3.6–4.8 LPA",k:"Content",lv:"Fresher",col:"#ff6f9f",d:"5h"},
+ {id:"j3",t:"SEO Trainee",c:"Monsoon Media",l:"Remote, India",r:true,s:"₹3–4 LPA",k:"Performance",lv:"Fresher",col:"#c79a00",d:"2d"},
+ {id:"j4",t:"Content Writer (Hindi & English)",c:"Tiffin Box",l:"Remote, India",r:true,s:"₹3.5–5 LPA",k:"Content",lv:"Fresher",col:"#a3401c",d:"12h"},
+ {id:"j5",t:"Brand Marketing Intern",c:"Saffron Studio",l:"Delhi NCR",r:false,s:"₹20k/month",k:"Brand",lv:"Internship",col:"#0b7a8a",d:"6h"},
+ {id:"j6",t:"CRM Executive",c:"Bharat Bazaar",l:"Hyderabad",r:false,s:"₹4.5–6 LPA",k:"Growth",lv:"Fresher",col:"#7a3cff",d:"3d"},
+ {id:"j7",t:"Associate Product Marketer",c:"Kiraana Cloud",l:"Bengaluru",r:false,s:"₹8–12 LPA",k:"Product",lv:"Fresher",col:"#2a37d4",d:"5d"},
+ {id:"j8",t:"Performance Marketing Associate",c:"Paisa Pal",l:"Gurugram",r:false,s:"₹6–9 LPA",k:"Performance",lv:"1–3 yrs",col:"#0f9b6c",d:"3d"},
+ {id:"j9",t:"Growth Analyst",c:"Masala Mobility",l:"Pune",r:false,s:"₹7–10 LPA",k:"Growth",lv:"1–3 yrs",col:"#7a3cff",d:"2d"},
+ {id:"j10",t:"Community Manager",c:"Chai Circle",l:"Remote, India",r:true,s:"₹6–8 LPA",k:"Content",lv:"1–3 yrs",col:"#a3401c",d:"1w"},
+ {id:"j11",t:"Brand Manager",c:"Desi Threads",l:"Mumbai",r:false,s:"₹18–24 LPA",k:"Brand",lv:"3+ yrs",col:"#e0662f",d:"1d"},
+ {id:"j12",t:"Product Marketing Manager",c:"Kiraana Cloud",l:"Bengaluru",r:false,s:"₹22–30 LPA",k:"Product",lv:"3+ yrs",col:"#2a37d4",d:"4d"}
+];
+const isFresh=j=>j.lv==="Internship"||j.lv==="Fresher";
+const DUTY={Growth:["Help run the acquisition and activation funnel","Set up experiments and share what you learn every week","Work with product on onboarding, offers and WhatsApp nudges"],Brand:["Keep the brand voice sharp across every touchpoint","Brief and manage creative partners","Help plan launches and festive campaigns"],Content:["Write and edit across blog, social and newsletter","Grow an audience on the channels that matter","Turn customer stories into content people share"],Performance:["Run paid and search campaigns with care","Build clean reports the team actually reads","Test creatives and landing pages relentlessly"],Product:["Position new features and write the launch story","Equip sales with crisp messaging","Talk to customers every week"]};
+/* roles. sk: [skill, tier 1 core/2 useful/3 bonus, what it means]. road: [stage, title, why, youtube search] */
+const ROLES=[
+ {id:"growth",n:"Growth Marketer",ar:"growth marketing",col:"#3b4cff",en:"Good with an internship",sum:"Growth marketer who turns experiments into revenue. Five years scaling acquisition and activation for consumer and fintech apps.",
+  sk:[["Experimentation and A/B testing",1,"Design fair tests and read the results"],["Funnel analytics",1,"Find where users drop off and why"],["SQL",1,"Pull your own data without waiting on anyone"],["Lifecycle marketing",2,"Bring users back with email, push and WhatsApp"],["Paid acquisition",2,"Buy users profitably on Google and Meta"],["Product sense",3,"Spot what makes a product click"]],
+  tools:["GA4","Mixpanel","MoEngage","Google Sheets","Looker Studio"],
+  exp:[["Growth Marketing Manager","Kulfi Commerce","2022 – now",["Ran 60+ experiments a year across onboarding and pricing","Lifted trial-to-paid conversion from 9% to 14%","Built the weekly growth dashboard used by the founders"]],["Growth Marketer","Paisa Pal","2019 – 2022",["Launched a referral programme that drove 18% of new users","Cut blended acquisition cost by 22% through channel mix changes","Partnered with product on activation emails and WhatsApp nudges"]]],
+  fi:["Growth Marketing Intern","Kulfi Commerce","May – Jul 2025",["Ran 6 A/B tests on signup emails; the best lifted open rate 18%","Built a weekly funnel report in Google Sheets"]],pj:["Signup flow teardown","Audited 3 Indian fintech apps' onboarding and proposed 9 tests"],proj:"Audit an Indian app's signup flow and suggest three A/B tests in a one-page doc.",
+  road:[[0,"Learn the AARRR funnel","The map every growth team uses.","AARRR pirate metrics explained"],[0,"Google Analytics 4 basics","Read your own numbers.","GA4 tutorial for beginners"],[0,"A/B testing fundamentals","How to run a fair test.","A/B testing explained for marketers"],[1,"SQL for marketers","Pull data without waiting on anyone.","SQL for marketers beginner course"],[1,"Build a growth model","See which lever moves revenue.","growth model spreadsheet tutorial"],[1,"Activation and onboarding","Where most users quietly leave.","user onboarding activation strategy"],[2,"Prioritise with ICE scoring","Pick the experiments worth running.","ICE score growth experiments prioritization"],[2,"Retention and cohort analysis","Growth that sticks.","cohort analysis retention tutorial"],[2,"Pricing experiments","The fastest revenue lever.","pricing strategy experiments startups"]]},
+ {id:"performance",n:"Performance Marketer",ar:"performance marketing",col:"#0f9b6c",en:"Good with an internship",sum:"Performance marketer managing crore-scale budgets across search and social, with a sharp eye on return on ad spend.",
+  sk:[["Google Ads",1,"Search, YouTube and Performance Max campaigns"],["Meta Ads",1,"Facebook and Instagram campaigns that convert"],["Creative testing",1,"Ship many ad variants and keep the winners"],["Attribution",2,"Know which channel really drove the sale"],["Landing page optimisation",2,"Turn more clicks into leads"],["Scripts and automation",3,"Automate bids, reports and alerts"]],
+  tools:["Google Ads","Meta Ads Manager","GA4","Looker Studio","Google Sheets"],
+  exp:[["Senior Performance Marketer","Monsoon Media","2021 – now",["Managed ₹18 crore annual spend across Google and Meta","Improved ROAS from 2.1x to 3.4x in 12 months","Built a creative testing system shipping 40 ads a month"]],["Paid Media Executive","Bharat Bazaar","2018 – 2021",["Ran search campaigns across 6 states in 4 languages","Cut cost per lead by 31% with landing page tests","Automated reporting, saving 6 hours a week"]]],
+  fi:["Digital Marketing Intern","Paisa Pal","Jan – Apr 2025",["Managed ₹2 lakh of Meta Ads budget with a mentor","Cut cost per lead 21% by testing 12 creatives"]],pj:["Local ad test","Ran ₹1,000 of Instagram ads for a Pune café; 46 table bookings"],proj:"Run a ₹1,000 Instagram ad for a local shop and report clicks, cost per click and leads.",
+  road:[[0,"Google Ads search campaigns from scratch","The backbone of paid search.","Google Ads tutorial for beginners"],[0,"Meta Ads Manager walkthrough","Where most paid social happens.","Facebook ads manager tutorial for beginners"],[0,"CPC, CPA and ROAS explained","The numbers you'll live by.","ROAS CPA CPC explained"],[1,"Creative testing for paid social","Creative is the new targeting.","creative testing framework meta ads"],[1,"Conversion tracking with GA4","No tracking, no optimisation.","conversion tracking google ads GA4 setup"],[1,"Landing page optimisation","Half the result happens after the click.","landing page optimization conversion rate"],[2,"Attribution models","Know what really drove the sale.","marketing attribution models explained"],[2,"Performance Max strategy","Make the black box work for you.","performance max campaign strategy"],[2,"Google Ads scripts","Automate the boring bits.","google ads scripts automation tutorial"]]},
+ {id:"seo",n:"SEO Specialist",ar:"SEO",col:"#c79a00",en:"Great first role",sum:"SEO specialist who grows organic traffic with technical fixes, sharp content in English and Hindi, and earned links.",
+  sk:[["Keyword research",1,"Find what people search, and how often"],["Technical SEO",1,"Speed, crawling, indexing and site structure"],["On-page optimisation",1,"Titles, headings and internal links"],["Content strategy",2,"Plan topics that win search"],["Link building",2,"Earn mentions from other sites"],["Python for SEO",3,"Automate audits at scale"]],
+  tools:["Google Search Console","Ahrefs","Semrush","Screaming Frog","GA4"],
+  exp:[["SEO Lead","Tiffin Box","2021 – now",["Grew organic sessions from 80k to 4.1 lakh a month","Led a site migration with no traffic loss","Built Hindi and English topic clusters across 300 articles"]],["SEO Executive","Saffron Studio","2019 – 2021",["Fixed crawl issues on 12k pages","Earned 140 referring domains through digital PR","Doubled non-brand clicks in nine months"]]],
+  fi:["SEO Intern","Monsoon Media","Jun – Aug 2025",["Rewrote meta titles on 300 pages","Researched 500 keywords for a Hindi content hub"]],pj:["Site audit","Audited a Jaipur hotel's website and doubled its indexed pages"],proj:"Audit a local business website with free tools and write up the five fixes that matter most.",
+  road:[[0,"How search engines work","Crawl, index, rank.","how google search works SEO basics"],[0,"Keyword research for beginners","Find what people actually search.","keyword research tutorial for beginners"],[0,"On-page SEO checklist","Quick wins on every page.","on-page SEO tutorial"],[1,"Technical SEO audit","Fix what stops Google reading you.","technical SEO audit tutorial"],[1,"Google Search Console deep dive","Your free window into Google.","google search console tutorial"],[1,"Content briefs and topic clusters","Own a topic, not a keyword.","topic clusters SEO content strategy"],[2,"Link building and digital PR","Earn authority.","link building strategies digital PR"],[2,"Site migrations","Move without losing traffic.","SEO site migration checklist"],[2,"Python for SEO","Automate audits at scale.","python for SEO beginners"]]},
+ {id:"content",n:"Content Marketer",ar:"content marketing",col:"#ff6f9f",en:"Great first role",sum:"Content marketer who builds audiences with stories people want to share, from blog to newsletter to YouTube.",
+  sk:[["Writing and editing",1,"Clear, punchy copy in English and an Indian language"],["Content strategy",1,"Decide what to publish, for whom and why"],["Distribution",1,"Get each piece in front of the right people"],["SEO writing",2,"Write so Google and readers both like it"],["Video scripting",2,"Hooks and stories for Reels and YouTube"],["Content analytics",3,"Prove what content brings in"]],
+  tools:["Notion","WordPress","Canva","Substack","ChatGPT"],
+  exp:[["Content Lead","Tiffin Box","2022 – now",["Grew the newsletter from 4k to 38k subscribers","Ran an editorial calendar of 12 pieces a month","Launched a YouTube series averaging 60k views"]],["Content Marketer","Chai Circle","2019 – 2022",["Wrote 150+ articles and case studies","Repurposed long-form into Reels and carousels, tripling reach","Built the brand style guide"]]],
+  fi:["Content Intern","Tiffin Box","May – Jul 2025",["Wrote 24 blog posts and 3 newsletters","Turned blogs into 40 Instagram carousels"]],pj:["Marketing newsletter","Weekly Substack on Indian D2C brands, 1,200 subscribers"],proj:"Start a six-post LinkedIn or Substack series breaking down Indian ads you love.",
+  road:[[0,"Copywriting fundamentals","Clear beats clever.","copywriting for beginners"],[0,"Headlines that get clicked","The first line does most of the work.","how to write better headlines copywriting"],[0,"Content strategy basics","Why you publish, and for whom.","content marketing strategy for beginners"],[1,"SEO content writing","Get found as well as read.","SEO content writing tutorial"],[1,"Growing a newsletter","Own your audience.","how to grow a newsletter"],[1,"Repurposing across channels","One idea, ten formats.","content repurposing strategy"],[2,"Video scripting and storytelling","Hold attention to the end.","how to write a youtube video script storytelling"],[2,"Content analytics","Prove content pays.","content marketing analytics metrics"],[2,"Running an editorial team","Scale quality, not just volume.","managing an editorial content team"]]},
+ {id:"brand",n:"Brand Manager",ar:"brand management",col:"#e0662f",en:"Usually after 2–3 yrs",sum:"Brand manager who keeps a brand distinct and consistent, from positioning to festive launch campaigns.",
+  sk:[["Positioning",1,"Own one clear idea in the customer's mind"],["Brand strategy",1,"A long-term plan for how the brand grows"],["Campaign planning",1,"Run launches across TV, digital and retail"],["Creative direction",2,"Brief agencies and judge the work"],["Consumer research",2,"Listen to customers, from metros to small towns"],["Budget management",3,"Plan and track the marketing budget"]],
+  tools:["Canva","Figma","Google Trends","Google Forms","Trello"],
+  exp:[["Brand Manager","Desi Threads","2021 – now",["Repositioned the core range, lifting awareness 12 points","Led a Diwali campaign across outdoor, social and retail","Managed a ₹9 crore annual brand budget"]],["Assistant Brand Manager","Rangoli Beauty","2018 – 2021",["Ran consumer research with 2,000 shoppers in 8 cities","Briefed agencies on three national campaigns","Built the brand book used by 40 partners"]]],
+  fi:["Brand Marketing Intern","Saffron Studio","Jan – Mar 2025",["Helped plan a Diwali campaign across 5 cities","Ran a 400-person survey on brand perception"]],pj:["Rebrand concept","Positioning and moodboard for a family-run sweet shop"],proj:"Write a positioning statement and moodboard for a local brand you love.",
+  road:[[0,"Brand strategy basics","What a brand actually is.","brand strategy explained"],[0,"Positioning statements","Say why you, in one line.","how to write a positioning statement"],[0,"Consumer research","Know who you're talking to.","consumer research for brand marketing"],[1,"Brand identity systems","Look and sound the same everywhere.","brand identity design system explained"],[1,"Planning an integrated campaign","Every channel telling one story.","integrated marketing campaign planning"],[1,"Writing a creative brief","Better briefs, better work.","how to write a creative brief"],[2,"Brand tracking","Measure the fuzzy stuff.","brand tracking brand health metrics"],[2,"Brand architecture","Manage many brands at once.","brand architecture explained"],[2,"Indian ad campaign breakdowns","Learn from the best Indian work.","best indian ad campaigns case study"]]},
+ {id:"product",n:"Product Marketing Manager",ar:"product marketing",col:"#2a37d4",en:"Usually after 2–3 yrs",sum:"Product marketer who turns features into stories customers understand and sales teams can sell.",
+  sk:[["Positioning and messaging",1,"Explain why the product matters"],["Go-to-market planning",1,"Plan launches end to end"],["Customer research",1,"Interview users and find patterns"],["Sales enablement",2,"Decks and battlecards for the sales team"],["Competitive intelligence",2,"Know what competitors are doing"],["Pricing and packaging",3,"Decide plans and price points"]],
+  tools:["Notion","Figma","HubSpot","Google Forms","Loom"],
+  exp:[["Product Marketing Manager","Kiraana Cloud","2022 – now",["Led go-to-market for four major launches","Rebuilt messaging, lifting demo requests 28%","Created battlecards used by 30 sellers"]],["Product Marketer","Paisa Pal","2019 – 2022",["Interviewed 80 customers to shape the roadmap","Launched in-app announcements with 41% engagement","Rewrote the pricing page and cut sales questions"]]],
+  fi:["Product Marketing Intern","Kiraana Cloud","Jun – Aug 2025",["Interviewed 25 kirana owners for a feature launch","Wrote the launch FAQ and in-app copy"]],pj:["Launch plan","Go-to-market plan for a UPI feature, shared on LinkedIn"],proj:"Write a launch plan for a new feature of an app you use every day.",
+  road:[[0,"What product marketers do","The job, demystified.","what does a product marketing manager do"],[0,"Positioning fundamentals","The base of every message.","April Dunford positioning"],[0,"Customer interviews","Hear it from the source.","how to run customer interviews"],[1,"Go-to-market launch plans","Launch without chaos.","product launch go to market plan"],[1,"Messaging frameworks","Turn features into value.","product messaging framework"],[1,"Sales enablement","Help sales win deals.","sales enablement battlecards product marketing"],[2,"Competitive intelligence","Know the other side.","competitive intelligence product marketing"],[2,"Pricing and packaging","Charge what you're worth.","SaaS pricing and packaging strategy"],[2,"Product-led growth","Let the product sell.","product led growth explained"]]},
+ {id:"lifecycle",n:"Lifecycle & CRM Manager",ar:"lifecycle and CRM marketing",col:"#7a3cff",en:"Good with an internship",sum:"Lifecycle marketer who keeps customers coming back with timely, personal email, push and WhatsApp journeys.",
+  sk:[["Email and WhatsApp marketing",1,"Campaigns and automated flows"],["Segmentation",1,"Group customers by behaviour"],["Journey design",1,"Map messages across the customer's life"],["Copywriting",2,"Subject lines and push copy that get opened"],["SQL",2,"Build audiences from data yourself"],["Deliverability",3,"Land in the inbox, not spam"]],
+  tools:["MoEngage","CleverTap","WhatsApp Business","Mailchimp","SQL"],
+  exp:[["Lifecycle Manager","Bharat Bazaar","2021 – now",["Built 25 automated journeys across email, push and WhatsApp","Lifted 90-day retention by 9 points","Cut unsubscribes 35% with a preference centre"]],["CRM Executive","Kulfi Commerce","2019 – 2021",["Ran weekly campaigns to 12 lakh customers","Introduced A/B testing on every send","Rebuilt the win-back flow, recovering 6% of churned users"]]],
+  fi:["CRM Intern","Bharat Bazaar","Jan – Apr 2025",["Built 3 WhatsApp and email flows","Segmented 2 lakh users by purchase behaviour"]],pj:["Welcome series","Five-email welcome series for a D2C skincare brand"],proj:"Design a five-message welcome series (email or WhatsApp) for a D2C brand.",
+  road:[[0,"Email marketing basics","The channel you own.","email marketing for beginners"],[0,"Segmentation 101","Right message, right person.","customer segmentation email marketing"],[0,"WhatsApp marketing for brands","Where Indian customers actually read.","whatsapp marketing for business"],[1,"Lifecycle journey mapping","See the whole customer story.","customer lifecycle marketing journey mapping"],[1,"Copy that gets opened","Words that earn the click.","email copywriting tips"],[1,"SQL for CRM segmentation","Build audiences yourself.","SQL for marketers tutorial"],[2,"Deliverability","Land in the inbox, not spam.","email deliverability explained"],[2,"Churn and retention analysis","Spot leavers early.","churn analysis retention marketing"],[2,"Personalisation at scale","One-to-one, for millions.","personalization marketing at scale"]]},
+ {id:"social",n:"Social Media Manager",ar:"social media",col:"#0b7a8a",en:"Great first role",sum:"Social media manager who grows communities with platform-native content and a voice people remember.",
+  sk:[["Platform strategy",1,"Know what works on Instagram, YouTube and LinkedIn"],["Short-form video",1,"Shoot and edit Reels and Shorts"],["Community management",1,"Reply, engage and handle trolls calmly"],["Copywriting",2,"Captions with personality"],["Paid social",2,"Boost what's already working"],["Social listening",3,"Track what people say about the brand"]],
+  tools:["Instagram","YouTube Shorts","LinkedIn","Meta Business Suite","Canva"],
+  exp:[["Social Lead","Rangoli Beauty","2022 – now",["Grew Instagram from 8k to 2.2 lakh followers","Created a weekly Reels series averaging 14 lakh views","Built a creator programme with 60 partners"]],["Social Media Executive","Saffron Studio","2019 – 2022",["Managed four channels and daily community replies","Doubled Instagram engagement rate in a year","Ran the brand's first paid social tests"]]],
+  fi:["Social Media Intern","Rangoli Beauty","May – Jul 2025",["Edited 30 Reels; the best reached 4 lakh views","Handled daily comments and DMs"]],pj:["Creator page","Grew a food Reels page to 12k followers in 3 months"],proj:"Run an Instagram or YouTube Shorts page for 30 days and write up what worked.",
+  road:[[0,"Social media strategy basics","Know why you post.","social media marketing strategy for beginners"],[0,"Instagram Reels playbook","What works on Reels right now.","instagram reels strategy for brands"],[0,"Content calendars","Stay consistent without burning out.","social media content calendar tutorial"],[1,"Edit Reels on your phone","Make it look native.","how to edit instagram reels on phone"],[1,"Hooks for Reels and Shorts","Win the first two seconds.","how to write hooks for short form video"],[1,"Community management","Replies are content too.","community management social media tips"],[2,"Creator partnerships","Borrow trust and reach.","influencer marketing strategy india"],[2,"Social listening","Hear what people really say.","social listening tutorial"],[2,"Paid social amplification","Put money behind what works.","boost instagram post vs ads manager"]]},
+ {id:"analyst",n:"Marketing Analyst",ar:"marketing analytics",col:"#24222f",en:"Good with an internship",sum:"Marketing analyst who turns messy data into clear answers on what's working and where to spend next.",
+  sk:[["SQL",1,"Query data without waiting on anyone"],["Spreadsheets",1,"Excel and Google Sheets: pivots and lookups"],["Dashboards",1,"Looker Studio or Power BI reports"],["Statistics",2,"Know when a result is real"],["Attribution",2,"Give credit to the right channels"],["Python",3,"Automate analysis"]],
+  tools:["Excel","Google Sheets","SQL","Looker Studio","Power BI"],
+  exp:[["Marketing Analyst","Kiraana Cloud","2021 – now",["Built a single source of truth for marketing KPIs","Ran incrementality tests that moved ₹4 crore to better channels","Automated weekly reporting across five channels"]],["Data Analyst","Masala Mobility","2019 – 2021",["Wrote 200+ SQL queries for campaign analysis","Created a churn dashboard for the CRM team","Trained 15 marketers on GA4"]]],
+  fi:["Marketing Analytics Intern","Masala Mobility","Jun – Aug 2025",["Wrote SQL to track campaign signups","Built a Looker Studio dashboard used weekly"]],pj:["Public data dashboard","Dashboard on India's UPI growth with 3 written insights"],proj:"Build a Looker Studio dashboard from a public Indian dataset and explain three insights.",
+  road:[[0,"Sheets and Excel for marketers","Your first analysis tool.","excel for marketing analysis"],[0,"SQL basics","Talk to the database.","SQL tutorial for beginners"],[0,"GA4 reporting","Where web data lives.","GA4 reports tutorial"],[1,"Dashboards in Looker Studio","Make data easy to read.","Looker Studio tutorial"],[1,"Statistics for A/B tests","Know when a win is real.","statistics for AB testing explained"],[1,"Marketing attribution","Credit where it's due.","marketing attribution explained"],[2,"Marketing mix modelling","See the big picture of spend.","marketing mix modeling explained"],[2,"Python for marketing analytics","Go beyond spreadsheets.","python for marketing analytics"],[2,"Incrementality testing","Prove cause, not correlation.","incrementality testing marketing"]]},
+ {id:"community",n:"Community Manager",ar:"community management",col:"#a3401c",en:"Great first role",sum:"Community manager who builds spaces where members help each other and the brand grows with them.",
+  sk:[["Community strategy",1,"Why the community exists and who it's for"],["Events and programming",1,"Online sessions and city meetups"],["Moderation",1,"Keep it safe, kind and useful"],["Content creation",2,"Posts that start conversations"],["Partnerships",2,"Grow with creators and colleges"],["Community analytics",3,"Measure engagement and value"]],
+  tools:["WhatsApp Communities","Discord","Telegram","Luma","Notion"],
+  exp:[["Community Manager","Chai Circle","2022 – now",["Grew the community from 2k to 25k members","Ran 40 events a year across 8 Indian cities","Launched a campus ambassador programme in 50 colleges"]],["Community Coordinator","Tiffin Box","2019 – 2022",["Moderated a forum of 10k members","Ran weekly live sessions with home chefs","Cut support tickets 20% through peer answers"]]],
+  fi:["Community Intern","Chai Circle","Jan – Mar 2025",["Ran 6 online sessions with 300+ attendees","Moderated a 5k-member Discord"]],pj:["College community","Started a 600-member marketing club at college"],proj:"Start a WhatsApp or Discord group around a niche you love and run one online event.",
+  road:[[0,"What community management is","The role, explained.","what is community management"],[0,"Choosing a platform","WhatsApp, Discord or Telegram?","discord vs whatsapp community for brands"],[0,"Moderation and guidelines","Keep it kind and useful.","community guidelines moderation best practices"],[1,"Running events","Online and in real life.","how to run community events"],[1,"Engagement rituals","Give people a reason to return.","community engagement ideas"],[1,"Ambassador programmes","Let members lead.","campus ambassador program"],[2,"Measuring community ROI","Show the business value.","community ROI metrics"],[2,"Community-led growth","Members as your growth engine.","community led growth explained"],[2,"Scaling with partners","Grow faster together.","community partnerships strategy"]]}
+];
+const STAGES=[["Foundations","Weeks 1–4","#d4f35a"],["Core skills","Weeks 5–10","#3b4cff"],["Advanced","Weeks 11–16","#ff6f9f"]];
+const TIER=["","Core","Useful","Bonus"],LEVELS=["New","Basic","Good","Strong"],TARGET={1:2,2:1,3:0};
+const STYLES=["Classic","Modern","Bold","Minimal","Creative"];
+const MUSTS=["Excel or Google Sheets","Canva","ChatGPT and AI tools","Writing in English and an Indian language","Presenting your ideas","Basic analytics"];
+/* case studies: The Hard Copy, summaries written by us */
+const HC="https://thehardcopy.co/";
+const CASES=[
+ {b:"Licious",i:"Food",d:"May 2023",l:"Inside a meat-delivery brand's rebrand and new logo rollout.",r:"brand",u:HC+"case-study-rebranding-licious/"},
+ {b:"Kuku FM",i:"Media",d:"",l:"How an audio app got non-English-speaking India to pay for subscriptions.",r:"growth",u:HC+"how-kuku-fm-got-non-english-speaking-india-to-pay-for-subscription/"},
+ {b:"Mokobara",i:"D2C",d:"Nov 2023",l:"Selling the joy of travel, not just luggage.",r:"brand",u:HC+"mokobara-brand-case-study/"},
+ {b:"Perfora",i:"Beauty",d:"Jul 2023",l:"Taking on India's oral-care giants with a D2C toothbrush.",r:"growth",u:HC+"brand-case-study-perfora/"},
+ {b:"Subko",i:"Food",d:"Aug 2024",l:"How a specialty coffee roaster built a brand with a strong point of view.",r:"brand",u:HC+"branding-case-study-subko/"},
+ {b:"Khatabook",i:"Fintech",d:"Aug 2024",l:"Bringing AI tools into a fintech's creative workflow.",r:"content",u:HC+"case-study-ai-for-creative-teams/"},
+ {b:"Rang De",i:"Fintech",d:"Jul 2024",l:"Building trust for a lender that serves rural borrowers.",r:"brand",u:HC+"case-study-nbfc-microfinance/"},
+ {b:"Manam Chocolate",i:"Food",d:"Jul 2024",l:"Gifting-first packaging and new flavours for a craft chocolate brand.",r:"product",u:HC+"brand-case-study-manam-chocolates/"},
+ {b:"Nat Habit",i:"Beauty",d:"Jun 2024",l:"Keeping a natural personal-care range fresh for repeat buyers.",r:"product",u:HC+"case-study-personal-care-nat-habit/"},
+ {b:"Plum",i:"Beauty",d:"Mar 2024",l:"Pairing ethical product values with commercial growth.",r:"brand",u:HC+"why-good-equals-great-for-plum/"},
+ {b:"John Jacobs",i:"D2C",d:"Mar 2024",l:"Building aspiration in eyewear with culture-led campaigns.",r:"brand",u:HC+"how-john-jacobs-is-building-an-aspirational-brand/"},
+ {b:"TATA.ev",i:"Auto",d:"Feb 2024",l:"How an electric-vehicle brand set out its strategy beyond the car.",r:"brand",u:HC+"case-study-tata-ev/"},
+ {b:"NOTO",i:"Food",d:"Jan 2024",l:"Positioning healthier ice cream through product and packaging.",r:"product",u:HC+"case-study-healthy-ice-cream/"},
+ {b:"Kotak",i:"Fintech",d:"Jan 2024",l:"How a bank built a distinct brand, from its marketing leadership.",r:"brand",u:HC+"how-kotak-built-a-powerful-banking-brand/"},
+ {b:"Plum Insurance",i:"Fintech",d:"Jul 2023",l:"Why an insurer launched a card game as marketing.",r:"content",u:HC+"why-plum-insurance-launched-a-card-game/"},
+ {b:"Yoga Bar",i:"Food",d:"Jul 2023",l:"An unconventional growth playbook for a snack brand.",r:"growth",u:HC+"brand-case-studies-yoga-bar/"},
+ {b:"SuperBottoms",i:"D2C",d:"",l:"Building a whole new category around cloth diapers.",r:"product",u:HC+"how-superbottoms-is-building-a-new-category/"},
+ {b:"boAt",i:"D2C",d:"",l:"What boAt learnt from hosting a concert in the metaverse.",r:"social",u:HC+"case-studies-brand-and-marketing-what-boat-digitas-learnt-after-hosting-a-concert-in-the-metaverse/"}
+];
+/* news: Indian trade media, week of 3–9 Dec 2026; our own wording */
+const BMI="https://bestmediainfo.com/",MN="https://www.medianews4u.com/";
+const NEWS=[
+ {h:"India's ad market set to grow 11.1% in 2026",f:"WPP Media's year-end forecast puts India's 2026 ad market at about $22.9 billion.",d:"7 Dec",s:"MediaNews4U",t:"Industry",u:MN+"india-ad-market-to-grow-by-11-1-in-2026-to-22-9-billion-dollars-wpp-media/"},
+ {h:"India is No. 2 for installs from ChatGPT ads",f:"India drives 24% of installs from ChatGPT ads, second only to the US, per AppsFlyer.",d:"9 Dec",s:"BestMediaInfo",t:"AI",u:BMI+"mediainfo/mediainfo-digital/india-accounts-for-24-of-installs-from-chatgpt-ads-ranks-second-after-us-appsflyer-12880710"},
+ {h:"AI-led marketing firms valued far above agencies",f:"A BCG-CII report says listed Indian agencies trade at a median 1.2x revenue, versus 4.9x for platforms.",d:"9 Dec",s:"BestMediaInfo",t:"AI",u:BMI+"insights/ai-led-marketing-firms-command-35x-agency-valuations-as-agencies-weigh-outcome-based-fees-bcg-cii-12881033"},
+ {h:"Jakson Group's first brand film stars Sourav Ganguly",f:"'Udaan' is a digital-first film built on the group's 'Saath Hai' positioning.",d:"9 Dec",s:"BestMediaInfo",t:"Campaign",u:BMI+"mediainfo/advertising/jakson-group-debuts-first-brand-film-udaan-featuring-sourav-ganguly-12880837"},
+ {h:"Dentsu sees Indian ad spend at $14.5 billion in 2027",f:"Dentsu forecasts 6% growth next year, led by digital, retail media and creator-led commerce.",d:"3 Dec",s:"MediaNews4U",t:"Industry",u:MN+"india-ad-spend-to-grow-6-to-14-5-billion-in-2027-as-digital-retail-media-and-creator-led-commerce-drive-growth-dentsu/"},
+ {h:"Publicis Sapient opens an AI hub in Bengaluru",f:"The hub helps companies build and test AI for customer experience and operations.",d:"9 Dec",s:"BestMediaInfo",t:"AI",u:BMI+"mediainfo/mediainfo-digital/publicis-sapient-opens-ai-innovation-hub-in-bengaluru-12880819"},
+ {h:"The One Show 2027 names 10 jurors from India",f:"BBDO's Josy Paul will chair the SDG jury.",d:"9 Dec",s:"BestMediaInfo",t:"Awards",u:BMI+"mediainfo/advertising/the-one-show-2027-names-10-india-jurors-with-bbdos-josy-paul-chairing-the-sdg-jury-12879090"},
+ {h:"Madison World wins over ₹350 crore in new business",f:"The agency group won the mandates between July and October 2026.",d:"3 Dec",s:"MediaNews4U",t:"Agency",u:MN+"madison-world-secures-new-business-mandates-worth-over-%e2%82%b9350-crore-between-july-and-october-2026/"},
+ {h:"Hashtag Orange wins the SPUNGE mandate",f:"The agency takes on brand, creative, performance and offline work for the supplements brand.",d:"9 Dec",s:"BestMediaInfo",t:"Agency",u:BMI+"mediainfo/mediainfo-marketing/hashtag-orange-wins-brand-and-marketing-mandate-for-spunge-12879173"},
+ {h:"Dentsu's Amit Wadhwa moves to lead Indonesia",f:"The CEO of Media & Creative takes the top job in Indonesia.",d:"9 Dec",s:"BestMediaInfo",t:"People",u:BMI+"mediainfo/advertising/dentsu-names-amit-wadhwa-ceo-media-creative-as-indonesia-ceo-12879088"},
+ {h:"Pernod Ricard India names Shantanu Khosla chairperson",f:"He joins as Chairperson and Independent Director, taking the board to eight.",d:"9 Dec",s:"BestMediaInfo",t:"People",u:BMI+"mediainfo/mediainfo-marketing/pernod-ricard-india-appoints-shantanu-khosla-as-chairperson-12880480"},
+ {h:"Scratchpad launches Frst, a branding unit",f:"The creative and growth company has set up a dedicated branding vertical.",d:"4 Dec",s:"MediaNews4U",t:"Agency",u:MN+"scratchpad-launches-frst-as-dedicated-branding-vertical-backed-by-50-brand-stories/"}
+];
+const NTAG={Industry:"cob",AI:"lime",Campaign:"pink",Awards:"",Agency:"",People:""};
+const XS=[["#marketing India","%23marketing%20India"],["#advertising India","%23advertising%20India"],["D2C India","D2C%20India%20marketing"],["Indian ads","Indian%20ad%20campaign"]];
+const PEOPLE=[
+ {id:"p1",n:"Priya Nair",r:"Growth PM",k:"Growth",city:"Bengaluru",lat:12.97,lon:77.59,col:"#3b4cff",on:true,m:true,lab:1},
+ {id:"p2",n:"Rohan Mehta",r:"Performance lead",k:"Performance",city:"Mumbai",lat:19.08,lon:72.88,col:"#0f9b6c",on:false,m:true,lab:-1},
+ {id:"p3",n:"Kavya Singh",r:"Social media lead",k:"Content",city:"Delhi",lat:28.61,lon:77.21,col:"#c79a00",on:true,m:true,lab:1},
+ {id:"p4",n:"Sneha Das",r:"Content lead",k:"Content",city:"Kolkata",lat:22.57,lon:88.36,col:"#ff6f9f",on:true,m:false,lab:1},
+ {id:"p5",n:"Ananya Iyer",r:"Brand strategist",k:"Brand",city:"Chennai",lat:13.08,lon:80.27,col:"#e0662f",on:false,m:true},
+ {id:"p6",n:"Arjun Rao",r:"Lifecycle manager",k:"Growth",city:"Hyderabad",lat:17.39,lon:78.49,col:"#7a3cff",on:true,m:false},
+ {id:"p7",n:"Ishaan Kulkarni",r:"Product marketer",k:"Product",city:"Pune",lat:18.52,lon:73.86,col:"#2a37d4",on:false,m:true},
+ {id:"p8",n:"Meera Shah",r:"Brand designer",k:"Brand",city:"Ahmedabad",lat:23.02,lon:72.57,col:"#0b7a8a",on:true,m:false},
+ {id:"p9",n:"Neha Bora",r:"Community manager",k:"Content",city:"Guwahati",lat:26.14,lon:91.74,col:"#a3401c",on:true,m:true},
+ {id:"p10",n:"Joseph Mathew",r:"SEO lead",k:"Performance",city:"Kochi",lat:9.93,lon:76.27,col:"#c79a00",on:false,m:false}
+];
+const TIPS=[["One page is plenty","As a fresher, one clean page beats two padded ones."],["Projects count","Internships, college fest roles and side projects all belong on your CV."],["Put a number on it","Followers grown, leads won, rupees saved: numbers make a bullet believable."],["Mirror the job post","Use the same skill words the job post uses, near the top."],["Skip the personal details","No photo, date of birth, religion or father's name. Contact details and LinkedIn are enough."]];
+const PATH=[["Pick a role","Compare 10 marketing roles and see which skills each needs.","#learn","Compare roles"],["Check your skills","Rate yourself on six skills and see how close you are to fresher-ready.","#learn","Take the skill check"],["Learn free, build one project","Follow a YouTube roadmap in English or Hindi, then finish a weekend starter project.","#learn","See roadmaps"],["Make your CV","Use the fresher version of any of 50 templates, built around internships and projects.","#cv","Fresher CVs"],["Apply, then get feedback","Apply to internships and fresher roles, and book a call with Lewin for a CV review.","#jobs","Fresher jobs"]];
+const FAQ=[["Do I need an MBA to get into marketing?","No. Plenty of entry roles hire graduates from any stream. One internship and a couple of small projects you can talk about often count for more."],["Which marketing role should I start with?","If you love writing, try content or social. If you like numbers, try SEO or performance. If you like people, try community or CRM. The skill check shows what each one needs."],["How do I get experience with no experience?","Run a page for a local business, write breakdowns of Indian ads you like, volunteer for your college fest, or finish a free certification. Each one goes on your CV as a project."],["What salary can a fresher expect?","It varies a lot by city, company and role. Compare several real job posts in your city before you negotiate, and ask about the full pay, not just the take-home."]];
+const MENTOR={bio:"30-minute calls for freshers and early-career marketers: CV reviews, choosing a role and interview prep."};
+const saved=new Set(store.get("saved",[]));
+const conn=new Set(store.get("conn",[]));
+const roadDone=store.get("road",{});
+const skillMe=store.get("skills",{});
+const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+
+/* ---------- helpers ---------- */
+const toastEl=$("#toast");let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2000)}
+const CF=["#3b4cff","#d4f35a","#ff6f9f","#ffcf3d","#7a3cff"];
+function burst(el){
+  return;const b=el.getBoundingClientRect(),r=document.createElement("i"),d=Math.min(Math.max(b.width,b.height),220);r.className="ripple";r.style.left=b.left+b.width/2+"px";r.style.top=b.top+b.height/2+"px";r.style.width=r.style.height=d+"px";document.body.appendChild(r);
+  r.animate([{transform:"translate(-50%,-50%) scale(.6)",opacity:.4},{transform:"translate(-50%,-50%) scale(1.45)",opacity:0}],{duration:700,easing:"cubic-bezier(.22,1,.36,1)"}).onfinish=()=>r.remove();
+}
+function popIn(root){return;[...root.querySelectorAll(".pop")].forEach((e,i)=>{e.classList.remove("in");void e.offsetWidth;e.style.setProperty("--i",Math.min(i,10));e.classList.add("in")})}
+function stagger(list){if(rm||!list)return;[...list.children].slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:"translateY(16px)",filter:"blur(4px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:700,delay:i*45,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}))}
+function rail(el,opts,cur,on){
+  el.innerHTML=opts.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`}).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;for(const x of el.children)x.setAttribute("aria-pressed",x===b);on(b.dataset.v)});
+}
+const pressRail=(el,v)=>[...el.children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));
+function cover(seed,cols){
+  let s=seed*9973%2147483647||1;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let g=`<rect width="400" height="250" fill="${cols[2]}"/><circle cx="${80+r()*240}" cy="${60+r()*130}" r="${90+r()*60}" fill="${cols[0]}"/>`;
+  for(let i=0;i<5;i++)g+=`<rect x="${r()*360}" y="${r()*220}" width="${30+r()*90}" height="${14+r()*20}" rx="12" fill="${cols[1]}" transform="rotate(${-30+r()*60} 200 125)"/>`;
+  g+=`<circle cx="${r()*400}" cy="${r()*250}" r="${20+r()*30}" fill="none" stroke="${cols[1]}" stroke-width="8"/>`;
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+const CP=[["#ff6f9f","#3b4cff","#fff0f5"],["#3b4cff","#d4f35a","#eef0ff"],["#ffcf3d","#ff6f9f","#fff7dc"],["#d4f35a","#3b4cff","#f4fadc"],["#e0662f","#3b4cff","#fff7dc"]];
+const ytURL=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const roleById=id=>ROLES.find(r=>r.id===id);
+const enCls=e=>e.startsWith("Great")?"lime":e.startsWith("Good")?"cob":"";
+
+/* ---------- sheet ---------- */
+const sheet=$("#sheet"),scrim=$("#scrim");let lastFocus=null,onSheetClick=null;
+function openSheet(html,from,onClick){lastFocus=from||document.activeElement;onSheetClick=onClick||null;sheet.innerHTML='<div class="grab"></div><button class="x" type="button" aria-label="Close" data-close>✕</button>'+html;scrim.classList.add("on");sheet.classList.add("on");sheet.scrollTop=0;setTimeout(()=>sheet.focus(),50)}
+function closeSheet(){sheet.classList.remove("on");scrim.classList.remove("on");lastFocus&&lastFocus.focus&&lastFocus.focus()}
+scrim.addEventListener("click",closeSheet);
+sheet.addEventListener("click",e=>{if(e.target.closest("[data-close]")){closeSheet();return}onSheetClick&&onSheetClick(e)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))closeSheet()});
+let sy0=null;sheet.addEventListener("touchstart",e=>{if(sheet.scrollTop<=0)sy0=e.touches[0].clientY},{passive:true});
+sheet.addEventListener("touchend",e=>{if(sy0!==null&&e.changedTouches[0].clientY-sy0>80)closeSheet();sy0=null},{passive:true});
+
+/* ---------- jobs ---------- */
+function jobCard(j){return `<div class="job" role="button" tabindex="0" data-job="${j.id}"><span class="mark" style="background:${j.col}">${esc(j.c[0])}</span><h3>${esc(j.t)}</h3><button class="heart" type="button" data-save="${j.id}" aria-label="Save ${esc(j.t)}" aria-pressed="${saved.has(j.id)}">${HEART}</button><span class="co">${esc(j.c)} · ${esc(j.l)}</span><span class="meta">${isFresh(j)?`<span class="tag lime">${esc(j.lv)}</span>`:`<span class="tag">${esc(j.lv)}</span>`}<span class="tag cob">${esc(j.k)}</span>${j.r?'<span class="tag">Remote</span>':""}<span class="tag">${esc(j.d)} ago</span></span><span class="sal">${esc(j.s)}</span></div>`}
+let jcat="All",jlv="All levels";const jq=$("#jq"),jremote=$("#jremote"),jlist=$("#jlist");
+rail($("#jlv"),["All levels","Freshers & interns","1–3 yrs","3+ yrs"],jlv,v=>{jlv=v;renderJobs(true)});
+rail($("#jcats"),["All","Growth","Brand","Content","Performance","Product"],"All",v=>{jcat=v;renderJobs(true)});
+function renderJobs(anim){
+  const q=jq.value.trim().toLowerCase();
+  const m=JOBS.filter(j=>(jcat==="All"||j.k===jcat)&&(jlv==="All levels"||(jlv==="Freshers & interns"?isFresh(j):j.lv===jlv))&&(!jremote.checked||j.r)&&(!q||[j.t,j.c,j.l,j.k,j.lv].join(" ").toLowerCase().includes(q)));
+  $("#jcount").textContent=`${m.length} of ${JOBS.length} roles · ${JOBS.filter(isFresh).length} open to freshers · ${saved.size} saved`;
+  jlist.innerHTML=m.length?m.map(jobCard).join(""):`<div class="empty">No roles match yet. Try another filter, or turn off Remote only.</div>`;
+  if(anim)stagger(jlist);
+}
+jq.addEventListener("input",()=>renderJobs(false));jremote.addEventListener("change",()=>renderJobs(true));
+function jobClicks(e){
+  const h=e.target.closest(".heart");
+  if(h){e.stopPropagation();const id=h.dataset.save;if(saved.has(id)){saved.delete(id);toast("Removed from saved")}else{saved.add(id);toast("Saved for later");burst(h,14)}store.set("saved",[...saved]);document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>x.setAttribute("aria-pressed",saved.has(id)));if(cur==="jobs")$("#jcount").textContent=$("#jcount").textContent.replace(/\d+ saved/,saved.size+" saved");return}
+  const c=e.target.closest(".job");if(c)openJob(c.dataset.job,c);
+}
+function jobKeys(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("job")){e.preventDefault();openJob(e.target.dataset.job,e.target)}}
+[jlist,$("#hjobs")].forEach(el=>{el.addEventListener("click",jobClicks);el.addEventListener("keydown",jobKeys)});
+const applied=new Set(store.get("applied",[]));
+function openJob(id,from){
+  const j=JOBS.find(x=>x.id===id);if(!j)return;
+  const who=isFresh(j)?"Freshers and final-year students welcome. No full-time experience needed: show us an internship, a college project or a page you've grown.":`You've done this kind of work for ${j.lv==="3+ yrs"?"three years or more":"one to three years"} and can talk through results you drove.`;
+  openSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="mark" style="background:${j.col};grid-row:auto">${esc(j.c[0])}</span><div><b>${esc(j.c)}</b><div class="small">${esc(j.l)} · posted ${esc(j.d)} ago</div></div></div>
+  <h2 id="stitle">${esc(j.t)}</h2><div class="meta" style="margin-top:10px"><span class="tag ${isFresh(j)?"lime":""}">${esc(j.lv)}</span><span class="tag cob">${esc(j.k)}</span>${j.r?'<span class="tag">Remote</span>':""}<span class="tag">${esc(j.s)}</span></div>
+  <p style="margin-top:16px">${esc(j.c)} is hiring a ${esc(j.t.toLowerCase())} to help the team grow with more craft and less noise. You'll work closely with the marketing lead, product and design.</p>
+  <h3 style="margin-top:18px">What you'll do</h3><ul>${DUTY[j.k].map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+  <h3 style="margin-top:14px">Who should apply</h3><p style="margin-top:6px">${esc(who)}</p>
+  <div class="acts"><a class="btn soft" href="#cv" data-close>Get a CV template</a><button class="btn soft" type="button" data-book>Prep with Lewin</button><button class="btn" type="button" data-act="apply" ${applied.has(id)?"disabled":""}>${applied.has(id)?"Applied ✓":"Apply now"}</button></div>`,from,e=>{
+    const a=e.target.closest("[data-act=apply]");if(a&&!applied.has(id)){applied.add(id);store.set("applied",[...applied]);a.textContent="Applied ✓";a.disabled=true;burst(a,34);toast("Application sent. All the best!")}});
+}
+
+/* ---------- CV templates ---------- */
+const TPL=[];ROLES.forEach(r=>STYLES.forEach(s=>TPL.push({id:r.id+"-"+s.toLowerCase(),role:r,style:s})));
+const CVP={name:"Aarav Sharma",email:"aarav.sharma@example.com",phone:"+91 90000 12345",city:"Bengaluru",site:"aaravsharma.example"};
+let cvFr=true;
+function cvParts(r,fr){
+  const job=x=>`<div class="job2"><div class="h"><span>${esc(x[0])}</span><span>${esc(x[2])}</span></div><div class="c">${esc(x[1])}</div><ul>${x[3].map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  const p={};
+  p.head=`<p class="nm">${CVP.name}</p><div class="rl">${esc(fr?r.n+" · Fresher":r.n)}</div><div class="ct">${CVP.email} · ${CVP.phone} · ${CVP.city} · ${CVP.site}</div>`;
+  p.sum=`<div class="sec"><h4>Profile</h4><p>${esc(fr?`Recent BBA (Marketing) graduate looking for a first role in ${r.ar}. Hands-on through one internship and self-started projects; quick to learn and comfortable with data and deadlines.`:r.sum)}</p></div>`;
+  p.exp=fr?`<div class="sec"><h4>Internship</h4>${job(r.fi)}</div>`:`<div class="sec"><h4>Experience</h4>${r.exp.map(job).join("")}</div>`;
+  p.proj=fr?`<div class="sec"><h4>Projects and roles</h4><div class="job2"><div class="h"><span>${esc(r.pj[0])}</span><span>2025</span></div><p>${esc(r.pj[1])}</p></div><div class="job2"><div class="h"><span>Marketing head, college fest</span><span>2024</span></div><p>Grew the fest's Instagram from 900 to 6,000 followers and sold out two events.</p></div></div>`:"";
+  p.skl=`<div class="sec"><h4>Skills</h4><div class="chips2">${r.sk.map(s=>`<span>${esc(s[0])}</span>`).join("")}</div></div>`;
+  p.tls=`<div class="sec"><h4>Tools</h4><div class="chips2">${r.tools.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`;
+  p.edu=fr?`<div class="sec"><h4>Education</h4><p><b>BBA, Marketing</b><br>2022 – 2025 · CGPA 8.2</p></div>`:`<div class="sec"><h4>Education</h4><p><b>PGDM, Marketing</b><br>2017 – 2019</p></div>`;
+  p.ex2=fr?`<div class="sec"><h4>Certifications</h4><p>Google Digital Marketing &amp; E-commerce · HubSpot Content Marketing</p></div>`:`<div class="sec"><h4>Extras</h4><p>Speaker at two industry meetups. Mentor in a college marketing club. Fluent in English, Hindi and Marathi.</p></div>`;
+  return p;
+}
+function cvHTML(t,fr=cvFr){
+  const r=t.role,st=t.style.toLowerCase(),p=cvParts(r,fr);
+  const main=fr?[p.sum,p.edu,p.exp,p.proj]:[p.sum,p.exp];
+  let body;
+  if(st==="classic")body=`<header>${p.head}</header>${main.join("")}${p.skl}${p.tls}${fr?p.ex2:p.edu}`;
+  else if(st==="modern")body=`<aside>${p.head}${p.skl}${p.tls}${fr?p.ex2:p.edu}</aside><main>${main.join("")}${fr?"":p.ex2}</main>`;
+  else if(st==="bold")body=`<header>${p.head}</header><div class="body"><div>${main.join("")}</div><div>${p.skl}${p.tls}${fr?p.ex2:p.edu}</div></div>`;
+  else if(st==="minimal")body=`<header>${p.head}</header>${[...main,p.skl,p.tls].map(s=>s.replace(/^<div class="sec"><h4>(.*?)<\/h4>/,'<div class="sec"><div><h4>$1</h4></div><div>')+"</div>").join("")}`;
+  else body=`<header>${p.head}</header><div class="cols"><div>${main.join("")}</div><div>${p.skl}${p.tls}${fr?"":p.edu}${p.ex2}</div></div>`;
+  return `<div class="cv cv-${st}" style="--a:${r.col}">${body}</div>`;
+}
+function cvCard(t){return `<button class="cvc" type="button" data-cv="${t.id}"><span class="thumb">${cvHTML(t)}</span><b>${esc(t.role.n)}</b><span class="small">${t.style} · ${cvFr?"Fresher":"Experienced"}</span></button>`}
+function fitThumbs(root){root.querySelectorAll(".thumb").forEach(th=>th.style.setProperty("--s",(th.clientWidth/794).toFixed(4)))}
+const thumbRO=new ResizeObserver(entries=>entries.forEach(en=>fitThumbs(en.target)));
+let cvRole="all",cvStyle="all";
+rail($("#cvroles"),[["all","All roles"],...ROLES.map(r=>[r.id,r.n])],"all",v=>{cvRole=v;renderCV(true)});
+rail($("#cvstyles"),[["all","All styles"],...STYLES.map(s=>[s.toLowerCase(),s])],"all",v=>{cvStyle=v;renderCV(true)});
+$("#cvfr").addEventListener("change",e=>{cvFr=e.target.checked;renderCV(true);renderHomeCV();toast(cvFr?"Showing fresher versions":"Showing experienced versions")});
+function renderCV(anim){
+  const m=TPL.filter(t=>(cvRole==="all"||t.role.id===cvRole)&&(cvStyle==="all"||t.style.toLowerCase()===cvStyle));
+  $("#cvcount").textContent=`Showing ${m.length} of ${TPL.length} templates · ${cvFr?"fresher":"experienced"} version`;
+  $("#cvgrid").innerHTML=m.map(cvCard).join("");fitThumbs($("#cvgrid"));if(anim)stagger($("#cvgrid"));
+}
+function renderHomeCV(){$("#hcv").innerHTML=[0,6,12,18,24,31,37,43].map(i=>cvCard(TPL[i])).join("");fitThumbs($("#hcv"))}
+thumbRO.observe($("#cvgrid"));thumbRO.observe($("#hcv"));
+$("#tips").innerHTML=TIPS.map((t,i)=>`<div class="tip pop"><i>${i+1}</i><div><h3>${esc(t[0])}</h3><p class="small" style="font-size:14.5px;margin-top:4px">${esc(t[1])}</p></div></div>`).join("");
+function cvText(t,fr){const r=t.role,x=fr?[r.fi]:r.exp;return `${CVP.name}\n${fr?r.n+" (Fresher)":r.n}\n${CVP.email} | ${CVP.phone} | ${CVP.city} | ${CVP.site}\n\nPROFILE\n${fr?`Recent BBA (Marketing) graduate looking for a first role in ${r.ar}.`:r.sum}\n\n${fr?"INTERNSHIP":"EXPERIENCE"}\n${x.map(e=>`${e[0]}, ${e[1]} (${e[2]})\n${e[3].map(b=>"- "+b).join("\n")}`).join("\n\n")}\n${fr?`\nPROJECTS\n- ${r.pj[0]}: ${r.pj[1]}\n- Marketing head, college fest: grew Instagram from 900 to 6,000 followers\n`:""}\nSKILLS\n${r.sk.map(s=>s[0]).join(", ")}\n\nTOOLS\n${r.tools.join(", ")}\n\nEDUCATION\n${fr?"BBA, Marketing, 2022 – 2025, CGPA 8.2":"PGDM, Marketing, 2017 – 2019"}\n`}
+function cvFile(t,fr){const css=[...document.styleSheets[0].cssRules].map(r=>r.cssText).filter(c=>/\.cv\b|\.cv-/.test(c)).join("\n");
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet"><title>${esc(t.role.n)} CV (${t.style}${fr?", fresher":""})</title><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}body{margin:0;background:#eee}.page{width:794px;margin:20px auto;box-shadow:0 4px 20px rgba(0,0,0,.12)}@media print{body{background:#fff}.page{margin:0;box-shadow:none}.hint{display:none}}${css}</style></head><body><div class="page">${cvHTML(t,fr).replace('<div class="cv','<div contenteditable="true" spellcheck="false" class="cv')}</div><p class="hint" style="text-align:center;font:13px Arial;color:#666;margin:14px">Click any text to edit it, then print and choose "Save as PDF". Template from Top Funnel.</p></body></html>`}
+function openCV(id,from){
+  const t=TPL.find(x=>x.id===id);if(!t)return;let fr=cvFr;
+  const draw=()=>{$("#cvprev").innerHTML=cvHTML(t,fr);$("#cvver").textContent=`${t.style} style · ${fr?"Fresher":"Experienced"} · A4`;$("#cvflip").textContent=fr?"Show experienced version":"Show fresher version";const pv=$("#cvprev"),el=pv.querySelector(".cv");el.style.transform=`scale(${pv.clientWidth/794})`};
+  openSheet(`<p class="small" id="cvver"></p><h2 id="stitle">${esc(t.role.n)} CV</h2><div class="cvprev" id="cvprev"></div>
+  <div class="acts"><button class="btn" type="button" data-act="dl">Download (editable)</button><button class="btn soft" type="button" data-act="copy">Copy as text</button></div>
+  <div class="acts" style="margin-top:10px"><button class="btn soft sm" type="button" data-act="flip" id="cvflip"></button><button class="btn soft sm" type="button" data-book>Get it reviewed by Lewin</button></div>
+  <p class="small" id="cvmsg" aria-live="polite" style="margin-top:10px">The download opens in your browser: click any text to edit, then print to PDF.</p>`,from,async e=>{
+    const b=e.target.closest("[data-act]");if(!b)return;const msg=$("#cvmsg");
+    if(b.dataset.act==="flip"){fr=!fr;draw();return}
+    if(b.dataset.act==="copy"){try{await navigator.clipboard.writeText(cvText(t,fr));b.textContent="Copied ✓";burst(b,12)}catch(x){b.textContent="Copy blocked here"}setTimeout(()=>b.textContent="Copy as text",1800)}
+    if(b.dataset.act==="dl"){const dl=await use("downloads");if(!dl){msg.textContent="Downloads aren't available in this view. Use Copy as text instead.";return}
+      try{await dl.save({filename:`${t.role.id}-cv-${t.style.toLowerCase()}${fr?"-fresher":""}.html`,data:cvFile(t,fr)});msg.textContent="Saved. Open it, edit the text, then print to PDF.";burst(b,26);toast("CV template downloaded")}catch(x){msg.textContent="Download cancelled. You can try again or copy the text."}}
+  });
+  draw();requestAnimationFrame(draw);
+}
+[$("#cvgrid"),$("#hcv")].forEach(el=>el.addEventListener("click",e=>{const c=e.target.closest(".cvc");if(c)openCV(c.dataset.cv,c)}));
+
+/* ---------- skills + roadmaps ---------- */
+let lrole=store.get("lrole","content");if(!roleById(lrole))lrole="content";
+function pct(r){const n=r.road.length,d=r.road.filter((_,i)=>roadDone[r.id+"-"+i]).length;return{d,n,p:Math.round(d/n*100)}}
+function readiness(r){const me=skillMe[r.id]||{};let need=0,have=0;const gaps=[];r.sk.forEach((s,i)=>{const t=TARGET[s[1]],v=me[i]??0;need+=t;have+=Math.min(v,t);if(v<t)gaps.push(s[0])});return{p:need?Math.round(have/need*100):100,gaps,rated:Object.keys(me).length}}
+function ringSVG(p){const c=2*Math.PI*32;return `<svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="32" fill="none" stroke="#fff" stroke-width="9"/><circle cx="39" cy="39" r="32" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p/100)).toFixed(1)}" transform="rotate(-90 39 39)" style="transition:stroke-dashoffset .7s var(--ease-out)"/><text x="39" y="45" text-anchor="middle" font-family=Onest font-weight="800" font-size="19" fill="#24222f">${p}%</text></svg>`}
+function readyHTML(r){const rd=readiness(r);return `${ringSVG(rd.p)}<div><b>${rd.p>=100?"Fresher-ready. Go apply!":"Fresher-ready: "+rd.p+"%"}</b><p class="small" style="margin-top:2px">${rd.rated?(rd.gaps.length?"Focus next: "+esc(rd.gaps.slice(0,2).join(", ")):"You meet the fresher bar on every key skill."):"Rate yourself below to see your gaps."}</p></div>`}
+const tierCol=t=>t===1?"var(--cob)":t===2?"var(--pink)":"var(--sun)",tierTag=t=>t===1?"cob":t===2?"pink":"";
+function skillsHTML(r,rate){const me=skillMe[r.id]||{};return r.sk.map((s,i)=>`<div class="skill" style="--c:${tierCol(s[1])}"><b>${esc(s[0])}</b><span class="tag ${tierTag(s[1])}">${TIER[s[1]]}</span><span class="desc">${esc(s[2])}</span>${rate?`<span class="seg" role="group" aria-label="Your level in ${esc(s[0])}">${LEVELS.map((l,k)=>`<button type="button" data-sk="${i}" data-lv="${k}" aria-pressed="${(me[i]??-1)===k}">${l}</button>`).join("")}</span>`:`<span class="lv" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<=4-s[1]?"on":""}"></i>`).join("")}</span>`}</div>`).join("")}
+function renderLearn(anim){
+  const r=roleById(lrole),pc=pct(r);
+  $("#lside").innerHTML=`<div class="rhead pop"><div><span class="small">Skill check</span><h2 style="margin-top:2px">${esc(r.n)}</h2><div class="meta"><span class="tag ${enCls(r.en)}">${esc(r.en)}</span></div></div>
+  <div class="ready" id="lready">${readyHTML(r)}</div>
+  <p class="small" style="font-size:14.5px">Rate yourself honestly. Core skills matter most for a first job; bonus skills are nice to have.</p>
+  <div class="skills" style="grid-template-columns:minmax(0,1fr)">${skillsHTML(r,true)}</div>
+  <h3>Tools to know</h3><div class="meta" style="margin-top:0">${r.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <div class="proj"><span class="small" style="font-weight:700">Starter project for your CV</span><p style="margin-top:4px"><b>${esc(r.proj)}</b></p></div>
+  <div class="acts" style="margin-top:6px"><button class="btn soft sm" type="button" id="lcopy">Copy roadmap</button><a class="btn soft sm" href="#cv" id="lcv">${esc(r.n)} CVs</a><button class="btn sm" type="button" data-book>Ask Lewin</button></div></div>`;
+  $("#lroad").innerHTML=`<div class="rhead pop" style="margin-bottom:22px"><span class="small">Roadmap · 16 weeks · free</span><div class="rprog"><div class="bar"><b style="width:${pc.p}%"></b></div><b class="nowrap">${pc.d} of ${pc.n} steps</b></div></div><div class="road">${STAGES.map((s,si)=>`<div class="stage2 pop" style="--c:${s[2]}"><h3 style="position:relative">${s[0]} <span class="small">${s[1]}</span></h3>${r.road.map((st,i)=>st[0]!==si?"":`<label class="step ${roadDone[r.id+"-"+i]?"done":""}"><input type="checkbox" data-k="${r.id}-${i}" ${roadDone[r.id+"-"+i]?"checked":""} aria-label="Done: ${esc(st[1])}"><span><b>${esc(st[1])}</b><span class="why">${esc(st[2])}</span><span class="ytrow"><a class="yt" href="${ytURL(st[3])}" target="_blank" rel="noopener">${YT}Watch on YouTube</a><a class="yt hi" href="${ytURL(st[3]+" in hindi")}" target="_blank" rel="noopener" lang="hi">हिंदी में</a></span></span></label>`).join("")}</div>`).join("")}</div>`;
+  if(anim)popIn($("#v-learn"));
+}
+rail($("#musts"),MUSTS,"",()=>{});$("#musts").querySelectorAll(".chip").forEach(c=>{c.className="tag";c.removeAttribute("aria-pressed");c.type="button";c.tabIndex=-1});
+rail($("#lroles"),ROLES.map(r=>[r.id,r.n]),lrole,v=>{lrole=v;store.set("lrole",v);renderLearn(true)});
+$("#v-learn").addEventListener("change",e=>{const c=e.target.closest(".step input");if(!c)return;roadDone[c.dataset.k]=c.checked;if(!c.checked)delete roadDone[c.dataset.k];store.set("road",roadDone);c.closest(".step").classList.toggle("done",c.checked);
+  const r=roleById(lrole),pc=pct(r);$("#lroad .bar b").style.width=pc.p+"%";$("#lroad .rprog > b").textContent=`${pc.d} of ${pc.n} steps`;
+  if(c.checked){burst(c,12);if(pc.d===pc.n){burst($("#lroad .rhead"),50);toast(`Roadmap complete: ${r.n}!`)}else toast(`${pc.p}% of the way there`)}});
+$("#v-learn").addEventListener("click",async e=>{
+  const sb=e.target.closest(".seg button");
+  if(sb){const r=roleById(lrole),i=+sb.dataset.sk,k=+sb.dataset.lv,before=readiness(r).p;skillMe[r.id]=skillMe[r.id]||{};skillMe[r.id][i]=k;store.set("skills",skillMe);
+    for(const x of sb.parentElement.children)x.setAttribute("aria-pressed",x===sb);
+    if(!rm)sb.animate([{transform:"scale(.9)"},{transform:"scale(1.08)"},{transform:"none"}],{duration:320,easing:"cubic-bezier(.22,1,.36,1)"});
+    $("#lready").innerHTML=readyHTML(r);const after=readiness(r).p;if(after>=100&&before<100){burst($("#lready"),46);toast(`Fresher-ready for ${r.n}!`)}return}
+  if(e.target.closest("#lcv")){cvRole=lrole;pressRail($("#cvroles"),lrole)}
+  const b=e.target.closest("#lcopy");if(!b)return;const r=roleById(lrole);
+  const txt=`${r.n} roadmap (Top Funnel)\n\nSkill set: ${r.sk.map(s=>s[0]+" ("+TIER[s[1]]+")").join(", ")}\nStarter project: ${r.proj}\n\n`+STAGES.map((s,si)=>`${s[0]} (${s[1]})\n`+r.road.filter(x=>x[0]===si).map(x=>`[ ] ${x[1]}: ${ytURL(x[3])}`).join("\n")).join("\n\n");
+  try{await navigator.clipboard.writeText(txt);b.textContent="Copied ✓";burst(b,12)}catch(x){b.textContent="Copy blocked here"}setTimeout(()=>b.textContent="Copy roadmap",1800)});
+
+/* ---------- case studies + news ---------- */
+const caseCard=(c,i)=>`<a class="case" href="${c.u}" target="_blank" rel="noopener"><div class="cover">${cover(i*7+3,CP[i%CP.length])}<b class="ini" aria-hidden="true">${esc(c.b[0])}</b></div><div class="txt"><span class="small">${esc(c.i)}${c.d?" · "+esc(c.d):""}</span><h3>${esc(c.b)}</h3><p>${esc(c.l)}</p><span class="row"><span class="tag cob">Good for ${esc(roleById(c.r).n)}s</span><span class="ext">The Hard Copy ↗</span></span></div></a>`;
+const newsCard=n=>`<a class="ni" href="${n.u}" target="_blank" rel="noopener"><span class="tag ${NTAG[n.t]||""}">${esc(n.t)}</span><h3>${esc(n.h)}</h3><p class="small">${esc(n.f)}</p><span class="src">${esc(n.s)} · ${esc(n.d)} ↗</span></a>`;
+const xChips=()=>`<span class="small" style="font-weight:700">Live on X:</span>`+XS.map(x=>`<a class="chip xchip" href="https://x.com/search?q=${x[1]}&amp;f=live" target="_blank" rel="noopener"><b aria-hidden="true">𝕏</b>${esc(x[0])}</a>`).join("");
+let rtab="cases",rind="All";
+rail($("#rtabs"),[["cases","Case studies"],["news","Marketing news"]],rtab,v=>{rtab=v;renderRead(true)});
+rail($("#rcats"),["All","D2C","Food","Beauty","Fintech","Media","Auto"],"All",v=>{rind=v;renderRead(true)});
+function renderRead(anim){
+  pressRail($("#rtabs"),rtab);$("#pcases").hidden=rtab!=="cases";$("#pnews").hidden=rtab!=="news";
+  if(rtab==="cases"){const m=CASES.map((c,i)=>[c,i]).filter(([c])=>rind==="All"||c.i===rind);$("#rcases").innerHTML=m.map(([c,i])=>caseCard(c,i)).join("")||`<div class="empty">Nothing here yet.</div>`;if(anim)stagger($("#rcases"))}
+  else{$("#rx").innerHTML=xChips();$("#rnews").innerHTML=NEWS.map(newsCard).join("");if(anim)stagger($("#rnews"))}
+}
+
+/* ---------- people ---------- */
+let pcat="All";
+rail($("#pcats"),["All","Helps freshers","Online now","Brand","Growth","Content","Performance","Product"],"All",v=>{pcat=v;renderPeople(true)});
+const personCard=p=>`<div class="person"><span class="av" style="background:${p.col}">${esc(initials(p.n))}${p.on?'<span class="live" title="Online"></span>':""}</span><div><h3>${esc(p.n)}</h3><p class="small">${esc(p.r)} · ${esc(p.city)}</p>${p.m?'<span class="tag lime ptag" style="display:inline-block">Helps freshers</span>':""}</div><button class="btn sm ${conn.has(p.id)?"":"soft"}" type="button" data-conn="${p.id}" aria-pressed="${conn.has(p.id)}">${conn.has(p.id)?"Sent ✓":"Connect"}</button></div>`;
+function renderPeople(anim){
+  const m=PEOPLE.filter(p=>pcat==="All"||(pcat==="Online now"&&p.on)||(pcat==="Helps freshers"&&p.m)||p.k===pcat);
+  $("#plist").innerHTML=m.length?m.map(personCard).join(""):`<div class="empty">No one matches. Widen the filter?</div>`;
+  if(anim)stagger($("#plist"));
+}
+[$("#plist")].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-conn]");if(!b)return;const id=b.dataset.conn,p=PEOPLE.find(x=>x.id===id);
+  if(conn.has(id)){conn.delete(id);toast("Request withdrawn")}else{conn.add(id);burst(b,24);toast(`Request sent to ${p.n.split(" ")[0]}`)}
+  store.set("conn",[...conn]);document.querySelectorAll(`[data-conn="${id}"]`).forEach(x=>{x.setAttribute("aria-pressed",conn.has(id));x.textContent=conn.has(id)?"Sent ✓":"Connect";x.classList.toggle("soft",!conn.has(id))});
+  if(!rm)b.animate([{transform:"scale(.9)"},{transform:"scale(1.06)"},{transform:"none"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"})}));
+
+/* globe, turned to face India */
+const cv=$("#globe"),ctx=cv.getContext("2d");let GW=0,GH=0,rot=-1.4,graf=null,gOn=false;
+const PTS=[];{const N=1400,ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=ga*i;PTS.push([Math.cos(t)*r,y,Math.sin(t)*r])}}
+function sizeGlobe(){const d=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();GW=b.width;GH=b.height;if(!GW)return;cv.width=GW*d;cv.height=GH*d;ctx.setTransform(d,0,0,d,0,0);drawGlobe(performance.now())}
+const globeRO=new ResizeObserver(sizeGlobe);globeRO.observe(cv);
+function drawGlobe(now){
+  if(!GW)return;ctx.clearRect(0,0,GW,GH);const R=Math.min(GW,GH)*.44,cx=GW/2,cy=GH/2,tilt=.35,ct=Math.cos(tilt),st=Math.sin(tilt),cr=Math.cos(rot),sr=Math.sin(rot);
+  const g=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.1,cx,cy,R*1.1);g.addColorStop(0,"#7b86ff");g.addColorStop(1,"#2a37d4");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffffff";
+  for(const [x,y,z] of PTS){const x1=x*cr+z*sr,z1=-x*sr+z*cr,y2=y*ct-z1*st,z2=y*st+z1*ct;if(z2<0)continue;ctx.globalAlpha=.18+z2*.55;ctx.fillRect(cx+x1*R-1,cy-y2*R-1,2,2)}
+  ctx.globalAlpha=1;
+  PEOPLE.forEach((p,i)=>{const la=p.lat*Math.PI/180,lo=p.lon*Math.PI/180,x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+    const x1=x*cr+z*sr,z1=-x*sr+z*cr,y2=y*ct-z1*st,z2=y*st+z1*ct;if(z2<.05)return;const px=cx+x1*R,py=cy-y2*R,ph=((now/1600)+i*.37)%1;
+    ctx.strokeStyle=`rgba(212,243,90,${(1-ph)*.95})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,4+ph*14,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=p.on?"#d4f35a":"#ffb8d0";ctx.beginPath();ctx.arc(px,py,4.5,0,Math.PI*2);ctx.fill();
+    if(p.lab&&GW>260){ctx.font="700 12px Onest,Figtree, sans-serif";const tw=ctx.measureText(p.city).width,lx=p.lab>0?px+9:px-9-tw-14;ctx.fillStyle="#fff";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(lx,py-9,tw+14,19,9.5);else ctx.rect(lx,py-9,tw+14,19);ctx.fill();ctx.fillStyle="#24222f";ctx.fillText(p.city,lx+7,py+4.5)}});
+}
+function loop(now){rot=-1.4+.3*Math.sin(now/2800);drawGlobe(now);if(gOn)graf=requestAnimationFrame(loop)}
+const globeIO=new IntersectionObserver(([e])=>{gOn=false;cancelAnimationFrame(graf);if(gOn)graf=requestAnimationFrame(loop);else drawGlobe(performance.now())});
+globeIO.observe(cv);
+
+/* ---------- book a call ---------- */
+const TOPICS=["CV review","Choosing a role","Interview prep","Portfolio review","Career switch"];
+const TIMES=["11:00 AM","3:00 PM","6:30 PM","8:00 PM"];
+function nextDays(){const out=[],d=new Date();while(out.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}))}return out}
+const bk={topic:TOPICS[0],day:null,time:TIMES[2]};
+async function myId(){const u=await use("user");if(!u)return null;try{return await u.id()}catch(e){return null}}
+const optGroup=(g,label,opts,cur)=>`<fieldset><legend>${label}</legend><div class="opts" data-g="${g}">${opts.map(o=>`<button type="button" class="chip" data-v="${esc(o)}" aria-pressed="${o===cur}">${esc(o)}</button>`).join("")}</div></fieldset>`;
+async function openBooking(from){
+  const days=nextDays();if(!days.includes(bk.day))bk.day=days[0];
+  openSheet(`<div class="mentor-h"><span class="av lt">LT</span><div><h2 id="stitle" style="margin:0;font-size:24px">Book a call with Lewin Tikariha</h2><p class="small" style="margin-top:4px">${esc(MENTOR.bio)}</p></div></div>
+  <div class="meta"><span class="tag lime">30 min</span><span class="tag">Video call</span><span class="tag cob">Freshers welcome</span></div>
+  <form id="bform" class="bform" novalidate>
+   ${optGroup("topic","What do you want help with?",TOPICS,bk.topic)}
+   ${optGroup("day","Pick a day",days,bk.day)}
+   ${optGroup("time","Pick a time (IST)",TIMES,bk.time)}
+   <label for="bname">Your name<input id="bname" maxlength="60" autocomplete="name"></label>
+   <label for="bcontact">WhatsApp number or email<input id="bcontact" maxlength="80" autocomplete="email" placeholder="+91 98xxx xxxxx or you@gmail.com"></label>
+   <label for="bnote">Anything Lewin should know? (optional)<textarea id="bnote" maxlength="300" rows="3" placeholder="e.g. Final-year BCom, want to move into SEO"></textarea></label>
+   <button class="btn" type="submit" id="bsend">Request this slot</button>
+   <p class="small" id="bmsg" aria-live="polite">Only Lewin sees your request, and confirms the time with you on WhatsApp or email.</p>
+  </form>`,from,e=>{const c=e.target.closest("[data-g] .chip");if(!c)return;const g=c.parentElement.dataset.g;bk[g]=c.dataset.v;for(const x of c.parentElement.children)x.setAttribute("aria-pressed",x===c);if(!rm)c.animate([{transform:"scale(.92)"},{transform:"scale(1.05)"},{transform:"none"}],{duration:300,easing:"cubic-bezier(.22,1,.36,1)"})});
+  $("#bform").addEventListener("submit",sendBooking);
+  const db=await use("db"),uid=await myId();if(!db||!uid||!$("#bform"))return;
+  try{const s=await db.doc("bookings/"+uid).get();if(s.exists&&$("#bform")){const d=s.data();if(!$("#bname").value)$("#bname").value=d.name||"";if(!$("#bcontact").value)$("#bcontact").value=d.contact||"";$("#bmsg").textContent=`You already asked for ${d.day}, ${d.time} IST (${d.status||"Requested"}). Sending again updates that request.`}}catch(x){}
+}
+async function sendBooking(e){
+  e.preventDefault();const b=$("#bsend"),m=$("#bmsg"),name=$("#bname").value.trim(),contact=$("#bcontact").value.trim(),note=$("#bnote").value.trim();
+  if(!name){m.textContent="Add your name so Lewin knows who's calling.";$("#bname").focus();return}
+  if(!/^(\+?\d[\d\s-]{8,15}\d|[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(contact)){m.textContent="Add a WhatsApp number (like +91 98xxx xxxxx) or an email address.";$("#bcontact").focus();return}
+  b.disabled=true;b.textContent="Sending…";
+  const db=await use("db"),uid=await myId();
+  if(!db||!uid){b.disabled=false;b.textContent="Request this slot";m.textContent="Couldn't send: you need to be signed in to Claude and open this page from a link that was shared with you.";return}
+  try{await db.doc("bookings/"+uid).set({name,contact,note,topic:bk.topic,day:bk.day,time:bk.time,status:"Requested",at:Date.now()});
+    b.textContent="Requested ✓";burst(b,44);m.textContent=`Done! Lewin will confirm ${bk.day}, ${bk.time} IST with you.`;toast("Call requested")}
+  catch(x){b.disabled=false;b.textContent="Request this slot";m.textContent="Couldn't save your request. You may need contributor access to this page: ask whoever shared it with you."}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(b){e.preventDefault();openBooking(b)}});
+
+/* owner: incoming requests */
+let isOwner=false,bkRows=[],bkLoaded=false;
+const BST=["Requested","Confirmed","Done","Declined"];
+function waLink(c){if(/@/.test(c))return `<a class="btn sm soft" href="mailto:${encodeURIComponent(c)}">Email</a>`;let d=String(c).replace(/\D/g,"");if(d.length===10)d="91"+d;return d.length>=11&&d.length<=13?`<a class="btn sm lime" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>`:""}
+function renderBookings(){
+  const el=$("#bklist");
+  if(!isOwner){$("#bkintro").textContent="This page is only for the site owner.";el.innerHTML=`<div class="empty">Nothing to see here. <a href="#home">Back home</a></div>`;$("#bkcsv").hidden=true;return}
+  $("#bkcsv").hidden=false;
+  if(!bkLoaded){el.innerHTML=`<div class="empty">Loading requests…</div>`;return}
+  const open=bkRows.filter(r=>r.status==="Requested").length;$("#bkintro").textContent=`Only you, the owner, can see this list. ${bkRows.length} request${bkRows.length===1?"":"s"}, ${open} waiting for you.`;
+  el.innerHTML=bkRows.length?bkRows.map(r=>`<div class="card bk"><div class="bk-h"><h3>${esc(r.name||"Someone")}</h3><select data-id="${esc(r.id)}" aria-label="Status for ${esc(r.name||"request")}">${BST.map(s=>`<option ${s===(r.status||"Requested")?"selected":""}>${s}</option>`).join("")}</select></div><p class="small">${esc(r.topic)} · ${esc(r.day)}, ${esc(r.time)} IST</p><p>${esc(r.contact)}</p>${r.note?`<p class="small">“${esc(r.note)}”</p>`:""}<div class="row">${waLink(r.contact||"")}<span class="small">${r.at?new Date(r.at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):""}</span></div></div>`).join(""):`<div class="empty">No requests yet. Share the page and they'll show up here.</div>`;
+}
+async function initOwner(){
+  const u=await use("user");if(!u)return;try{isOwner=!!(await u.isOwner())}catch(e){isOwner=false}
+  if(cur==="bookings")renderBookings();if(!isOwner)return;
+  const btn=$("#bkbtn");btn.hidden=false;const db=await use("db");if(!db)return;
+  const timer=setTimeout(()=>{if(!bkLoaded&&cur==="bookings")$("#bklist").innerHTML=`<div class="empty">Still loading. Check your connection.</div>`},10000);
+  db.collection("bookings").onSnapshot(s=>{clearTimeout(timer);bkLoaded=true;bkRows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));const open=bkRows.filter(r=>(r.status||"Requested")==="Requested").length;btn.textContent=open?`Bookings (${open})`:"Bookings";if(cur==="bookings")renderBookings()},()=>{clearTimeout(timer);bkLoaded=true;if(cur==="bookings")$("#bklist").innerHTML=`<div class="empty">Couldn't load requests.</div>`});
+}
+$("#bklist").addEventListener("change",async e=>{const s=e.target.closest("select[data-id]");if(!s)return;const db=await use("db");if(!db)return;try{await db.doc("bookings/"+s.dataset.id).update({status:s.value});toast("Marked "+s.value);if(s.value==="Confirmed")burst(s,20)}catch(x){toast("Couldn't update that request")}});
+$("#bkcsv").addEventListener("click",async()=>{const dl=await use("downloads");if(!dl){toast("Downloads aren't available here");return}
+  const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const csv=[["Name","Contact","Topic","Day","Time (IST)","Status","Note","Requested at"],...bkRows.map(r=>[r.name,r.contact,r.topic,r.day,r.time,r.status,r.note,r.at?new Date(r.at).toISOString():""])].map(row=>row.map(cell).join(",")).join("\n");
+  try{await dl.save({filename:"top-funnel-call-requests.csv",data:csv});toast("CSV saved")}catch(x){}});
+initOwner();
+
+/* ---------- home ---------- */
+$("#hx").innerHTML=xChips();
+$("#hnews").innerHTML=NEWS.slice(0,4).map(newsCard).join("");
+$("#path").innerHTML=PATH.map((p,i)=>`<li class="pop"><span class="n">${i+1}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><a class="more" href="${p[2]}" ${i===4?'data-lv="Freshers &amp; interns"':""}>${esc(p[3])} ${ARROW}</a>${i===4?` <button class="btn soft sm" type="button" data-book style="margin-top:4px">Book a call</button>`:""}</div></li>`).join("");
+$("#faq").insertAdjacentHTML("beforeend",FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
+$("#hjobs").innerHTML=JOBS.filter(isFresh).slice(0,3).map(jobCard).join("");
+renderHomeCV();
+$("#mbio").textContent=MENTOR.bio;
+let hrole="content";
+rail($("#hroles"),ROLES.map(r=>[r.id,r.n]),hrole,v=>{hrole=v;renderHomeSkills(true)});
+function renderHomeSkills(anim){const r=roleById(hrole);$("#hskills").innerHTML=`<div class="skill" style="background:var(--lime-s);box-shadow:inset 0 0 0 1px #dbe9a8"><b>${esc(r.n)}</b><span class="tag ${enCls(r.en)}">${esc(r.en)}</span><span class="desc">${esc(r.proj)}</span></div>`+skillsHTML(r,false)+`<a class="skill" href="#learn" data-role="${r.id}" style="text-decoration:none;background:var(--cob);color:#fff;box-shadow:none"><b>Check your ${esc(r.n)} skills</b>${ARROW}<span class="desc" style="color:#dfe3ff">Rate yourself and get a free YouTube roadmap</span></a>`;if(anim)stagger($("#hskills"))}
+renderHomeSkills(false);
+$("#hskills").addEventListener("click",e=>{const a=e.target.closest("[data-role]");if(a){lrole=a.dataset.role;store.set("lrole",lrole);pressRail($("#lroles"),lrole)}});
+$("#hcases").innerHTML=[0,1,2].map(i=>caseCard(CASES[i],i)).join("");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-rtab]");if(t)rtab=t.dataset.rtab;const l=e.target.closest("a[data-lv]");if(l){jlv=l.dataset.lv;pressRail($("#jlv"),jlv)}});
+$("#nform").addEventListener("submit",e=>{e.preventDefault();const v=$("#nemail").value.trim(),m=$("#nmsg");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email looks off. Try again?";$("#nemail").focus();return}
+  m.textContent="You're on the list (sample: nothing was sent).";burst(e.submitter||$("#nform .btn"),30)});
+
+/* highlights slider */
+const SLIDES=[
+ {c:"#f1f7d9",fg:"var(--ink)",k:"0 yrs",kl:"experience needed",h:"Fresher? We built this for you.",p:"Internships and first jobs from brands that actually hire freshers.",cta:"See fresher jobs",href:"#jobs",lv:1},
+ {c:"#fdeef3",fg:"var(--ink)",k:"50",kl:"CV templates",h:"A CV in 10 minutes, not 10 drafts.",p:"Pick a role and a style, swap in your story, print to PDF.",cta:"Pick a template",href:"#cv"},
+ {c:"var(--cob)",fg:"#fff",k:"6",kl:"skills per role",h:"Rate your skills. See your gaps.",p:"A two-minute skill check, then a free YouTube roadmap in English or Hindi.",cta:"Take the skill check",href:"#learn"},
+ {c:"#fbf3dc",fg:"var(--ink)",k:"18",kl:"Indian case studies",h:"How Kuku FM got India to pay.",p:"Case study of the week, from The Hard Copy.",cta:"Read the story ↗",href:CASES[1].u,ext:1},
+ {c:"#efecff",fg:"var(--ink)",k:"30",kl:"minutes with Lewin",h:"One call. A clearer plan.",p:"CV review, role advice or interview prep, one-on-one.",cta:"Book a call",book:1}
+];
+const strack=$("#strack"),sdots=$("#sdots");
+strack.innerHTML=SLIDES.map((x,i)=>`<article class="slide${i?"":" on"}" style="--sc:${x.c};--sf:${x.fg}" aria-roledescription="slide" aria-label="${i+1} of ${SLIDES.length}"><div class="sk"><b>${esc(x.k)}</b><span>${esc(x.kl)}</span></div><div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>${x.book?`<button class="btn" type="button" data-book>${esc(x.cta)}</button>`:`<a class="btn" href="${x.href}"${x.ext?' target="_blank" rel="noopener"':""}${x.lv?' data-lv="Freshers &amp; interns"':""}>${esc(x.cta)}</a>`}</div></article>`).join("");
+sdots.innerHTML=SLIDES.map((_,i)=>`<button type="button" role="tab" aria-label="Slide ${i+1}" aria-selected="${!i}"></button>`).join("");
+const slides=[...strack.children];let si=0,sauto=null,shold=false,sVisible=false;
+function goSlide(i){si=(i+slides.length)%slides.length;const x=slides[si];strack.scrollTo({left:x.offsetLeft-strack.offsetLeft-(strack.clientWidth-x.clientWidth)/2,behavior:rm?"auto":"smooth"})}
+function sAuto(){clearInterval(sauto);sauto=null;if(!shold&&sVisible&&cur==="home"&&!document.hidden)sauto=setInterval(()=>goSlide(si+1),5200)}
+const sIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);si=i;slides.forEach((x,k)=>x.classList.toggle("on",k===i));[...sdots.children].forEach((d,k)=>d.setAttribute("aria-selected",k===i))}}),{root:strack,threshold:.6});
+slides.forEach(x=>sIO.observe(x));
+new IntersectionObserver(([e])=>{sVisible=e.isIntersecting;sAuto()}).observe(strack);
+$("#sprev").addEventListener("click",()=>{goSlide(si-1);sAuto()});$("#snext").addEventListener("click",()=>{goSlide(si+1);sAuto()});
+sdots.addEventListener("click",e=>{const b=e.target.closest("button");if(b){goSlide([...sdots.children].indexOf(b));sAuto()}});
+strack.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();goSlide(si+(e.key==="ArrowRight"?1:-1));sAuto()}});
+["pointerenter","focusin"].forEach(ev=>strack.addEventListener(ev,()=>{shold=true;sAuto()}));
+["pointerleave","focusout"].forEach(ev=>strack.addEventListener(ev,()=>{shold=false;sAuto()}));
+let sTouch;strack.addEventListener("touchstart",()=>{shold=true;sAuto();clearTimeout(sTouch)},{passive:true});
+strack.addEventListener("touchend",()=>{clearTimeout(sTouch);sTouch=setTimeout(()=>{shold=false;sAuto()},5000)},{passive:true});
+
+/* v15 motion */
+const EX="cubic-bezier(.16,1,.3,1)";
+function rise(el,d=0,dur=1000,y=18,blur=8){if(!el)return;if(rm)return el.animate([{opacity:0},{opacity:1}],{duration:600,delay:d*.5,easing:"ease-out",fill:"backwards"});return el.animate([{opacity:0,transform:`translateY(${y}px)`,filter:`blur(${blur}px)`},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:dur,delay:d,easing:EX,fill:"backwards"})}
+function countTo(b,n,d=0,dur=1400){if(rm)return;const t0=performance.now()+d;b.textContent="0";const f=t=>{const k=Math.max(0,Math.min((t-t0)/dur,1)),e=1-Math.pow(1-k,4);b.textContent=Math.round(n*e).toLocaleString("en-IN");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+{const top=$(".top");let ticking=false;const on=()=>{top.classList.toggle("scrolled",scrollY>8);ticking=false};addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(on)}},{passive:true});on()}
+function buildFunnel(d){const st=$(".hero .stage");if(!st)return;
+  st.querySelectorAll(".frow").forEach((r,i)=>{const t=d+260+i*140;
+    r.animate([{clipPath:"inset(0 50% 0 50% round 14px)",opacity:.4},{clipPath:"inset(0 0% 0 0% round 14px)",opacity:1}],{duration:1100,delay:t,easing:EX,fill:"backwards"});
+    const b=r.querySelector("b");countTo(b,+b.textContent.replace(/\D/g,"")||+b.dataset.n,t+120,1200);if(!b.dataset.n)b.dataset.n=b.textContent;
+    const pct=r.querySelector("i");if(pct)pct.animate([{opacity:0},{opacity:1}],{duration:600,delay:t+700,easing:"ease-out",fill:"backwards"})});
+  const tc=st.querySelector(".tcard");if(tc)tc.animate([{opacity:0,transform:"translateY(14px) scale(.98)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:900,delay:d+1100,easing:EX,fill:"backwards"})}
+function heroIn(){const h=$(".hero");if(!h)return;
+  const h1=h.querySelector("h1");if(!h1.dataset.split){h1.dataset.split=1;const out=[];h1.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(w=>out.push(/^\s+$/.test(w)||!w?document.createTextNode(w):Object.assign(document.createElement("span"),{textContent:w,className:"w"})));else{const w=document.createElement("span");w.className="w";w.appendChild(n.cloneNode(true));out.push(w)}});h1.replaceChildren(...out);h1.setAttribute("aria-label",h1.textContent)}
+  rise(h.querySelector(".eyebrow"),0,900,10,4);
+  h1.querySelectorAll(".w").forEach((w,i)=>{w.style.display="inline-block";rise(w,120+i*60,1100,22,10)});
+  rise(h.querySelector(".lede"),520,1000,14,6);
+  h.querySelectorAll(".hcta .btn").forEach((b,i)=>rise(b,640+i*80,1000,12,4));
+  rise(h.querySelector(".stage"),760,1300,40,10);buildFunnel(760);
+}
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;revIO.unobserve(el);el.classList.remove("rv");
+  rise(el,0,1100,28,6);
+  const head=el.querySelector(".shead");const grid=[...el.querySelectorAll(":scope > :not(.shead)")];
+  if(head)[...head.children].forEach((c,i)=>rise(c,80+i*70,1000,14,4));
+  el.querySelectorAll(".job,.case,.cvc,.ni,.person,.skill,.path li,.slide,.stats>div").forEach((c,i)=>{if(i<10)rise(c,180+i*60,1000,18,4)});
+  if(el.id==="stats"||el.querySelector("#stats"))0;
+}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+function armReveals(root){root.querySelectorAll(".band:not(.hero)>.wrap, .hero .stats, .hero .logos").forEach(w=>{const r=w.getBoundingClientRect();w.classList.add("rv");revIO.observe(w)})}
+const statIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;statIO.unobserve(e.target);e.target.querySelectorAll("b").forEach((b,i)=>{const n=+b.textContent;if(n)countTo(b,n,200+i*90,1500)})}),{threshold:.4});
+if(!rm&&$("#stats"))statIO.observe($("#stats"));
+let heroDone=false;
+function whenSeen(fn){const go=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",go);requestAnimationFrame(()=>requestAnimationFrame(fn))};if(document.hidden)document.addEventListener("visibilitychange",go);else go()}
+function viewIn(v){const el=$("#v-"+v);if(!el)return;if(v==="home"&&!heroDone){heroDone=true;whenSeen(heroIn)}armReveals(el)}
+
+/* hero: hiring row (static) */
+{const names=[...new Set(JOBS.map(j=>j.c))];const one=names.map((n,i)=>`<span class="lg lg${i%4}"><i></i>${esc(n)}</span>`).join("");$("#mqt").innerHTML=one+(rm?"":`<span style="display:contents" aria-hidden="true">${one}</span>`)}
+var startFlow=function(){},stopFlow=function(){};
+/* v16: rotating activity in the hero card */
+const TOASTS=[["Offer received","Associate Product Marketer · Kiraana Cloud","#2a37d4","K","1h ago"],["Shortlisted","Social Media Executive · Rangoli Beauty","#c4245c","R","2m ago"],["Interview booked","Brand Marketing Intern · Saffron Studio","#0b7a8a","S","9m ago"],["Application viewed","SEO Trainee · Monsoon Media","#8a6a00","M","14m ago"]];
+let tIdx=1,tTimer=null;const ftoast=$("#ftoast");
+function tbar(card){const b=card.querySelector(".tbar");if(b&&!rm)b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:3600,easing:"linear",fill:"forwards"})}
+function nextToast(){if(!ftoast)return;const old=ftoast.querySelector(".tcard:last-child"),x=TOASTS[tIdx++%TOASTS.length],d=document.createElement("div");d.className="tcard";d.innerHTML=`<span class="tm" style="background:${x[2]}">${x[3]}</span><div style="min-width:0"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div><span class="tt">${esc(x[4])}</span><i class="tbar"></i>`;ftoast.appendChild(d);
+  d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateY(16px) scale(.98)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:800,easing:"cubic-bezier(.16,1,.3,1)"});tbar(d);
+  if(old)old.animate(rm?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-10px) scale(.98)",filter:"blur(4px)"}],{duration:500,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"}).onfinish=()=>old.remove()}
+startFlow=function(){if(tTimer||!ftoast)return;tbar(ftoast.querySelector(".tcard"));tTimer=setInterval(nextToast,3600)};
+stopFlow=function(){clearInterval(tTimer);tTimer=null};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopFlow();else if(cur==="home")startFlow()});
+
+
+/* ---------- router ---------- */
+const TABV=["home","jobs","cv","learn","read","people"],VIEWS=[...TABV,"bookings"],TITLES={home:"Top Funnel",jobs:"Jobs",cv:"CV templates",learn:"Skills and roadmaps",read:"Case studies and news",people:"People",bookings:"Bookings"};let cur=null;
+function show(){
+  const h=location.hash.slice(1);
+  if(h==="mentor"){if(cur!=="home"){location.hash="home";setTimeout(()=>$("#mentor").scrollIntoView({behavior:rm?"auto":"smooth"}),80)}else $("#mentor").scrollIntoView({behavior:rm?"auto":"smooth"});return}
+  const v=VIEWS.includes(h)?h:"home";
+  const swap=()=>{
+    for(const el of document.querySelectorAll(".view"))el.hidden=el.dataset.view!==v;
+    document.querySelectorAll(".dnav a,.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    const ti=TABV.indexOf(v),ind=$("#ind");ind.style.opacity=ti<0?0:1;if(ti>=0)ind.style.transform=`translateX(${ti*100}%)`;
+    cur=v;window.scrollTo(0,0);sAuto();
+    if(v==="jobs")renderJobs(true);if(v==="cv")renderCV(true);if(v==="learn")renderLearn(false);if(v==="read")renderRead(true);if(v==="bookings")renderBookings();
+    if(v==="people"){renderPeople(true);sizeGlobe();gOn=false;cancelAnimationFrame(graf);if(gOn)graf=requestAnimationFrame(loop)}else{gOn=false;cancelAnimationFrame(graf)}
+    viewIn(v);if(v==="home"){startFlow();requestAnimationFrame(()=>fitThumbs($("#hcv")))}else stopFlow();
+    popIn($("#v-"+v));
+    document.title=v==="home"?"Top Funnel":`${TITLES[v]} · Top Funnel`;
+  };
+  if(cur&&document.startViewTransition&&!rm&&!document.hidden){const t=document.startViewTransition(swap);t.ready.catch(()=>{});t.finished.catch(()=>{})}else swap();
+}
+addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
