@@ -80,6 +80,14 @@ create policy "poster or admin reads contact" on public.job_contacts
   for select to authenticated
   using (public.is_admin() or exists (select 1 from public.jobs j where j.id = job_id and j.posted_by = auth.uid()));
 
+-- ---------- API access (row-level security above still decides which rows) ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.jobs to anon, authenticated;
+grant insert, update, delete on public.jobs to authenticated;
+grant select, insert on public.job_contacts to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- ---------- make yourself an admin ----------
 -- 1. Sign in once on the live site (/login) so your account exists.
 -- 2. Replace the email below with yours and run just this statement:
