@@ -699,7 +699,7 @@ body{padding-bottom:0}
 <!-- JOBS -->
 <main class="view" id="v-jobs" data-view="jobs" hidden>
   <section class="band phero pad">
-    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Hiring now. Freshers welcome.</h1><p class="lede pop" id="jcount"></p></div>
+    <div class="wrap phead"><h1 class="pop" style="font-size:clamp(34px,9vw,60px)">Hiring now. Freshers welcome.</h1><p class="lede pop" id="jcount"></p><p class="pop"><a class="more" href="/post-job">Hiring? Post a job for free</a></p></div>
   </section>
   <section class="band t-white pad">
     <div class="wrap">
@@ -809,7 +809,7 @@ body{padding-bottom:0}
       <div class="brand"><a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span><b>funnel</b></a><p class="small" style="margin-top:8px;max-width:36ch">India's tidy home for marketers, from first internship onwards: jobs, CVs, skills, stories and people.</p></div>
       <div><h3>Platform</h3><ul><li><a href="#jobs">Jobs</a></li><li><a href="#cv">CV templates</a></li><li><a href="#learn">Skills and roadmaps</a></li><li><a href="#read">Case studies and news</a></li><li><a href="#people">People</a></li></ul></div>
       <div><h3>Freshers</h3><ul><li><a href="#jobs" data-lv="Freshers &amp; interns">Internships</a></li><li><a href="#cv">Fresher CVs</a></li><li><a href="#learn">Skill check</a></li></ul></div>
-      <div><h3>Talk to us</h3><ul><li><a href="#mentor" data-book>Book a call with Lewin</a></li></ul></div>
+      <div><h3>Talk to us</h3><ul><li><a href="#mentor" data-book>Book a call with Lewin</a></li><li><a href="/post-job">Post a job</a></li></ul></div>
     </div>
     <p class="fine">© 2026 Top Funnel · v16. A concept site: jobs, companies, profiles and CV content are sample content. Case studies link to The Hard Copy and news links to its publishers; summaries are our own. YouTube buttons open a YouTube search.</p>
   </div>
@@ -841,7 +841,8 @@ const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const YT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff0000"/><path d="m10 9 5.5 3-5.5 3z" fill="#fff"/></svg>';
 
 /* ---------- data (sample unless linked) ---------- */
-const JOBS=[
+let JOBS_LIVE=false;
+let JOBS=[
  {id:"j1",t:"Marketing Intern",c:"Kulfi Commerce",l:"Bengaluru",r:false,s:"₹25k/month",k:"Growth",lv:"Internship",col:"#3b4cff",d:"1d"},
  {id:"j2",t:"Social Media Executive",c:"Rangoli Beauty",l:"Mumbai",r:false,s:"₹3.6–4.8 LPA",k:"Content",lv:"Fresher",col:"#ff6f9f",d:"5h"},
  {id:"j3",t:"SEO Trainee",c:"Monsoon Media",l:"Remote, India",r:true,s:"₹3–4 LPA",k:"Performance",lv:"Fresher",col:"#c79a00",d:"2d"},
@@ -1031,7 +1032,7 @@ rail($("#jcats"),["All","Growth","Brand","Content","Performance","Product"],"All
 function renderJobs(anim){
   const q=jq.value.trim().toLowerCase();
   const m=JOBS.filter(j=>(jcat==="All"||j.k===jcat)&&(jlv==="All levels"||(jlv==="Freshers & interns"?isFresh(j):j.lv===jlv))&&(!jremote.checked||j.r)&&(!q||[j.t,j.c,j.l,j.k,j.lv].join(" ").toLowerCase().includes(q)));
-  $("#jcount").textContent=`${m.length} of ${JOBS.length} roles · ${JOBS.filter(isFresh).length} open to freshers · ${saved.size} saved`;
+  $("#jcount").textContent=`${m.length} of ${JOBS.length} roles · ${JOBS.filter(isFresh).length} open to freshers · ${saved.size} saved${JOBS_LIVE?"":" · sample listings"}`;
   jlist.innerHTML=m.length?m.map(jobCard).join(""):`<div class="empty">No roles match yet. Try another filter, or turn off Remote only.</div>`;
   if(anim)stagger(jlist);
 }
@@ -1049,11 +1050,11 @@ function openJob(id,from){
   const who=isFresh(j)?"Freshers and final-year students welcome. No full-time experience needed: show us an internship, a college project or a page you've grown.":`You've done this kind of work for ${j.lv==="3+ yrs"?"three years or more":"one to three years"} and can talk through results you drove.`;
   openSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="mark" style="background:${j.col};grid-row:auto">${esc(j.c[0])}</span><div><b>${esc(j.c)}</b><div class="small">${esc(j.l)} · posted ${esc(j.d)} ago</div></div></div>
   <h2 id="stitle">${esc(j.t)}</h2><div class="meta" style="margin-top:10px"><span class="tag ${isFresh(j)?"lime":""}">${esc(j.lv)}</span><span class="tag cob">${esc(j.k)}</span>${j.r?'<span class="tag">Remote</span>':""}<span class="tag">${esc(j.s)}</span></div>
-  <p style="margin-top:16px">${esc(j.c)} is hiring a ${esc(j.t.toLowerCase())} to help the team grow with more craft and less noise. You'll work closely with the marketing lead, product and design.</p>
+  ${j.desc?`<p style="margin-top:16px;white-space:pre-wrap">${esc(j.desc)}</p>`:`<p style="margin-top:16px">${esc(j.c)} is hiring a ${esc(j.t.toLowerCase())} to help the team grow with more craft and less noise. You'll work closely with the marketing lead, product and design.</p>
   <h3 style="margin-top:18px">What you'll do</h3><ul>${DUTY[j.k].map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
-  <h3 style="margin-top:14px">Who should apply</h3><p style="margin-top:6px">${esc(who)}</p>
-  <div class="acts"><a class="btn soft" href="#cv" data-close>Get a CV template</a><button class="btn soft" type="button" data-book>Prep with Lewin</button><button class="btn" type="button" data-act="apply" ${applied.has(id)?"disabled":""}>${applied.has(id)?"Applied ✓":"Apply now"}</button></div>`,from,e=>{
-    const a=e.target.closest("[data-act=apply]");if(a&&!applied.has(id)){applied.add(id);store.set("applied",[...applied]);a.textContent="Applied ✓";a.disabled=true;burst(a,34);toast("Application sent. All the best!")}});
+  <h3 style="margin-top:14px">Who should apply</h3><p style="margin-top:6px">${esc(who)}</p><p class="small" style="margin-top:12px">Sample listing, shown until real roles are live.</p>`}
+  <div class="acts"><a class="btn soft" href="#cv" data-close>Get a CV template</a><button class="btn soft" type="button" data-book>Prep with Lewin</button>${j.url?`<a class="btn" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer" data-act="apply">${j.url.startsWith("mailto:")?"Apply by email":"Apply on their site"}</a>`:`<button class="btn" type="button" data-act="apply" ${applied.has(id)?"disabled":""}>${applied.has(id)?"Applied ✓":"Apply now"}</button>`}</div>`,from,e=>{
+    const a=e.target.closest("[data-act=apply]");if(a&&j.url){applied.add(id);store.set("applied",[...applied]);return}if(a&&!applied.has(id)){applied.add(id);store.set("applied",[...applied]);a.textContent="Applied ✓";a.disabled=true;burst(a,34);toast("Application sent. All the best!")}});
 }
 
 /* ---------- CV templates ---------- */
@@ -1272,7 +1273,8 @@ $("#hx").innerHTML=xChips();
 $("#hnews").innerHTML=NEWS.slice(0,4).map(newsCard).join("");
 $("#path").innerHTML=PATH.map((p,i)=>`<li class="pop"><span class="n">${i+1}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><a class="more" href="${p[2]}" ${i===4?'data-lv="Freshers &amp; interns"':""}>${esc(p[3])} ${ARROW}</a>${i===4?` <button class="btn soft sm" type="button" data-book style="margin-top:4px">Book a call</button>`:""}</div></li>`).join("");
 $("#faq").insertAdjacentHTML("beforeend",FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
-$("#hjobs").innerHTML=JOBS.filter(isFresh).slice(0,3).map(jobCard).join("");
+function renderHomeJobs(){const f=JOBS.filter(isFresh);$("#hjobs").innerHTML=(f.length?f:JOBS).slice(0,3).map(jobCard).join("")}
+renderHomeJobs();
 renderHomeCV();
 $("#mbio").textContent=MENTOR.bio;
 let hrole="content";
@@ -1345,7 +1347,12 @@ function whenSeen(fn){const go=()=>{if(document.hidden)return;document.removeEve
 function viewIn(v){const el=$("#v-"+v);if(!el)return;if(v==="home"&&!heroDone){heroDone=true;whenSeen(heroIn)}armReveals(el)}
 
 /* hero: hiring row (static) */
-{const names=[...new Set(JOBS.map(j=>j.c))];const one=names.map((n,i)=>`<span class="lg lg${i%4}"><i></i>${esc(n)}</span>`).join("");$("#mqt").innerHTML=one+(rm?"":`<span style="display:contents" aria-hidden="true">${one}</span>`)}
+function renderHiring(){const names=[...new Set(JOBS.map(j=>j.c))];const one=names.map((n,i)=>`<span class="lg lg${i%4}"><i></i>${esc(n)}</span>`).join("");const dup=!rm&&names.length>=6;$("#mqt").innerHTML=one+(dup?`<span style="display:contents" aria-hidden="true">${one}</span>`:"");$("#mqt").style.animation=dup?"":"none";$("#mqt").style.width=dup?"":"auto";$("#mqt").style.flexWrap=dup?"":"wrap";$("#mqt").style.justifyContent=dup?"":"center"}
+renderHiring();
+function safeUrl(u){return /^(https:\/\/|mailto:)/i.test(u)?u:"#"}
+/* real jobs from the database, when this page is served by the Next.js app */
+(async()=>{if(location.protocol==="file:")return;try{const r=await fetch("/api/jobs",{headers:{accept:"application/json"}});if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))return;const d=await r.json();if(!d.live||!Array.isArray(d.jobs)||!d.jobs.length)return;
+  JOBS=d.jobs;JOBS_LIVE=true;renderHomeJobs();renderHiring();if(cur==="jobs")renderJobs(false)}catch(e){}})();
 var startFlow=function(){},stopFlow=function(){};
 /* v16: rotating activity in the hero card */
 const TOASTS=[["Offer received","Associate Product Marketer · Kiraana Cloud","#2a37d4","K","1h ago"],["Shortlisted","Social Media Executive · Rangoli Beauty","#c4245c","R","2m ago"],["Interview booked","Brand Marketing Intern · Saffron Studio","#0b7a8a","S","9m ago"],["Application viewed","SEO Trainee · Monsoon Media","#8a6a00","M","14m ago"]];
