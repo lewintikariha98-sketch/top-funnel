@@ -32,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>top</span> <b>funnel</b>
           </a>
           <nav>
-            <a href="/#jobs">Jobs</a>
+            <a href="/jobs">Jobs</a>
+            <a href="/cv-templates">CVs</a>
+            <a href="/careers">Careers</a>
             <a href="/post-job">Post a job</a>
           </nav>
         </header>
