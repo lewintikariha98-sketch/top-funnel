@@ -20,6 +20,6 @@ export function GET() {
 })();`
     : "/* Google Analytics is off: NEXT_PUBLIC_GA_ID is not set. */";
   return new Response(body, {
-    headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=300" },
+    headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=86400, stale-while-revalidate=604800" },
   });
 }
