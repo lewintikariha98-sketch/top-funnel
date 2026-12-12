@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg", apple: "/apple-icon" },
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", images: [{ url: "/og", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/og"] },
 };
@@ -17,9 +17,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        {/* Self-hosted Onest (same files as Google Fonts): no third-party round trip before first paint. */}
+        <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link href="/fonts/fonts.css" rel="stylesheet" />
       </head>
       <body>
         <header className="top">
