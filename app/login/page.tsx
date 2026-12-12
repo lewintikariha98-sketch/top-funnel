@@ -3,6 +3,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { browserClient } from "@/lib/supabase";
 import { NotConfigured } from "../NotConfigured";
+import { track } from "@/lib/track";
 
 function safeNext(n: string | null) {
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/post-job";
@@ -21,9 +22,10 @@ function Login() {
     e.preventDefault();
     setState("sending");
     const { error } = await db!.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
-    if (error) { setState("error"); setMsg(error.message); } else setState("sent");
+    if (error) { setState("error"); setMsg(error.message); } else { setState("sent"); track("login_link_sent", { method: "email" }); }
   }
   async function google() {
+    track("login_start", { method: "google" });
     const { error } = await db!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
     if (error) { setState("error"); setMsg(error.message); }
   }

@@ -16,16 +16,7 @@ export function GET() {
   window.gtag = gtag;
   gtag("js", new Date());
   gtag("config", "${id}");
-  // Key actions as GA4 events.
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a,button") : null;
-    if (!a) return;
-    var text = (a.textContent || "").trim();
-    var href = a.getAttribute("href") || "";
-    if (/^Apply (by email|on their site)/.test(text)) gtag("event", "apply_click", { method: text.indexOf("email") > -1 ? "email" : "website", link_url: href });
-    else if (href.indexOf("/post-job") === 0) gtag("event", "post_job_click");
-    else if (/book a call/i.test(text)) gtag("event", "book_call_open");
-  }, true);
+  // App pages (post a job, sign in, admin) send their own events via window.gtag.
 })();`
     : "/* Google Analytics is off: NEXT_PUBLIC_GA_ID is not set. */";
   return new Response(body, {

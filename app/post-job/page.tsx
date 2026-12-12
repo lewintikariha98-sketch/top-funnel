@@ -4,6 +4,7 @@ import { browserClient } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
 import { CATEGORIES, COLORS, LEVELS, ago, type Job } from "@/lib/jobs";
 import { NotConfigured } from "../NotConfigured";
+import { track } from "@/lib/track";
 
 const EMPTY = {
   title: "", company: "", location: "", remote: false, salary: "",
@@ -57,6 +58,7 @@ export default function PostJob() {
     const c = await db!.from("job_contacts").insert({ job_id: data.id, contact_name: f.contact_name.trim(), contact_email: f.contact_email.trim() });
     setBusy(false);
     if (c.error) { setErr("The job was saved, but your contact details weren't. " + friendly(c.error.message)); return; }
+    track("job_post_submit", { job_category: f.category, job_level: f.level, remote: f.remote ? "yes" : "no" });
     setDone(true); setF({ ...EMPTY, contact_email: user!.email ?? "" }); loadMine();
   }
 

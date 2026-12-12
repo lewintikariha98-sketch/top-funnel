@@ -1388,6 +1388,40 @@ function show(){
 }
 addEventListener("hashchange",show);
 show();
+/* ---------- analytics: GA4 events (loaded by /ga.js; silent when GA is off) ---------- */
+function tf(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(x){}}
+(function(){
+  let lastJob=null;
+  const pre=(o,fn)=>function(){try{fn.apply(this,arguments)}catch(x){}return o.apply(this,arguments)};
+  const jp=j=>({job_id:j.id,job_title:j.t,company:j.c,job_category:j.k,job_level:j.lv,remote:j.r?"yes":"no",listing_type:JOBS_LIVE?"live":"sample"});
+  // These functions are declared in this block, so reassigning them here changes what the page calls.
+  if(typeof openJob==="function")openJob=pre(openJob,id=>{const j=JOBS.find(x=>x.id===id);if(j){lastJob=j;tf("job_view",jp(j))}});
+  if(typeof openCV==="function")openCV=pre(openCV,id=>{const t=TPL.find(x=>x.id===id);if(t)tf("cv_template_view",{template_id:id,cv_role:t.role.n,cv_style:t.style})});
+  // Booking lives in its own scope, so watch its button and form instead.
+  document.addEventListener("click",e=>{if(e.target.closest("[data-book]"))tf("book_call_open",{section:cur})},true);
+  document.addEventListener("submit",e=>{if(e.target.id==="bform")tf("book_call_submit",{section:cur})},true);
+  const TOASTS={"Call requested":"book_call_request","CV template downloaded":"cv_template_download","Saved for later":"job_save","Removed from saved":"job_unsave","Application sent. All the best!":"application_sent"};
+  if(typeof toast==="function")toast=pre(toast,m=>{const s=String(m);if(TOASTS[s])tf(TOASTS[s],lastJob&&/job|application/.test(TOASTS[s])?jp(lastJob):{});else if(/^Fresher-ready for /.test(s))tf("roadmap_ready",{cv_role:s.replace(/^Fresher-ready for |!$/g,"")});else if(/^Roadmap complete: /.test(s))tf("roadmap_complete",{cv_role:s.replace(/^Roadmap complete: |!$/g,"")});else if(/^Request sent to /.test(s))tf("people_connect",{})});
+  // Sections are hash views, so record each one the visitor opens.
+  let lastSec="";const sec=()=>{const h=(location.hash.slice(1)||"home");if(h!==lastSec){lastSec=h;tf("section_view",{section:h})}};
+  addEventListener("hashchange",sec);setTimeout(sec,1500);
+  // Search (debounced) and filters.
+  let sq;jq.addEventListener("input",()=>{clearTimeout(sq);sq=setTimeout(()=>{const q=jq.value.trim();if(q.length>1)tf("search",{search_term:q.slice(0,80),section:"jobs"})},1200)});
+  jremote.addEventListener("change",()=>tf("filter_select",{filter_group:"jremote",filter_value:jremote.checked?"remote only":"any"}));
+  document.addEventListener("click",e=>{
+    const c=e.target.closest(".rail .chip");if(c){const r=c.closest(".rail");tf("filter_select",{filter_group:r&&r.id||"rail",filter_value:String(c.dataset.v||c.textContent).slice(0,60)})}
+    const a=e.target.closest("a");
+    const ap=e.target.closest("[data-act=apply]");
+    if(ap&&lastJob){const u=lastJob.url||"";tf("apply_click",Object.assign({method:/^mailto:/.test(u)?"email":u?"website":"on_site"},jp(lastJob)))}
+    if(a&&(a.getAttribute("href")||"").indexOf("/post-job")===0)tf("post_job_click",{section:cur});
+    const act=e.target.closest("[data-act]");if(act&&act.dataset.act!=="apply"&&act.closest(".sheet"))tf({dl:"cv_download_click",copy:"cv_copy",flip:"cv_version_toggle"}[act.dataset.act]||"sheet_action",{});
+    if(e.target.closest("#lcopy"))tf("roadmap_copy",{});
+    if(e.target.closest("#lcv"))tf("roadmap_to_cv",{});
+    const sk=e.target.closest("#v-learn .seg button");if(sk)tf("skill_rate",{skill_level:sk.dataset.lv});
+    const rt=e.target.closest("[data-rtab]");if(rt)tf("read_tab",{read_tab:rt.dataset.rtab});
+  },true);
+})();
+
 }
 </script>
 </body>

@@ -4,6 +4,7 @@ import { browserClient } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
 import { ago, type Job } from "@/lib/jobs";
 import { NotConfigured } from "../NotConfigured";
+import { track } from "@/lib/track";
 
 type Row = Job & { job_contacts: { contact_name: string; contact_email: string } | null };
 type Tab = "pending" | "approved" | "rejected";
@@ -35,7 +36,7 @@ export default function Admin() {
 
   async function review(id: string, status: Tab) {
     const { error } = await db!.from("jobs").update({ status, reviewed_at: new Date().toISOString() }).eq("id", id);
-    if (error) setMsg(error.message); else { setMsg(status === "approved" ? "Approved. It's live on the site within a minute." : "Moved."); load(); }
+    if (error) setMsg(error.message); else { track("job_review", { review_status: status }); setMsg(status === "approved" ? "Approved. It's live on the site within a minute." : "Moved."); load(); }
   }
 
   return (
