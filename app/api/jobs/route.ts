@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { supabaseKey, supabaseReady, supabaseUrl } from "@/lib/supabase";
 import { ago, type Job } from "@/lib/jobs";
+import { jobPath } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -28,6 +29,7 @@ export async function GET() {
     d: ago(j.created_at),
     desc: j.description,
     url: j.apply_url,
+    p: jobPath(j),
   }));
   return Response.json({ live: true, jobs });
 }

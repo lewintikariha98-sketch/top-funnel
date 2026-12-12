@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { SITE, SITE_DESC, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Top Funnel",
-  description: "Jobs, CVs and skills for freshers and early-career marketers in India.",
+  metadataBase: new URL(SITE),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESC,
+  applicationName: SITE_NAME,
+  icons: { icon: "/favicon.svg" },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN", images: [{ url: "/og", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/og"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
