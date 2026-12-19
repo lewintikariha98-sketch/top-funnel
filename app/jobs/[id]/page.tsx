@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { boardOf } from "@/lib/import/sources";
 import { SITE, approvedJob, isOpen, jobPath, jobPostingLd, ldJson } from "@/lib/seo";
 import { ApplyLink } from "../ApplyLink";
 
@@ -32,6 +33,8 @@ export default async function JobPage({ params }: Props) {
   if (!j) notFound();
   if (`/jobs/${seg}` !== jobPath(j)) permanentRedirect(jobPath(j));
   const open = isOpen(j);
+  // Jobs from remote job boards: credit the board, and keep them out of Google job search as the boards ask.
+  const board = boardOf(j.source);
   const crumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -43,7 +46,7 @@ export default async function JobPage({ params }: Props) {
   };
   return (
     <>
-      {open && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jobPostingLd(j)) }} />}
+      {open && !board && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jobPostingLd(j)) }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs) }} />
       <nav className="muted" aria-label="Breadcrumb" style={{ marginBottom: 14 }}>
         <Link href="/jobs">All jobs</Link> / {j.category}
@@ -70,6 +73,11 @@ export default async function JobPage({ params }: Props) {
           {j.remote && <span className="tag">Remote</span>}
           <span className="tag">{j.salary}</span>
         </div>
+        {board && (
+          <p className="muted" style={{ marginTop: 18 }}>
+            Listed on <a href={j.apply_url || board.home} target="_blank" rel="noopener">{board.name}</a>. Apply there.
+          </p>
+        )}
         <p style={{ whiteSpace: "pre-wrap", marginTop: 22 }}>{j.description}</p>
         {open ? (
           <div className="row" style={{ marginTop: 24 }}>

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE, approvedJobs, isOpen, jobPath } from "@/lib/seo";
 import { careerSitemap } from "@/lib/sitemap-careers";
 import { cvSitemap } from "@/lib/sitemap-cv";
+import { POSTS } from "@/lib/blog-posts";
 
 export const revalidate = 3600;
 
@@ -14,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/post-job`, changeFrequency: "monthly", priority: 0.6 },
     ...cvSitemap,
     ...careerSitemap,
+    { url: `${SITE}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    ...POSTS.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...jobs.map((j) => ({
       url: SITE + jobPath(j),
       lastModified: new Date(j.created_at),

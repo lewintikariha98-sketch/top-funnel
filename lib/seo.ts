@@ -10,8 +10,8 @@ export const SITE_DESC =
 /** How long a job counts as open for Google Jobs, counted from when it was posted. */
 export const VALID_DAYS = 60;
 
-export type PublicJob = Omit<Job, "status">;
-const COLS = "id,title,company,location,remote,salary,category,level,description,apply_url,color,created_at";
+export type PublicJob = Omit<Job, "status"> & { last_seen_at?: string | null; source?: string | null };
+const COLS = "id,title,company,location,remote,salary,category,level,description,apply_url,color,created_at,last_seen_at,source";
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function db() {
@@ -48,14 +48,16 @@ const slug = (s: string) =>
 export const jobPath = (j: Pick<PublicJob, "id" | "title" | "company">) =>
   `/jobs/${[slug(j.title), slug(j.company)].filter(Boolean).join("-")}-${j.id}`;
 
-export const expiresAt = (j: Pick<PublicJob, "created_at">) =>
-  new Date(new Date(j.created_at).getTime() + VALID_DAYS * 864e5);
+/** Posted jobs stay open VALID_DAYS; imported ones stay open while the daily import still finds them (plus a week). */
+export const expiresAt = (j: Pick<PublicJob, "created_at" | "last_seen_at">) =>
+  new Date(Math.max(new Date(j.created_at).getTime() + VALID_DAYS * 864e5, j.last_seen_at ? new Date(j.last_seen_at).getTime() + 7 * 864e5 : 0));
 
-export const isOpen = (j: Pick<PublicJob, "created_at">) => expiresAt(j).getTime() > Date.now();
+export const isOpen = (j: Pick<PublicJob, "created_at" | "last_seen_at">) => expiresAt(j).getTime() > Date.now();
 
 /** Reads "₹4–6 LPA", "3.5 lakh", "₹15k/month" and the like. Returns null when unsure. */
 export function salaryRange(s: string): { min: number; max: number; unit: "YEAR" | "MONTH" } | null {
   const t = s.toLowerCase().replace(/,/g, "");
+  if (/\$|usd|€|eur|£|gbp/.test(t)) return null; // only rupee salaries go into structured data
   const nums = (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => n > 0);
   if (!nums.length || nums.length > 2) return null;
   let unit: "YEAR" | "MONTH";

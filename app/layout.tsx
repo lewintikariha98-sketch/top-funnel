@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { SITE, SITE_DESC, SITE_NAME } from "@/lib/seo";
+import { AccountLink } from "./AccountLink";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -35,7 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/jobs">Jobs</a>
             <a href="/cv-templates">CVs</a>
             <a href="/careers">Careers</a>
+            <a href="/blog">Blog</a>
             <a href="/post-job">Post a job</a>
+            <AccountLink />
           </nav>
         </header>
         <main className="shell">{children}</main>

@@ -32,6 +32,18 @@ npm install
 npm run dev
 ```
 
+## Admin area, activity and imports
+
+Run `supabase/migrations/0002_activity_imports.sql`, then `0003_applications.sql`, in the Supabase SQL Editor before deploying this version: the job pages read columns 0002 adds, and the apply form saves to the `applications` table 0003 makes.
+
+- **Make someone an admin.** They sign up at `/login` with their email. Then run, in the SQL Editor:
+  `insert into public.admins (user_id) select id from auth.users where email = 'their@email';`
+  The header then shows them an Admin link, which goes to `/admin`.
+- **Applicants.** The Apply button opens a short form (name, email, optional WhatsApp, city, experience, CV link). It saves to `applications`, then shows the company's own apply link. See them at `/admin/applicants`, change their status, or download a CSV.
+- **What `/admin` shows.** Visitors, job views, applies, CV downloads, call requests (with status), every tracked action, sign-ups, the jobs to review, and the imports. Every action the site sends to Google Analytics is also saved in the `events` table, which is how the admin pages can list them.
+- **Imports.** `lib/import/sources.ts` lists the company job boards (Greenhouse, Lever, Ashby, SmartRecruiters), the remote job boards (Himalayas, We Work Remotely, Remote OK, Jobicy) and the RSS feeds. Only marketing roles are kept, and only when they are in India or remote and open to India (worldwide or APAC). Jobs from the remote boards credit the board and are kept out of Google's job markup, as their terms ask. Articles keep only the headline, link, date and a short excerpt.
+- **Daily run.** `vercel.json` runs `/api/cron/import` every day at 00:30 UTC (6:00 IST). In Vercel, under Settings > Environment Variables, add `SUPABASE_SERVICE_ROLE_KEY` (from Supabase, Settings > API) and `CRON_SECRET` (any long random text), then redeploy. Without them, use the Import buttons on `/admin/imports`.
+
 ## Notes
 
 - CV templates, roadmaps, case studies and news are still built into `public/site.html`.

@@ -320,8 +320,8 @@ footer .fine{margin-top:26px;font-size:13px;color:var(--mute)}
 .bform fieldset{border:0;margin:0;padding:0;min-width:0}
 .bform legend{font-weight:700;margin-bottom:10px;padding:0}
 .bform label{display:grid;gap:6px;font-weight:700;font-size:14px}
-.bform input,.bform textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font:500 16px Onest,Figtree,sans-serif;color:var(--ink);resize:vertical}
-.bform input:focus,.bform textarea:focus{outline:none;border-color:var(--cob);box-shadow:0 0 0 4px rgb(59 76 255/.12)}
+.bform input,.bform textarea,.bform select{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font:500 16px Onest,Figtree,sans-serif;color:var(--ink);resize:vertical}
+.bform input:focus,.bform textarea:focus,.bform select:focus{outline:none;border-color:var(--cob);box-shadow:0 0 0 4px rgb(59 76 255/.12)}
 .lt{background:linear-gradient(135deg,var(--cob),var(--pink-d))}
 .mentor-h{display:flex;gap:14px;align-items:center;margin-top:8px;padding-right:44px}
 .mentor-h .av{flex:none}
@@ -611,7 +611,8 @@ body{padding-bottom:0}
 <header class="top pad">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span> <b>funnel</b></a>
-    <nav class="dnav" aria-label="Main"><a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV templates</a><a href="#learn">Skills</a><a href="#read">Read</a><a href="#people">People</a></nav>
+    <nav class="dnav" aria-label="Main"><a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV templates</a><a href="#learn">Skills</a><a href="#read">Read</a><a href="/blog">Blog</a></nav>
+    <a class="btn sm soft" id="acct" href="/login">Sign in</a>
     <a class="btn sm soft" id="bkbtn" href="#bookings" hidden>Bookings</a>
     <button class="btn sm" type="button" data-book>Book a call</button>
   </div>
@@ -634,7 +635,7 @@ body{padding-bottom:0}
           <div class="frow" style="--w:68%;--fb:#d6dbff"><span>Interviews<i>19%</i></span><b>9</b></div>
           <div class="frow last" style="--w:54%;--fb:#3b4cff"><span>Offers<i>22%</i></span><b>2</b></div>
         </div>
-        <div class="ftoast" id="ftoast"><div class="tcard"><span class="tm" style="background:#2a37d4">K</span><div style="min-width:0"><b>Offer received</b><span>Associate Product Marketer · Kiraana Cloud</span></div><span class="tt">1h ago</span></div><i class="tbar"></i></div>
+        <div class="ftoast" id="ftoast"><div class="tcard"><span class="tm" style="background:#3b4cff">T</span><div style="min-width:0"><b>New roles every morning</b><span>From company career pages and remote job boards</span></div><span class="tt">Daily</span><i class="tbar"></i></div>
       </div>
       <div class="stats" id="stats">
         <div><b>50</b><span>CV templates, each with a fresher version</span></div>
@@ -740,7 +741,7 @@ body{padding-bottom:0}
         <label class="switch pop" for="jremote"><input type="checkbox" id="jremote">Remote only</label>
       </div>
       <div class="jobs" id="jlist"></div>
-      <p class="small" style="margin-top:14px">Companies, roles and salaries are sample content. LPA means lakh per annum.</p>
+      <p class="small" style="margin-top:14px">Roles come from company career pages, remote job boards and employers who post here. Apply links go to the employer. LPA means lakh per annum.</p>
     </div>
   </section>
 </main>
@@ -820,7 +821,7 @@ body{padding-bottom:0}
     <div class="wrap">
       <div class="rail pop" id="pcats" role="group" aria-label="Filter" style="margin-bottom:16px"></div>
       <div class="people" id="plist"></div>
-      <p class="small" style="margin-top:14px">People on this page are sample profiles.</p>
+      
     </div>
   </section>
 </main>
@@ -837,11 +838,11 @@ body{padding-bottom:0}
   <div class="wrap">
     <div class="grid">
       <div class="brand"><a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span> <b>funnel</b></a><p class="small" style="margin-top:8px;max-width:36ch">India's tidy home for marketers, from first internship onwards: jobs, CVs, skills, stories and people.</p></div>
-      <div><h3>Platform</h3><ul><li><a href="#jobs">Jobs</a></li><li><a href="/jobs">All live listings</a></li><li><a href="#cv">CV templates</a></li><li><a href="/cv-templates">CV templates by role</a></li><li><a href="#learn">Skills and roadmaps</a></li><li><a href="/careers">Marketing career guides</a></li><li><a href="#read">Case studies and news</a></li><li><a href="#people">People</a></li></ul></div>
+      <div><h3>Platform</h3><ul><li><a href="#jobs">Jobs</a></li><li><a href="/jobs">All live listings</a></li><li><a href="#cv">CV templates</a></li><li><a href="/cv-templates">CV templates by role</a></li><li><a href="#learn">Skills and roadmaps</a></li><li><a href="/careers">Marketing career guides</a></li><li><a href="#read">Case studies and news</a></li><li><a href="/blog">Blog</a></li></ul></div>
       <div><h3>Freshers</h3><ul><li><a href="#jobs" data-lv="Freshers &amp; interns">Internships</a></li><li><a href="#cv">Fresher CVs</a></li><li><a href="#learn">Skill check</a></li></ul></div>
       <div><h3>Talk to us</h3><ul><li><a href="#mentor" data-book>Book a call with Lewin</a></li><li><a href="/post-job">Post a job</a></li></ul></div>
     </div>
-    <p class="fine">© 2026 Top Funnel · v16. A concept site: jobs, companies, profiles and CV content are sample content. Case studies link to The Hard Copy and news links to its publishers; summaries are our own. YouTube buttons open a YouTube search.</p>
+    <p class="fine">© 2026 Top Funnel. Jobs come from company career pages, remote job boards and employers who post here; apply links go to the employer. Case studies and news link to their publishers; summaries are our own. <a href="/blog">Blog</a> · <a href="/login">Sign in</a></p>
   </div>
 </footer>
 
@@ -852,7 +853,7 @@ body{padding-bottom:0}
   <a href="#cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M9 12h6M9 16h6"/><circle cx="10" cy="8.5" r="1.2"/></svg><span>CVs</span></a>
   <a href="#learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3 0 3-6 6-6s3 4 6 4 3-8 4-10"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="6" r="1.8"/></svg><span>Skills</span></a>
   <a href="#read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>Read</span></a>
-  <a href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.6 4.5 5.3"/></svg><span>People</span></a>
+  <a href="/blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Blog</span></a>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -865,28 +866,16 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k,d){try{const v=localStorage.getItem("tf-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("tf-"+k,JSON.stringify(v))}catch(e){}}};
+const vid=()=>{let v=store.get("vid","");if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).slice(0,18);store.set("vid",v)}return v};
 const use=n=>{try{return window.claude&&window.claude.use?Promise.race([window.claude.use(n),new Promise(r=>setTimeout(()=>r(null),10000))]).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
 const YT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff0000"/><path d="m10 9 5.5 3-5.5 3z" fill="#fff"/></svg>';
 
-/* ---------- data (sample unless linked) ---------- */
+/* ---------- data ---------- */
 let JOBS_LIVE=false;
 const HOME_TITLE=document.title;
-let JOBS=[
- {id:"j1",t:"Marketing Intern",c:"Kulfi Commerce",l:"Bengaluru",r:false,s:"₹25k/month",k:"Growth",lv:"Internship",col:"#3b4cff",d:"1d"},
- {id:"j2",t:"Social Media Executive",c:"Rangoli Beauty",l:"Mumbai",r:false,s:"₹3.6–4.8 LPA",k:"Content",lv:"Fresher",col:"#ff6f9f",d:"5h"},
- {id:"j3",t:"SEO Trainee",c:"Monsoon Media",l:"Remote, India",r:true,s:"₹3–4 LPA",k:"Performance",lv:"Fresher",col:"#c79a00",d:"2d"},
- {id:"j4",t:"Content Writer (Hindi & English)",c:"Tiffin Box",l:"Remote, India",r:true,s:"₹3.5–5 LPA",k:"Content",lv:"Fresher",col:"#a3401c",d:"12h"},
- {id:"j5",t:"Brand Marketing Intern",c:"Saffron Studio",l:"Delhi NCR",r:false,s:"₹20k/month",k:"Brand",lv:"Internship",col:"#0b7a8a",d:"6h"},
- {id:"j6",t:"CRM Executive",c:"Bharat Bazaar",l:"Hyderabad",r:false,s:"₹4.5–6 LPA",k:"Growth",lv:"Fresher",col:"#7a3cff",d:"3d"},
- {id:"j7",t:"Associate Product Marketer",c:"Kiraana Cloud",l:"Bengaluru",r:false,s:"₹8–12 LPA",k:"Product",lv:"Fresher",col:"#2a37d4",d:"5d"},
- {id:"j8",t:"Performance Marketing Associate",c:"Paisa Pal",l:"Gurugram",r:false,s:"₹6–9 LPA",k:"Performance",lv:"1–3 yrs",col:"#0f9b6c",d:"3d"},
- {id:"j9",t:"Growth Analyst",c:"Masala Mobility",l:"Pune",r:false,s:"₹7–10 LPA",k:"Growth",lv:"1–3 yrs",col:"#7a3cff",d:"2d"},
- {id:"j10",t:"Community Manager",c:"Chai Circle",l:"Remote, India",r:true,s:"₹6–8 LPA",k:"Content",lv:"1–3 yrs",col:"#a3401c",d:"1w"},
- {id:"j11",t:"Brand Manager",c:"Desi Threads",l:"Mumbai",r:false,s:"₹18–24 LPA",k:"Brand",lv:"3+ yrs",col:"#e0662f",d:"1d"},
- {id:"j12",t:"Product Marketing Manager",c:"Kiraana Cloud",l:"Bengaluru",r:false,s:"₹22–30 LPA",k:"Product",lv:"3+ yrs",col:"#2a37d4",d:"4d"}
-];
+let JOBS=[];let JOBS_STATE="loading"; // filled from /api/jobs (real listings only)
 const isFresh=j=>j.lv==="Internship"||j.lv==="Fresher";
 const DUTY={Growth:["Help run the acquisition and activation funnel","Set up experiments and share what you learn every week","Work with product on onboarding, offers and WhatsApp nudges"],Brand:["Keep the brand voice sharp across every touchpoint","Brief and manage creative partners","Help plan launches and festive campaigns"],Content:["Write and edit across blog, social and newsletter","Grow an audience on the channels that matter","Turn customer stories into content people share"],Performance:["Run paid and search campaigns with care","Build clean reports the team actually reads","Test creatives and landing pages relentlessly"],Product:["Position new features and write the launch story","Equip sales with crisp messaging","Talk to customers every week"]};
 /* roles. sk: [skill, tier 1 core/2 useful/3 bonus, what it means]. road: [stage, title, why, youtube search] */
@@ -996,18 +985,7 @@ const NEWS=[
 ];
 const NTAG={Industry:"cob",AI:"lime",Campaign:"pink",Awards:"",Agency:"",People:""};
 const XS=[["#marketing India","%23marketing%20India"],["#advertising India","%23advertising%20India"],["D2C India","D2C%20India%20marketing"],["Indian ads","Indian%20ad%20campaign"]];
-const PEOPLE=[
- {id:"p1",n:"Priya Nair",r:"Growth PM",k:"Growth",city:"Bengaluru",lat:12.97,lon:77.59,col:"#3b4cff",on:true,m:true,lab:1},
- {id:"p2",n:"Rohan Mehta",r:"Performance lead",k:"Performance",city:"Mumbai",lat:19.08,lon:72.88,col:"#0f9b6c",on:false,m:true,lab:-1},
- {id:"p3",n:"Kavya Singh",r:"Social media lead",k:"Content",city:"Delhi",lat:28.61,lon:77.21,col:"#c79a00",on:true,m:true,lab:1},
- {id:"p4",n:"Sneha Das",r:"Content lead",k:"Content",city:"Kolkata",lat:22.57,lon:88.36,col:"#ff6f9f",on:true,m:false,lab:1},
- {id:"p5",n:"Ananya Iyer",r:"Brand strategist",k:"Brand",city:"Chennai",lat:13.08,lon:80.27,col:"#e0662f",on:false,m:true},
- {id:"p6",n:"Arjun Rao",r:"Lifecycle manager",k:"Growth",city:"Hyderabad",lat:17.39,lon:78.49,col:"#7a3cff",on:true,m:false},
- {id:"p7",n:"Ishaan Kulkarni",r:"Product marketer",k:"Product",city:"Pune",lat:18.52,lon:73.86,col:"#2a37d4",on:false,m:true},
- {id:"p8",n:"Meera Shah",r:"Brand designer",k:"Brand",city:"Ahmedabad",lat:23.02,lon:72.57,col:"#0b7a8a",on:true,m:false},
- {id:"p9",n:"Neha Bora",r:"Community manager",k:"Content",city:"Guwahati",lat:26.14,lon:91.74,col:"#a3401c",on:true,m:true},
- {id:"p10",n:"Joseph Mathew",r:"SEO lead",k:"Performance",city:"Kochi",lat:9.93,lon:76.27,col:"#c79a00",on:false,m:false}
-];
+const PEOPLE=[]; // directory removed until it has real, consenting members
 const TIPS=[["One page is plenty","As a fresher, one clean page beats two padded ones."],["Projects count","Internships, college fest roles and side projects all belong on your CV."],["Put a number on it","Followers grown, leads won, rupees saved: numbers make a bullet believable."],["Mirror the job post","Use the same skill words the job post uses, near the top."],["Skip the personal details","No photo, date of birth, religion or father's name. Contact details and LinkedIn are enough."]];
 const PATH=[["Pick a role","Compare 10 marketing roles and see which skills each needs.","#learn","Compare roles"],["Check your skills","Rate yourself on six skills and see how close you are to fresher-ready.","#learn","Take the skill check"],["Learn free, build one project","Follow a YouTube roadmap in English or Hindi, then finish a weekend starter project.","#learn","See roadmaps"],["Make your CV","Use the fresher version of any of 50 templates, built around internships and projects.","#cv","Fresher CVs"],["Apply, then get feedback","Apply to internships and fresher roles, and book a call with Lewin for a CV review.","#jobs","Fresher jobs"]];
 const FAQ=[["Do I need an MBA to get into marketing?","No. Plenty of entry roles hire graduates from any stream. One internship and a couple of small projects you can talk about often count for more."],["Which marketing role should I start with?","If you love writing, try content or social. If you like numbers, try SEO or performance. If you like people, try community or CRM. The skill check shows what each one needs."],["How do I get experience with no experience?","Run a page for a local business, write breakdowns of Indian ads you like, volunteer for your college fest, or finish a free certification. Each one goes on your CV as a project."],["What salary can a fresher expect?","It varies a lot by city, company and role. Compare several real job posts in your city before you negotiate, and ask about the full pay, not just the take-home."]];
@@ -1063,8 +1041,8 @@ rail($("#jcats"),["All","Growth","Brand","Content","Performance","Product"],"All
 function renderJobs(anim){
   const q=jq.value.trim().toLowerCase();
   const m=JOBS.filter(j=>(jcat==="All"||j.k===jcat)&&(jlv==="All levels"||(jlv==="Freshers & interns"?isFresh(j):j.lv===jlv))&&(!jremote.checked||j.r)&&(!q||[j.t,j.c,j.l,j.k,j.lv].join(" ").toLowerCase().includes(q)));
-  $("#jcount").textContent=`${m.length} of ${JOBS.length} roles · ${JOBS.filter(isFresh).length} open to freshers · ${saved.size} saved${JOBS_LIVE?"":" · sample listings"}`;
-  jlist.innerHTML=m.length?m.map(jobCard).join(""):`<div class="empty">No roles match yet. Try another filter, or turn off Remote only.</div>`;
+  $("#jcount").textContent=JOBS_LIVE?`${m.length} of ${JOBS.length} roles · ${JOBS.filter(isFresh).length} open to freshers · ${saved.size} saved`:JOBS_STATE==="loading"?"Loading live roles…":"Live roles are taking a moment. Try again shortly.";
+  jlist.innerHTML=m.length?m.map(jobCard).join(""):!JOBS_LIVE?`<div class="empty">${JOBS_STATE==="loading"?"Loading live roles…":`Couldn't load roles just now. <a href="/jobs">Open all live listings</a>.`}</div>`:`<div class="empty">No roles match yet. Try another filter, or turn off Remote only.</div>`;
   if(anim)stagger(jlist);
 }
 jq.addEventListener("input",()=>renderJobs(false));jremote.addEventListener("change",()=>renderJobs(true));
@@ -1084,9 +1062,49 @@ function openJob(id,from){
   ${j.p?`<p class="small" style="margin-top:10px"><a href="${esc(j.p)}">Open this job's page</a> to share it</p>`:""}
   ${j.desc?`<p style="margin-top:16px;white-space:pre-wrap">${esc(j.desc)}</p>`:`<p style="margin-top:16px">${esc(j.c)} is hiring a ${esc(j.t.toLowerCase())} to help the team grow with more craft and less noise. You'll work closely with the marketing lead, product and design.</p>
   <h3 style="margin-top:18px">What you'll do</h3><ul>${DUTY[j.k].map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
-  <h3 style="margin-top:14px">Who should apply</h3><p style="margin-top:6px">${esc(who)}</p><p class="small" style="margin-top:12px">Sample listing, shown until real roles are live.</p>`}
-  <div class="acts"><a class="btn soft" href="#cv" data-close>Get a CV template</a><button class="btn soft" type="button" data-book>Prep with Lewin</button>${j.url?`<a class="btn" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer" data-act="apply">${j.url.startsWith("mailto:")?"Apply by email":"Apply on their site"}</a>`:`<button class="btn" type="button" data-act="apply" ${applied.has(id)?"disabled":""}>${applied.has(id)?"Applied ✓":"Apply now"}</button>`}</div>`,from,e=>{
-    const a=e.target.closest("[data-act=apply]");if(a&&j.url){applied.add(id);store.set("applied",[...applied]);return}if(a&&!applied.has(id)){applied.add(id);store.set("applied",[...applied]);a.textContent="Applied ✓";a.disabled=true;burst(a,34);toast("Application sent. All the best!")}});
+  <h3 style="margin-top:14px">Who should apply</h3><p style="margin-top:6px">${esc(who)}</p>`}
+  <div class="acts"><a class="btn soft" href="#cv" data-close>Get a CV template</a><button class="btn soft" type="button" data-book>Prep with Lewin</button>${applied.has(id)&&!j.url?`<button class="btn" type="button" disabled>Applied ✓</button>`:`<button class="btn" type="button" data-act="applyopen">Apply</button>`}</div><div id="apbox"></div>`,from,e=>{
+    const a=e.target.closest("[data-act=apply]");if(a&&j.url){applied.add(id);store.set("applied",[...applied]);return}
+    if(e.target.closest("[data-act=applyopen]"))openApplyForm(j,e.target.closest("[data-act=applyopen]"))});
+}
+
+/* ---------- Apply form: saves who applies, then hands over the company's own link ---------- */
+function openApplyForm(j,btn){
+  const box=$("#apbox");if(!box)return;btn.closest(".acts").hidden=true;
+  const me=store.get("applicant",{})||{},v=k=>esc(me[k]||""),url=j.url?safeUrl(j.url):"",mail=/^mailto:/.test(url);
+  const goLabel=mail?"Email your application":`Continue to ${esc(j.c)}'s site`;
+  const EXP=["Student","Fresher","0–1 yrs","1–3 yrs","3+ yrs"];
+  box.innerHTML=`<form id="apform" class="bform" novalidate>
+   <h3 style="margin:0">Apply for ${esc(j.t)}</h3>
+   <label for="apname">Full name<input id="apname" maxlength="80" autocomplete="name" value="${v("name")}"></label>
+   <label for="apemail">Email<input id="apemail" type="email" maxlength="120" autocomplete="email" value="${v("email")}"></label>
+   <label for="apphone">WhatsApp number (optional)<input id="apphone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91 98765 43210" value="${v("phone")}"></label>
+   <label for="apcity">City (optional)<input id="apcity" maxlength="60" autocomplete="address-level2" value="${v("city")}"></label>
+   <label for="apexp">Experience<select id="apexp"><option value="">Choose one</option>${EXP.map(x=>`<option${me.experience===x?" selected":""}>${x}</option>`).join("")}</select></label>
+   <label for="apcv">Link to your CV (optional)<input id="apcv" type="url" maxlength="500" placeholder="https://drive.google.com/…" value="${v("cv_url")}"></label>
+   <label for="apnote">Anything to add? (optional)<textarea id="apnote" maxlength="500" rows="2"></textarea></label>
+   <p class="small">Top Funnel keeps these details to help you with this and similar roles. We don't sell them or share them with anyone else.</p>
+   <div class="acts" style="margin-top:0"><button class="btn" type="submit" id="apsend">${url?"Save and continue":"Send application"}</button>${url?`<a class="small" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-act="apply" data-skip>Skip, go straight to ${mail?"email":"their site"}</a>`:""}</div>
+   <p class="small" id="apmsg" aria-live="polite"></p>
+  </form>`;
+  $("#apname").focus();
+  $("#apform").addEventListener("submit",async ev=>{
+    ev.preventDefault();const m=$("#apmsg"),b=$("#apsend");
+    const d={name:$("#apname").value.trim(),email:$("#apemail").value.trim(),phone:$("#apphone").value.trim(),city:$("#apcity").value.trim(),experience:$("#apexp").value,cv_url:$("#apcv").value.trim()};
+    if(!d.name){m.textContent="Add your name.";$("#apname").focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){m.textContent="Add a valid email address.";$("#apemail").focus();return}
+    if(d.cv_url&&!/^https:\/\//i.test(d.cv_url)){m.textContent="Your CV link should start with https://";$("#apcv").focus();return}
+    b.disabled=true;b.textContent="Saving…";
+    try{
+      if(location.protocol==="file:")throw new Error("Applications are saved on the live site.");
+      const r=await fetch("/api/applications",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({},d,{note:$("#apnote").value.trim(),job_ref:j.id,job_title:j.t,company:j.c,apply_url:url,visitor:vid()}))});
+      const res=await r.json().catch(()=>({}));if(!r.ok)throw new Error(res.error||"Couldn't save your application. Please try again.");
+      store.set("applicant",d);
+      if(typeof tf==="function")tf("application_submit",{job_id:j.id,job_title:j.t,company:j.c,experience:d.experience||"not given",has_cv:d.cv_url?"yes":"no"});
+      if(url){box.innerHTML=`<div class="bform"><h3 style="margin:0">Saved. One more step.</h3><p class="small">${esc(j.c)} takes applications on their own site. Finish there so they get your CV.</p><div class="acts" style="margin-top:0"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-act="apply">${goLabel}</a></div></div>`}
+      else{applied.add(j.id);store.set("applied",[...applied]);box.innerHTML=`<div class="bform"><h3 style="margin:0">Applied ✓</h3><p class="small">We'll be in touch on ${esc(d.email)}${d.phone?" or WhatsApp":""}.</p></div>`;toast("Application sent. All the best!")}
+    }catch(x){m.textContent=x.message;b.disabled=false;b.textContent=url?"Save and continue":"Send application"}
+  });
 }
 
 /* ---------- CV templates ---------- */
@@ -1145,8 +1163,9 @@ function openCV(id,from){
     const b=e.target.closest("[data-act]");if(!b)return;const msg=$("#cvmsg");
     if(b.dataset.act==="flip"){fr=!fr;draw();return}
     if(b.dataset.act==="copy"){try{await navigator.clipboard.writeText(cvText(t,fr));b.textContent="Copied ✓";burst(b,12)}catch(x){b.textContent="Copy blocked here"}setTimeout(()=>b.textContent="Copy as text",1800)}
-    if(b.dataset.act==="dl"){const dl=await use("downloads");if(!dl){msg.textContent="Downloads aren't available in this view. Use Copy as text instead.";return}
-      try{await dl.save({filename:`${t.role.id}-cv-${t.style.toLowerCase()}${fr?"-fresher":""}.html`,data:cvFile(t,fr)});msg.textContent="Saved. Open it, edit the text, then print to PDF.";burst(b,26);toast("CV template downloaded")}catch(x){msg.textContent="Download cancelled. You can try again or copy the text."}}
+    if(b.dataset.act==="dl"){const fname=`${t.role.id}-cv-${t.style.toLowerCase()}${fr?"-fresher":""}.html`;const dl=window.claude?await use("downloads"):null;
+      if(!dl){try{const u=URL.createObjectURL(new Blob([cvFile(t,fr)],{type:"text/html"})),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent="Saved to your downloads. Open it, edit the text, then print to PDF.";burst(b,26);toast("CV template downloaded")}catch(x){msg.textContent="Couldn't download here. Use Copy as text instead."}return}
+      try{await dl.save({filename:fname,data:cvFile(t,fr)});msg.textContent="Saved. Open it, edit the text, then print to PDF.";burst(b,26);toast("CV template downloaded")}catch(x){msg.textContent="Download cancelled. You can try again or copy the text."}}
   });
   draw();requestAnimationFrame(draw);
 }
@@ -1189,8 +1208,8 @@ $("#v-learn").addEventListener("click",async e=>{
   try{await navigator.clipboard.writeText(txt);b.textContent="Copied ✓";burst(b,12)}catch(x){b.textContent="Copy blocked here"}setTimeout(()=>b.textContent="Copy roadmap",1800)});
 
 /* ---------- case studies + news ---------- */
-const caseCard=(c,i)=>`<a class="case" href="${c.u}" target="_blank" rel="noopener"><div class="cover">${cover(i*7+3,CP[i%CP.length])}<b class="ini" aria-hidden="true">${esc(c.b[0])}</b></div><div class="txt"><span class="small">${esc(c.i)}${c.d?" · "+esc(c.d):""}</span><h3>${esc(c.b)}</h3><p>${esc(c.l)}</p><span class="row"><span class="tag cob">Good for ${esc(roleById(c.r).n)}s</span><span class="ext">The Hard Copy ↗</span></span></div></a>`;
-const newsCard=n=>`<a class="ni" href="${n.u}" target="_blank" rel="noopener"><span class="tag ${NTAG[n.t]||""}">${esc(n.t)}</span><h3>${esc(n.h)}</h3><p class="small">${esc(n.f)}</p><span class="src">${esc(n.s)} · ${esc(n.d)} ↗</span></a>`;
+const caseCard=(c,i)=>`<a class="case" href="${safeUrl(c.u)}" target="_blank" rel="noopener"><div class="cover">${cover(i*7+3,CP[i%CP.length])}<b class="ini" aria-hidden="true">${esc(c.b[0])}</b></div><div class="txt"><span class="small">${esc(c.i)}${c.d?" · "+esc(c.d):""}</span><h3>${esc(c.b)}</h3><p>${esc(c.l)}</p><span class="row">${c.r?`<span class="tag cob">Good for ${esc(roleById(c.r).n)}s</span>`:""}<span class="ext">${esc(c.s||"The Hard Copy")} ↗</span></span></div></a>`;
+const newsCard=n=>`<a class="ni" href="${safeUrl(n.u)}" target="_blank" rel="noopener"><span class="tag ${NTAG[n.t]||""}">${esc(n.t)}</span><h3>${esc(n.h)}</h3><p class="small">${esc(n.f)}</p><span class="src">${esc(n.s)} · ${esc(n.d)} ↗</span></a>`;
 const xChips=()=>`<span class="small" style="font-weight:700">Live on X:</span>`+XS.map(x=>`<a class="chip xchip" href="https://x.com/search?q=${x[1]}&amp;f=live" target="_blank" rel="noopener"><b aria-hidden="true">𝕏</b>${esc(x[0])}</a>`).join("");
 let rtab="cases",rind="All";
 rail($("#rtabs"),[["cases","Case studies"],["news","Marketing news"]],rtab,v=>{rtab=v;renderRead(true)});
@@ -1258,19 +1277,18 @@ async function openBooking(from){
    <p class="small" id="bmsg" aria-live="polite">Only Lewin sees your request, and confirms the time with you on WhatsApp or email.</p>
   </form>`,from,e=>{const c=e.target.closest("[data-g] .chip");if(!c)return;const g=c.parentElement.dataset.g;bk[g]=c.dataset.v;for(const x of c.parentElement.children)x.setAttribute("aria-pressed",x===c);if(!rm)c.animate([{transform:"scale(.92)"},{transform:"scale(1.05)"},{transform:"none"}],{duration:300,easing:"cubic-bezier(.22,1,.36,1)"})});
   $("#bform").addEventListener("submit",sendBooking);
-  const db=await use("db"),uid=await myId();if(!db||!uid||!$("#bform"))return;
-  try{const s=await db.doc("bookings/"+uid).get();if(s.exists&&$("#bform")){const d=s.data();if(!$("#bname").value)$("#bname").value=d.name||"";if(!$("#bcontact").value)$("#bcontact").value=d.contact||"";$("#bmsg").textContent=`You already asked for ${d.day}, ${d.time} IST (${d.status||"Requested"}). Sending again updates that request.`}}catch(x){}
+  const d=store.get("booking",null);if(d&&$("#bform")){if(!$("#bname").value)$("#bname").value=d.name||"";if(!$("#bcontact").value)$("#bcontact").value=d.contact||"";$("#bmsg").textContent=`You asked for ${d.day}, ${d.time} IST. Lewin will confirm on WhatsApp or email. Sending again adds a new request.`}
 }
 async function sendBooking(e){
   e.preventDefault();const b=$("#bsend"),m=$("#bmsg"),name=$("#bname").value.trim(),contact=$("#bcontact").value.trim(),note=$("#bnote").value.trim();
   if(!name){m.textContent="Add your name so Lewin knows who's calling.";$("#bname").focus();return}
   if(!/^(\+?\d[\d\s-]{8,15}\d|[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(contact)){m.textContent="Add a WhatsApp number (like +91 98xxx xxxxx) or an email address.";$("#bcontact").focus();return}
   b.disabled=true;b.textContent="Sending…";
-  const db=await use("db"),uid=await myId();
-  if(!db||!uid){b.disabled=false;b.textContent="Request this slot";m.textContent="Couldn't send: you need to be signed in to Claude and open this page from a link that was shared with you.";return}
-  try{await db.doc("bookings/"+uid).set({name,contact,note,topic:bk.topic,day:bk.day,time:bk.time,status:"Requested",at:Date.now()});
+  try{const r=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,contact,note,topic:bk.topic,day:bk.day,time:bk.time,visitor:vid()})});
+    if(!r.ok){let er="";try{er=(await r.json()).error||""}catch(x){}throw new Error(er)}
+    store.set("booking",{name,contact,day:bk.day,time:bk.time});
     b.textContent="Requested ✓";burst(b,44);m.textContent=`Done! Lewin will confirm ${bk.day}, ${bk.time} IST with you.`;toast("Call requested")}
-  catch(x){b.disabled=false;b.textContent="Request this slot";m.textContent="Couldn't save your request. You may need contributor access to this page: ask whoever shared it with you."}
+  catch(x){b.disabled=false;b.textContent="Request this slot";m.textContent=(x&&x.message)||"Couldn't send your request. Check your connection and try again."}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(b){e.preventDefault();openBooking(b)}});
 
@@ -1305,7 +1323,7 @@ $("#hx").innerHTML=xChips();
 $("#hnews").innerHTML=NEWS.slice(0,4).map(newsCard).join("");
 $("#path").innerHTML=PATH.map((p,i)=>`<li class="pop"><span class="n">${i+1}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><a class="more" href="${p[2]}" ${i===4?'data-lv="Freshers &amp; interns"':""}>${esc(p[3])} ${ARROW}</a>${i===4?` <button class="btn soft sm" type="button" data-book style="margin-top:4px">Book a call</button>`:""}</div></li>`).join("");
 $("#faq").insertAdjacentHTML("beforeend",FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
-function renderHomeJobs(){const f=JOBS.filter(isFresh);$("#hjobs").innerHTML=(f.length?f:JOBS).slice(0,3).map(jobCard).join("")}
+function renderHomeJobs(){const f=JOBS.filter(isFresh);$("#hjobs").innerHTML=JOBS.length?(f.length>=3?f:JOBS).slice(0,3).map(jobCard).join(""):`<div class="empty">${JOBS_STATE==="loading"?"Loading live roles…":`<a href="/jobs">See all live listings</a>`}</div>`}
 renderHomeJobs();
 renderHomeCV();
 $("#mbio").textContent=MENTOR.bio;
@@ -1316,9 +1334,12 @@ renderHomeSkills(false);
 $("#hskills").addEventListener("click",e=>{const a=e.target.closest("[data-role]");if(a){lrole=a.dataset.role;store.set("lrole",lrole);pressRail($("#lroles"),lrole)}});
 $("#hcases").innerHTML=[0,1,2].map(i=>caseCard(CASES[i],i)).join("");
 document.addEventListener("click",e=>{const t=e.target.closest("[data-rtab]");if(t)rtab=t.dataset.rtab;const l=e.target.closest("a[data-lv]");if(l){jlv=l.dataset.lv;pressRail($("#jlv"),jlv)}});
-$("#nform").addEventListener("submit",e=>{e.preventDefault();const v=$("#nemail").value.trim(),m=$("#nmsg");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="That email looks off. Try again?";$("#nemail").focus();return}
-  m.textContent="You're on the list (sample: nothing was sent).";burst(e.submitter||$("#nform .btn"),30)});
+$("#nform").addEventListener("submit",async e=>{e.preventDefault();const v=$("#nemail").value.trim(),m=$("#nmsg"),b=e.submitter||$("#nform .btn");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent="Add a valid email address.";$("#nemail").focus();return}
+  b.disabled=true;try{if(location.protocol==="file:")throw new Error("Sign-ups work on the live site.");const r=await fetch("/api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:v,visitor:vid()})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Couldn't sign you up. Please try again.");
+  m.textContent=d.already?"You're already on the list.":"You're on the list. See you on Sunday.";if(typeof tf==="function")tf("newsletter_signup",{section:cur});burst(b,30)}catch(x){m.textContent=x.message}b.disabled=false});
+/* account link: "Admin" for admins, "Sign in" for visitors */
+(async()=>{if(location.protocol==="file:")return;try{const r=await fetch("/api/me");if(!r.ok)return;const d=await r.json();const a=$("#acct");if(!a)return;if(d.admin){a.textContent="Admin";a.href="/admin"}else if(d.signedIn){a.textContent="Post a job";a.href="/post-job"}}catch(e){}})();
 
 /* highlights slider */
 const SLIDES=[
@@ -1384,14 +1405,20 @@ function renderHiring(){const names=[...new Set(JOBS.map(j=>j.c))];const one=nam
 renderHiring();
 function safeUrl(u){return /^(https:\/\/|mailto:)/i.test(u)?u:"#"}
 /* real jobs from the database, when this page is served by the Next.js app */
-(async()=>{if(location.protocol==="file:")return;try{const r=await fetch("/api/jobs",{headers:{accept:"application/json"}});if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))return;const d=await r.json();if(!d.live||!Array.isArray(d.jobs)||!d.jobs.length)return;
-  JOBS=d.jobs;JOBS_LIVE=true;renderHomeJobs();renderHiring();if(cur==="jobs")renderJobs(false)}catch(e){}})();
+(async()=>{const fail=()=>{JOBS_STATE="error";renderHomeJobs();if(cur==="jobs")renderJobs(false)};if(location.protocol==="file:")return fail();try{const r=await fetch("/api/jobs",{headers:{accept:"application/json"}});if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))return fail();const d=await r.json();if(!d.live||!Array.isArray(d.jobs)||!d.jobs.length)return fail();
+  JOBS=d.jobs;JOBS_LIVE=true;JOBS_STATE="live";TOASTS=JOBS.slice(0,8).map(j=>["New role",`${j.t} · ${j.c}`,j.col||"#3b4cff",(j.c||"?")[0],`${j.d} ago`]);renderHomeJobs();renderHiring();if(cur==="jobs")renderJobs(false)}catch(e){fail()}})();
+/* imported case studies and news, newest first, ahead of the hand-picked ones */
+(async()=>{if(location.protocol==="file:")return;try{const r=await fetch("/api/articles",{headers:{accept:"application/json"}});if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))return;const d=await r.json();if(!d.live)return;
+  const ok=x=>x&&typeof x.u==="string"&&/^https:\/\//.test(x.u);
+  if(Array.isArray(d.cases)&&d.cases.length){const known=new Set(CASES.map(c=>c.u));CASES.unshift(...d.cases.filter(c=>ok(c)&&!known.has(c.u)))}
+  if(Array.isArray(d.news)&&d.news.filter(ok).length>=4)NEWS.splice(0,NEWS.length,...d.news.filter(ok));
+  if(cur==="read")renderRead(false);const hc=$("#hcases");if(hc)hc.innerHTML=[0,1,2].map(i=>caseCard(CASES[i],i)).join("")}catch(e){}})();
 var startFlow=function(){},stopFlow=function(){};
 /* v16: rotating activity in the hero card */
-const TOASTS=[["Offer received","Associate Product Marketer · Kiraana Cloud","#2a37d4","K","1h ago"],["Shortlisted","Social Media Executive · Rangoli Beauty","#c4245c","R","2m ago"],["Interview booked","Brand Marketing Intern · Saffron Studio","#0b7a8a","S","9m ago"],["Application viewed","SEO Trainee · Monsoon Media","#8a6a00","M","14m ago"]];
+let TOASTS=[]; // newest real roles, filled once /api/jobs loads
 let tIdx=1,tTimer=null;const ftoast=$("#ftoast");
 function tbar(card){const b=card.querySelector(".tbar");if(b&&!rm)b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:3600,easing:"linear",fill:"forwards"})}
-function nextToast(){if(!ftoast)return;const old=ftoast.querySelector(".tcard:last-child"),x=TOASTS[tIdx++%TOASTS.length],d=document.createElement("div");d.className="tcard";d.innerHTML=`<span class="tm" style="background:${x[2]}">${x[3]}</span><div style="min-width:0"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div><span class="tt">${esc(x[4])}</span><i class="tbar"></i>`;ftoast.appendChild(d);
+function nextToast(){if(!ftoast||!TOASTS.length)return;const old=ftoast.querySelector(".tcard:last-child"),x=TOASTS[tIdx++%TOASTS.length],d=document.createElement("div");d.className="tcard";d.innerHTML=`<span class="tm" style="background:${x[2]}">${x[3]}</span><div style="min-width:0"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div><span class="tt">${esc(x[4])}</span><i class="tbar"></i>`;ftoast.appendChild(d);
   d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateY(16px) scale(.98)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:800,easing:"cubic-bezier(.16,1,.3,1)"});tbar(d);
   if(old)old.animate(rm?[{opacity:1},{opacity:0}]:[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-10px) scale(.98)",filter:"blur(4px)"}],{duration:500,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"}).onfinish=()=>old.remove()}
 startFlow=function(){if(tTimer||!ftoast)return;tbar(ftoast.querySelector(".tcard"));tTimer=setInterval(nextToast,3600)};
@@ -1400,7 +1427,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopFlow();
 
 
 /* ---------- router ---------- */
-const TABV=["home","jobs","cv","learn","read","people"],VIEWS=[...TABV,"bookings"],TITLES={home:"Top Funnel",jobs:"Jobs",cv:"CV templates",learn:"Skills and roadmaps",read:"Case studies and news",people:"People",bookings:"Bookings"};let cur=null;
+const TABV=["home","jobs","cv","learn","read"],VIEWS=[...TABV,"bookings"],TITLES={home:"Top Funnel",jobs:"Jobs",cv:"CV templates",learn:"Skills and roadmaps",read:"Case studies and news",people:"People",bookings:"Bookings"};let cur=null;
 function show(){
   const h=location.hash.slice(1);
   if(h==="mentor"){if(cur!=="home"){location.hash="home";setTimeout(()=>$("#mentor").scrollIntoView({behavior:rm?"auto":"smooth"}),80)}else $("#mentor").scrollIntoView({behavior:rm?"auto":"smooth"});return}
@@ -1421,7 +1448,8 @@ function show(){
 addEventListener("hashchange",show);
 show();
 /* ---------- analytics: GA4 events (loaded by /ga.js; silent when GA is off) ---------- */
-function tf(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(x){}}
+function tf(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(x){}
+  try{if(location.protocol!=="file:"){const b=JSON.stringify({name:n,params:p||{},path:location.pathname+location.hash,visitor:vid()});if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/track",new Blob([b],{type:"application/json"}))))fetch("/api/track",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}}catch(x){}}
 (function(){
   let lastJob=null;
   const pre=(o,fn)=>function(){try{fn.apply(this,arguments)}catch(x){}return o.apply(this,arguments)};
@@ -1446,7 +1474,7 @@ function tf(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p|
     const ap=e.target.closest("[data-act=apply]");
     if(ap&&lastJob){const u=lastJob.url||"";tf("apply_click",Object.assign({method:/^mailto:/.test(u)?"email":u?"website":"on_site"},jp(lastJob)))}
     if(a&&(a.getAttribute("href")||"").indexOf("/post-job")===0)tf("post_job_click",{section:cur});
-    const act=e.target.closest("[data-act]");if(act&&act.dataset.act!=="apply"&&act.closest(".sheet"))tf({dl:"cv_download_click",copy:"cv_copy",flip:"cv_version_toggle"}[act.dataset.act]||"sheet_action",{});
+    const act=e.target.closest("[data-act]");if(act&&act.dataset.act!=="apply"&&act.closest(".sheet"))tf({dl:"cv_download_click",copy:"cv_copy",flip:"cv_version_toggle",applyopen:"apply_form_open"}[act.dataset.act]||"sheet_action",{});
     if(e.target.closest("#lcopy"))tf("roadmap_copy",{});
     if(e.target.closest("#lcv"))tf("roadmap_to_cv",{});
     const sk=e.target.closest("#v-learn .seg button");if(sk)tf("skill_rate",{skill_level:sk.dataset.lv});

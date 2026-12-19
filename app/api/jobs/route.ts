@@ -14,7 +14,7 @@ export async function GET() {
     .select("id,title,company,location,remote,salary,category,level,description,apply_url,color,created_at")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(400);
   if (error) return Response.json({ live: false, jobs: [], error: "Could not load jobs" }, { status: 502 });
   const jobs = (data as Job[]).map((j) => ({
     id: "db-" + j.id,

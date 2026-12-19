@@ -32,8 +32,8 @@ function Login() {
 
   return (
     <div className="card rise">
-      <h1>Sign in</h1>
-      <p className="lede">Use your work email to post jobs. We'll email you a one-tap sign-in link, no password needed.</p>
+      <h1>Sign in or sign up</h1>
+      <p className="lede">New here? The same link creates your account. We'll email you a one-tap sign-in link, no password needed.</p>
       {state === "sent" ? (
         <div className="note ok">Check {email}. The link signs you in on this device.</div>
       ) : (
