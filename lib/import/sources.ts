@@ -51,11 +51,8 @@ export const JOB_SOURCES: JobSource[] = [
   src("ashby", "supabase", "Supabase"),
   src("lever", "metabase", "Metabase"),
   // Remote job boards. Their terms ask for a credit and a link back, which the job page shows.
-  src("himalayas", "india", "Himalayas", 40),
-  src("himalayas", "worldwide", "Himalayas", 30),
-  src("wwr", "sales-and-marketing", "We Work Remotely", 30),
-  src("remoteok", "marketing", "Remote OK", 15),
-  src("jobicy", "marketing", "Jobicy", 15),
+  // Remote job boards are off: their listings were mostly staffing agencies, gig platforms and
+  // region-locked roles, and they can't be checked against the employer. Only company career sites are used.
 ];
 
 /** Boards whose jobs we show with a credit, and keep out of Google's job search as their terms ask. */

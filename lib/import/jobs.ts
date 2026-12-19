@@ -19,7 +19,9 @@ type Raw = {
 const MARKETING = /\b(marketing|marketer|growth|brand|branding|content|seo|sem|social media|performance|crm|campaigns?|communications?|pr|public relations|community|demand gen(eration)?|copywrit\w*|influencer|lifecycle|retention|e-?mail|acquisition|media buy\w*|paid (media|social|search)|go-to-market|gtm|creator|partnerships)\b/i;
 const NOT_MARKETING = /\b(engineer\w*|developer|scientist|designer|architect|account executive|sales development|business development representative|sdr|bdr|recruit\w*|talent|finance|accountant|legal|counsel|security|devops|support engineer|customer success manager|product manager|data engineer)\b/i;
 const SOFT_MARKETING = /\b(associate|executive|specialist|coordinator|manager|analyst|intern|trainee|strategist|creator|writer|editor)\b/i;
-const OTHER_ROLES = /\b(sales|executive assistant|customer support|support agent|customer service|financial analyst|admin\w*|operations & admin|chat specialist|program manager|gtm operations|sales performance|account management|partner solutions|technical program)\b/i;
+const OTHER_ROLES = /\b(sales|executive assistant|customer support|support agent|customer service|financial analyst|admin\w*|operations & admin|chat specialist|program manager|gtm operations|sales performance|account management|partner solutions|technical program|cst|escalations?|support|product management|program management|product design\w*|video editor|community & belonging|business development|business management|virtual assistant|pooling|lending partnerships)\b/i;
+// Titles that name a region an Indian applicant can't work from.
+const OTHER_REGION = /\b(germany|france|latam|emea|us hours|east or central us|north america|uk only|europe only)\b/i;
 const TOO_SENIOR = /\b(director|head|vp|vice president|chief|cmo|principal|general manager|svp|evp)\b/i;
 
 const INDIA = /\b(india|indian|bengaluru|bangalore|mumbai|bombay|delhi|ncr|gurgaon|gurugram|noida|hyderabad|pune|chennai|kolkata|ahmedabad|jaipur|kochi|chandigarh|indore|coimbatore|lucknow)\b/i;
@@ -33,7 +35,7 @@ const CITY: [RegExp, string][] = [
 export function isMarketing(title: string, tags = "") {
   // Tags only help for company boards that file the role under Marketing; the title still has to look like a marketing job.
   const byTag = /(^|\s)marketing($|\s)/i.test(tags) && SOFT_MARKETING.test(title);
-  return (MARKETING.test(title) || byTag) && !NOT_MARKETING.test(title) && !OTHER_ROLES.test(title) && !TOO_SENIOR.test(title);
+  return (MARKETING.test(title) || byTag) && !NOT_MARKETING.test(title) && !OTHER_ROLES.test(title) && !TOO_SENIOR.test(title) && !OTHER_REGION.test(title);
 }
 
 /** Where the job is, in words for the card, or null when it isn't open to someone living in India. */
