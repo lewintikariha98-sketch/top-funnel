@@ -34,14 +34,44 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <nav>
             <a href="/jobs">Jobs</a>
-            <a href="/cv-templates">CVs</a>
-            <a href="/careers">Careers</a>
+            <a href="/tools">Tools</a>
+            <a href="/resources">Resources</a>
+            <a href="/portfolio">Portfolio</a>
             <a href="/blog">Blog</a>
-            <a href="/post-job">Post a job</a>
             <AccountLink />
           </nav>
         </header>
         <main className="shell">{children}</main>
+        <footer className="foot">
+          <div className="foot-in">
+            <div>
+              <h2>Get hired</h2>
+              <a href="/jobs">Marketing jobs</a>
+              <a href="/cv-templates">CV templates</a>
+              <a href="/portfolio">Build your portfolio</a>
+              <a href="/talent">Students open to work</a>
+            </div>
+            <div>
+              <h2>Learn</h2>
+              <a href="/careers">Career guides</a>
+              <a href="/glossary">Marketing glossary</a>
+              <a href="/practice">Practice cases</a>
+              <a href="/blog">Blog</a>
+            </div>
+            <div>
+              <h2>Do the work</h2>
+              <a href="/tools">Free marketing tools</a>
+              <a href="/resources">Resource library</a>
+              <a href="/#read">Case studies and news</a>
+            </div>
+            <div>
+              <h2>Hiring?</h2>
+              <a href="/post-job">Post a job for free</a>
+              <a href="/talent">Find marketing freshers</a>
+            </div>
+          </div>
+          <p className="muted">Top Funnel: the free home for marketing students and freshers in India.</p>
+        </footer>
         <Script src="/ga.js" strategy="afterInteractive" />
       </body>
     </html>

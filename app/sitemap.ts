@@ -3,6 +3,10 @@ import { SITE, approvedJobs, isOpen, jobPath } from "@/lib/seo";
 import { careerSitemap } from "@/lib/sitemap-careers";
 import { cvSitemap } from "@/lib/sitemap-cv";
 import { POSTS } from "@/lib/blog-posts";
+import { toolsSitemap } from "@/lib/sitemap-tools";
+import { resourcesSitemap } from "@/lib/sitemap-resources";
+import { portfolioSitemap } from "@/lib/sitemap-portfolio";
+import { learnSitemap } from "@/lib/sitemap-learn";
 
 export const revalidate = 3600;
 
@@ -16,6 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cvSitemap,
     ...careerSitemap,
     { url: `${SITE}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    ...toolsSitemap,
+    ...resourcesSitemap,
+    ...learnSitemap,
+    ...(await portfolioSitemap()),
     ...POSTS.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...jobs.map((j) => ({
       url: SITE + jobPath(j),

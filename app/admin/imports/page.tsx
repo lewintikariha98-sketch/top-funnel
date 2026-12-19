@@ -42,7 +42,7 @@ function Imports({ db }: { db: SupabaseClient }) {
 
   return (
     <>
-      <div className="note">The import runs by itself every morning at 6:00 IST. Use these buttons to run it now. Jobs come from public company job boards and remote job boards; only marketing roles in India or remote roles open to India are kept, and they go live straight away. Hide any that don't fit from the Jobs page.</div>
+      <div className="note">The import runs by itself every morning at 6:00 IST. Use these buttons to run it now. Jobs come from public company career sites; only marketing roles in India or remote roles open to India are kept, and they go live straight away. Hide any that don't fit from the Jobs page.</div>
       <div className="row" style={{ gap: 10 }}>
         <button className="btn sm" disabled={!!busy} onClick={() => run("jobs")}>{busy === "jobs" ? "Importing jobs… (up to a minute)" : "Import jobs now"}</button>
         <button className="btn sm soft" disabled={!!busy} onClick={() => run("articles")}>{busy === "articles" ? "Importing…" : "Import case studies and news now"}</button>

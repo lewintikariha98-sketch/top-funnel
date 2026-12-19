@@ -603,6 +603,14 @@ body{padding-bottom:0}
 .hero .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+.hub{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media(max-width:560px){.hub{grid-template-columns:1fr 1fr;gap:10px}.hub a{padding:14px 14px 16px;gap:4px}.hub b{font-size:15px}.hub span{font-size:13px}}
+.hub a{display:grid;gap:6px;height:100%;padding:18px 18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.hub a::before{content:"";width:28px;height:6px;border-radius:99px;background:var(--h)}
+.hub a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgb(36 34 47/.35)}
+.hub b{font-size:17px;letter-spacing:-.01em}
+.hub span{font-size:14.5px;color:var(--mute);line-height:1.45}
+@media(prefers-reduced-motion:reduce){.hub a{transition:none}.hub a:hover{transform:none}}
 </style>
 <script src="/ga.js" async></script>
 </head>
@@ -611,7 +619,7 @@ body{padding-bottom:0}
 <header class="top pad">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span> <b>funnel</b></a>
-    <nav class="dnav" aria-label="Main"><a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV templates</a><a href="#learn">Skills</a><a href="#read">Read</a><a href="/blog">Blog</a></nav>
+    <nav class="dnav" aria-label="Main"><a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV templates</a><a href="#learn">Skills</a><a href="#read">Read</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/portfolio">Portfolio</a><a href="/blog">Blog</a></nav>
     <a class="btn sm soft" id="acct" href="/login">Sign in</a>
     <a class="btn sm soft" id="bkbtn" href="#bookings" hidden>Bookings</a>
     <button class="btn sm" type="button" data-book>Book a call</button>
@@ -635,7 +643,7 @@ body{padding-bottom:0}
           <div class="frow" style="--w:68%;--fb:#d6dbff"><span>Interviews<i>19%</i></span><b>9</b></div>
           <div class="frow last" style="--w:54%;--fb:#3b4cff"><span>Offers<i>22%</i></span><b>2</b></div>
         </div>
-        <div class="ftoast" id="ftoast"><div class="tcard"><span class="tm" style="background:#3b4cff">T</span><div style="min-width:0"><b>New roles every morning</b><span>From company career pages and remote job boards</span></div><span class="tt">Daily</span><i class="tbar"></i></div>
+        <div class="ftoast" id="ftoast"><div class="tcard"><span class="tm" style="background:#3b4cff">T</span><div style="min-width:0"><b>New roles every morning</b><span>From company career pages</span></div><span class="tt">Daily</span><i class="tbar"></i></div>
       </div>
       <div class="stats" id="stats">
         <div><b>50</b><span>CV templates, each with a fresher version</span></div>
@@ -644,6 +652,22 @@ body{padding-bottom:0}
         <div><b>12</b><span>industry stories this week</span></div>
       </div>
       <div class="logos"><span class="small">Hiring on Top Funnel this week</span><div class="mq"><div class="mqt" id="mqt"></div></div></div>
+    </div>
+  </section>
+
+  <section class="band t-white pad" id="hub" aria-labelledby="hubh">
+    <div class="wrap">
+      <div class="shead"><div class="ttl"><div><h2 id="hubh">Everything a marketing student needs</h2><p class="lede">Free, in one place. Pick where you are today.</p></div></div></div>
+      <ul class="hub">
+        <li><a href="/portfolio" style="--h:#3b4cff"><b>Build your portfolio</b><span>A shareable page for your projects, skills and certificates.</span></a></li>
+        <li><a href="/tools" style="--h:#ff6f9f"><b>Free marketing tools</b><span>UTM builder, ad metrics, A/B test, SERP preview and more.</span></a></li>
+        <li><a href="/resources" style="--h:#d4f35a"><b>Resource library</b><span>The tools, free certificates, newsletters and communities worth knowing.</span></a></li>
+        <li><a href="/practice" style="--h:#ffb648"><b>Practice cases</b><span>Real-style interview briefs with a timer, hints and a sample outline.</span></a></li>
+        <li><a href="/glossary" style="--h:#7c5cff"><b>Marketing glossary</b><span>Every term from CTR to CAC, with formulas and examples.</span></a></li>
+        <li><a href="/careers" style="--h:#18b47b"><b>Career guides</b><span>What each marketing role does, the skills it needs and how to start.</span></a></li>
+        <li><a href="/cv-templates" style="--h:#3b4cff"><b>50 CV templates</b><span>Ten roles, five styles, a fresher version of each.</span></a></li>
+        <li><a href="/talent" style="--h:#ff6f9f"><b>Get found by recruiters</b><span>Publish your portfolio and mark yourself open to work.</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -741,7 +765,7 @@ body{padding-bottom:0}
         <label class="switch pop" for="jremote"><input type="checkbox" id="jremote">Remote only</label>
       </div>
       <div class="jobs" id="jlist"></div>
-      <p class="small" style="margin-top:14px">Roles come from company career pages, remote job boards and employers who post here. Apply links go to the employer. LPA means lakh per annum.</p>
+      <p class="small" style="margin-top:14px">Roles come from company career pages and employers who post here. Apply links go to the employer. LPA means lakh per annum.</p>
     </div>
   </section>
 </main>
@@ -839,10 +863,10 @@ body{padding-bottom:0}
     <div class="grid">
       <div class="brand"><a class="logo" href="#home" aria-label="Top Funnel home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6.6Q4 4 6.6 4h18.8Q28 4 28 6.6q0 1.1-.9 1.9L19 15.6V20q0 1.3-1.2 1.7l-3 1Q13 23.3 13 21.4v-5.8L4.9 8.5Q4 7.7 4 6.6z" fill="#3b4cff"/><ellipse cx="16" cy="6.3" rx="9.6" ry="1.6" fill="#d4f35a"/><circle class="drop" cx="16" cy="28" r="2.6" fill="#ff6f9f"/></svg><span>top</span> <b>funnel</b></a><p class="small" style="margin-top:8px;max-width:36ch">India's tidy home for marketers, from first internship onwards: jobs, CVs, skills, stories and people.</p></div>
       <div><h3>Platform</h3><ul><li><a href="#jobs">Jobs</a></li><li><a href="/jobs">All live listings</a></li><li><a href="#cv">CV templates</a></li><li><a href="/cv-templates">CV templates by role</a></li><li><a href="#learn">Skills and roadmaps</a></li><li><a href="/careers">Marketing career guides</a></li><li><a href="#read">Case studies and news</a></li><li><a href="/blog">Blog</a></li></ul></div>
-      <div><h3>Freshers</h3><ul><li><a href="#jobs" data-lv="Freshers &amp; interns">Internships</a></li><li><a href="#cv">Fresher CVs</a></li><li><a href="#learn">Skill check</a></li></ul></div>
+      <div><h3>Freshers</h3><ul><li><a href="#jobs" data-lv="Freshers &amp; interns">Internships</a></li><li><a href="#cv">Fresher CVs</a></li><li><a href="#learn">Skill check</a></li><li><a href="/portfolio">Build your portfolio</a></li><li><a href="/practice">Practice cases</a></li></ul></div><div><h3>Toolkit</h3><ul><li><a href="/tools">Free marketing tools</a></li><li><a href="/resources">Resource library</a></li><li><a href="/glossary">Marketing glossary</a></li><li><a href="/talent">Students open to work</a></li></ul></div>
       <div><h3>Talk to us</h3><ul><li><a href="#mentor" data-book>Book a call with Lewin</a></li><li><a href="/post-job">Post a job</a></li></ul></div>
     </div>
-    <p class="fine">© 2026 Top Funnel. Jobs come from company career pages, remote job boards and employers who post here; apply links go to the employer. Case studies and news link to their publishers; summaries are our own. <a href="/blog">Blog</a> · <a href="/login">Sign in</a></p>
+    <p class="fine">© 2026 Top Funnel. Jobs come from company career pages and employers who post here; apply links go to the employer. Case studies and news link to their publishers; summaries are our own. <a href="/blog">Blog</a> · <a href="/login">Sign in</a></p>
   </div>
 </footer>
 
