@@ -41,7 +41,7 @@ function Login() {
           <label>Email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.in" /></label>
           <div className="row">
             <button className="btn" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Email me a sign-in link"}</button>
-            <button className="btn soft" type="button" onClick={google}>Continue with Google</button>
+            {process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "on" && <button className="btn soft" type="button" onClick={google}>Continue with Google</button>}
           </div>
           {state === "error" && <div className="note err">{msg}</div>}
         </form>
