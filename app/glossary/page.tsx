@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CATEGORIES, TERMS } from "@/lib/glossary";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import Filter, { type Item } from "./Filter";
+import { ogImages } from "@/lib/og";
 
 const title = `Marketing glossary for freshers: ${TERMS.length} terms explained`;
 const description =
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/glossary" },
-  openGraph: { title, description, url: "/glossary", type: "website" },
+  openGraph: { title, description, url: "/glossary", type: "website", images: ogImages(title, "Marketing glossary") },
 };
 
 export default function GlossaryPage() {

@@ -17,9 +17,9 @@ type Raw = {
 };
 
 const MARKETING = /\b(marketing|marketer|growth|brand|branding|content|seo|sem|social media|performance|crm|campaigns?|communications?|pr|public relations|community|demand gen(eration)?|copywrit\w*|influencer|lifecycle|retention|e-?mail|acquisition|media buy\w*|paid (media|social|search)|go-to-market|gtm|creator|partnerships)\b/i;
-const NOT_MARKETING = /\b(engineer\w*|developer|scientist|designer|architect|account executive|sales development|business development representative|sdr|bdr|recruit\w*|talent|finance|accountant|legal|counsel|security|devops|support engineer|customer success manager|product manager|data engineer)\b/i;
+const NOT_MARKETING = /\b(sdet|sde|testing|tester|qa|audit\w*|engineer\w*|developer|scientist|designer|architect|account executive|sales development|business development representative|sdr|bdr|recruit\w*|talent|finance|accountant|legal|counsel|security|devops|support engineer|customer success manager|product manager|data engineer)\b/i;
 const SOFT_MARKETING = /\b(associate|executive|specialist|coordinator|manager|analyst|intern|trainee|strategist|creator|writer|editor)\b/i;
-const OTHER_ROLES = /\b(sales|executive assistant|customer support|support agent|customer service|financial analyst|admin\w*|operations & admin|chat specialist|program manager|gtm operations|sales performance|account management|partner solutions|technical program|cst|escalations?|support|product management|program management|product design\w*|video editor|community & belonging|business development|business management|virtual assistant|pooling|lending partnerships)\b/i;
+const OTHER_ROLES = /\b(sales|executive assistant|customer support|support agent|customer service|financial analyst|admin\w*|operations & admin|chat specialist|program manager|gtm operations|sales performance|account management|partner solutions|technical program|cst|escalations?|support|product management|program management|product design\w*|video editor|community & belonging|business development|business management|virtual assistant|pooling|lending partnerships|bank partnerships|graphic|presentation design|proposal)\b/i;
 // Titles that name a region an Indian applicant can't work from.
 const OTHER_REGION = /\b(germany|france|latam|emea|us hours|east or central us|north america|uk only|europe only)\b/i;
 const TOO_SENIOR = /\b(director|head|vp|vice president|chief|cmo|principal|general manager|svp|evp)\b/i;
@@ -124,7 +124,9 @@ async function read(src: JobSource): Promise<Raw[]> {
         if (offset + 100 >= (d.totalFound ?? 0)) break;
       }
       // The list has no description: read it only for marketing roles, and skip roles filed under Sales.
-      const wanted = list.filter((j) => j.function?.label !== "Sales" && isMarketing(j.name ?? "", j.function?.label ?? "")).slice(0, src.max ?? 40);
+      // SmartRecruiters keeps very old postings live: only take ones released in the last 120 days.
+      const fresh = (j: Any) => !j.releasedDate || Date.now() - Date.parse(j.releasedDate) < 120 * 864e5;
+      const wanted = list.filter((j) => fresh(j) && j.function?.label !== "Sales" && isMarketing(j.name ?? "", j.function?.label ?? "")).slice(0, src.max ?? 40);
       return Promise.all(wanted.map(async (j): Promise<Raw> => {
         let html = "", url = `https://jobs.smartrecruiters.com/${src.slug}/${j.id}`;
         try {

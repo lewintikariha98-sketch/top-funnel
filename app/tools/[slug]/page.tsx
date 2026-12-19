@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS, toolBySlug, toolPath } from "@/lib/tools";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
+import { ogImages } from "@/lib/og";
 import { WIDGETS } from "../widgets";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -14,12 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = toolBySlug((await params).slug);
   if (!t) return {};
   const url = toolPath(t.slug);
-  const title = `Free ${t.name.charAt(0).toLowerCase() + t.name.slice(1)}`;
+  // Keep acronyms like CAC, NPS and FAQ in capitals; lowercase ordinary first words.
+  const lead = /^[A-Z]{2}/.test(t.name) ? t.name : t.name.charAt(0).toLowerCase() + t.name.slice(1);
+  const title = `Free ${lead}`;
   return {
     title: { absolute: `${title} | ${SITE_NAME}` },
     description: t.description,
     alternates: { canonical: url },
-    openGraph: { title, description: t.description, url, type: "website" },
+    openGraph: { title, description: t.description, url, type: "website", images: ogImages(title, "Free marketing tool") },
   };
 }
 

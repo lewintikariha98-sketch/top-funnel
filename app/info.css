@@ -1,0 +1,10 @@
+/* Shared by /about, /privacy, /terms, /contact and the 404 page. Classes start with .in- */
+.in-doc h2{font-size:21px;margin:34px 0 10px}
+.in-doc p,.in-doc li{color:#2f2e36}
+.in-doc ul{padding-left:20px;display:grid;gap:8px;margin:0 0 14px}
+.in-doc .muted{margin-top:-4px}
+.in-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.in-grid a{display:grid;gap:4px;height:100%;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none}
+.in-grid a:hover{box-shadow:0 0 0 1px #cfcbc2}
+.in-grid b{font-size:16px}
+.in-grid span{font-size:14px;color:var(--mute)}

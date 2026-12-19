@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TOOLS, TOOL_CATEGORIES, toolPath } from "@/lib/tools";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
+import { ogImages } from "@/lib/og";
 
 const title = "Free marketing tools for students and freshers";
-const description = "Free browser tools for marketing students in India: UTM builder, ad metrics and ROAS calculators, SERP preview, A/B test calculator, caption formatter, funnel planner and campaign brief template.";
+const description = "Free browser tools for marketing students in India: UTM builder, ad metrics, ROAS, CAC and LTV calculators, budget planner, content calendar, meta tag and FAQ schema generators, engagement rate, NPS and more.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | ${SITE_NAME}` },
   description,
   alternates: { canonical: "/tools" },
-  openGraph: { title, description, url: "/tools", type: "website" },
+  openGraph: { title, description, url: "/tools", type: "website", images: ogImages("Free marketing tools for students", "Top Funnel tools") },
 };
 
 export default function ToolsIndex() {

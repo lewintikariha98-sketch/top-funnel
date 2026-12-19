@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import { LINK_KEYS, LINK_LABELS, portfolioPath, prettyUrl, publishedPortfolio } from "@/lib/portfolio";
 import "../../portfolio/portfolio.css";
+import { ogImages } from "@/lib/og";
 
 export const revalidate = 300;
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${title} | ${SITE_NAME}` },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "profile" },
+    openGraph: { title, description, url, type: "profile", images: ogImages(title, "Marketing portfolio") },
   };
 }
 

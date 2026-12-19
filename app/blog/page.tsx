@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { POSTS } from "@/lib/blog-posts";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
+import { ogImages } from "@/lib/og";
 
 const title = "Marketing career blog for freshers in India";
 const description = "Practical guides for marketing freshers in India: getting a first job, CVs, interviews, portfolios, remote roles and which certifications are worth it.";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | ${SITE_NAME}` },
   description,
   alternates: { canonical: "/blog" },
-  openGraph: { title, description, url: "/blog", type: "website" },
+  openGraph: { title, description, url: "/blog", type: "website", images: ogImages(title, "Blog") },
 };
 
 const day = (d: string) => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

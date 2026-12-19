@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/seo";
 import { Editor } from "./Editor";
+import { ogImages } from "@/lib/og";
 
 const title = "Build your marketing portfolio";
 const description =
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | ${SITE_NAME}` },
   description,
   alternates: { canonical: "/portfolio" },
-  openGraph: { title, description, url: "/portfolio", type: "website" },
+  openGraph: { title, description, url: "/portfolio", type: "website", images: ogImages(title, "Portfolio builder") },
 };
 
 export default function PortfolioPage() {

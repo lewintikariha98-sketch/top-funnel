@@ -4,6 +4,7 @@ import { MUSTS, ROLES, withArticle } from "@/lib/career-data";
 import { GUIDES } from "@/lib/career-guides";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import { easeClass } from "./ease";
+import { ogImages } from "@/lib/og";
 
 const title = "Marketing careers in India for freshers: 10 roles compared";
 const description =
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/careers" },
-  openGraph: { title, description, url: "/careers", type: "website" },
+  openGraph: { title, description, url: "/careers", type: "website", images: ogImages(title, "Career guides") },
 };
 
 export default function CareersPage() {

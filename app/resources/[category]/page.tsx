@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LAST_REVIEWED, LAST_REVIEWED_LABEL, RESOURCES, categoryBySlug, isInternal } from "@/lib/resources";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import { ResourceCard } from "../ResourceCard";
+import { ogImages } from "@/lib/og";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${c.title} | ${SITE_NAME}` },
     description: c.description,
     alternates: { canonical: url },
-    openGraph: { title: c.title, description: c.description, url, type: "article" },
+    openGraph: { title: c.title, description: c.description, url, type: "article", images: ogImages(c.title, "Resource library") },
   };
 }
 

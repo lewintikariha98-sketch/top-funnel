@@ -35,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav>
             <a href="/jobs">Jobs</a>
             <a href="/tools">Tools</a>
+            <a href="/ai">AI</a>
             <a href="/resources">Resources</a>
             <a href="/portfolio">Portfolio</a>
             <a href="/blog">Blog</a>
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/cv-templates">CV templates</a>
               <a href="/portfolio">Build your portfolio</a>
               <a href="/talent">Students open to work</a>
+              <a href="/use-cases">Plans for your situation</a>
             </div>
             <div>
               <h2>Learn</h2>
@@ -61,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <h2>Do the work</h2>
               <a href="/tools">Free marketing tools</a>
+              <a href="/ai">AI and automation</a>
+              <a href="/ai/prompts">Prompt library</a>
               <a href="/resources">Resource library</a>
               <a href="/#read">Case studies and news</a>
             </div>
@@ -68,6 +72,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <h2>Hiring?</h2>
               <a href="/post-job">Post a job for free</a>
               <a href="/talent">Find marketing freshers</a>
+              <a href="/use-cases/for-employers-and-startups">How to hire freshers</a>
+            </div>
+            <div>
+              <h2>Top Funnel</h2>
+              <a href="/about">About</a>
+              <a href="/contact">Contact</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
             </div>
           </div>
           <p className="muted">Top Funnel: the free home for marketing students and freshers in India.</p>

@@ -3,17 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, postBySlug } from "@/lib/blog-posts";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
+import { ogImages } from "@/lib/og";
+import { linkName } from "@/lib/link-names";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => POSTS.map((p) => ({ slug: p.slug }));
-
-const LINK_NAMES: Record<string, string> = { "/jobs": "Live marketing jobs", "/cv-templates": "Free CV templates", "/careers": "Marketing career guides" };
-const linkName = (path: string) =>
-  LINK_NAMES[path] ??
-  (path.startsWith("/careers/") ? `How to become a ${path.slice(9).replace(/-/g, " ")}` : path.startsWith("/cv-templates/") ? `${path.slice(14).replace(/-/g, " ")} CV template` : path)
-    .replace(/\bseo\b/gi, "SEO").replace(/\bcrm\b/gi, "CRM").replace(/^./, (c) => c.toUpperCase());
 
 const day = (d: string) => new Date(d + "T00:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
@@ -25,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.title} | ${SITE_NAME}` },
     description: p.description,
     alternates: { canonical: url },
-    openGraph: { title: p.title, description: p.description, url, type: "article", publishedTime: p.date },
+    openGraph: { title: p.title, description: p.description, url, type: "article", publishedTime: p.date, images: ogImages(p.title, "Top Funnel blog") },
   };
 }
 

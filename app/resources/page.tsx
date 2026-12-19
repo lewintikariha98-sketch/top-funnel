@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LAST_REVIEWED, LAST_REVIEWED_LABEL, RESOURCES, isInternal } from "@/lib/resources";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import { Filter } from "./Filter";
+import { ogImages } from "@/lib/og";
 
 const title = "Free marketing tools, courses and resources for students in India";
 const description =
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | ${SITE_NAME}` },
   description,
   alternates: { canonical: "/resources" },
-  openGraph: { title, description, url: "/resources", type: "website" },
+  openGraph: { title, description, url: "/resources", type: "website", images: ogImages(title, "Resource library") },
 };
 
 export default function ResourcesPage() {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_NAME } from "@/lib/seo";
 import { EXPERIENCE, ROLES, portfolioPath, talentDirectory } from "@/lib/portfolio";
 import "../portfolio/portfolio.css";
+import { ogImages } from "@/lib/og";
 
 const title = "Marketing students and freshers open to work";
 const description =
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | ${SITE_NAME}` },
   description,
   alternates: { canonical: "/talent" },
-  openGraph: { title, description, url: "/talent", type: "website" },
+  openGraph: { title, description, url: "/talent", type: "website", images: ogImages(title, "Open to work") },
 };
 
 type Props = { searchParams: Promise<{ role?: string | string[]; experience?: string | string[] }> };

@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { boardOf } from "@/lib/import/sources";
 import { SITE, approvedJob, isOpen, jobPath, jobPostingLd, ldJson } from "@/lib/seo";
 import { ApplyLink } from "../ApplyLink";
+import { ogImages } from "@/lib/og";
 
 export const revalidate = 300;
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: jobPath(j) },
-    openGraph: { title, description, url: jobPath(j), type: "website" },
+    openGraph: { title, description, url: jobPath(j), type: "website", images: ogImages(title, "Marketing job") },
     robots: isOpen(j) ? undefined : { index: false },
   };
 }

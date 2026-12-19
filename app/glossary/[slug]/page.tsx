@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TERMS, TOOL_NAMES, termBySlug } from "@/lib/glossary";
 import { CASES } from "@/lib/practice";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
+import { ogImages } from "@/lib/og";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description: t.short,
     alternates: { canonical: url },
-    openGraph: { title, description: t.short, url, type: "article" },
+    openGraph: { title, description: t.short, url, type: "article", images: ogImages(title, "Marketing glossary") },
   };
 }
 

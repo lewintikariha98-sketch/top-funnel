@@ -5,6 +5,7 @@ import { termBySlug } from "@/lib/glossary";
 import { CASES, caseBySlug } from "@/lib/practice";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import PracticeMode from "./PracticeMode";
+import { ogImages } from "@/lib/og";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
+    openGraph: { title, description, url, type: "article", images: ogImages(title, "Practice case") },
   };
 }
 

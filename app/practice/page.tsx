@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CASES, LEVELS, ROLES } from "@/lib/practice";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import CaseFilter, { type CaseItem } from "./CaseFilter";
+import { ogImages } from "@/lib/og";
 
 const title = "Marketing interview case practice for freshers";
 const description = `${CASES.length} realistic marketing case briefs and take-home assignments for freshers, with a timer, hints, a framework, what interviewers look for and a sample answer outline.`;
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "/practice" },
-  openGraph: { title, description, url: "/practice", type: "website" },
+  openGraph: { title, description, url: "/practice", type: "website", images: ogImages(title, "Practice cases") },
 };
 
 export default function PracticePage() {

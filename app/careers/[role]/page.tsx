@@ -5,6 +5,7 @@ import { MUSTS, ROLES, STAGES, TIER, roleBySlug, withArticle, ytHindiURL, ytURL 
 import { GUIDES } from "@/lib/career-guides";
 import { SITE, SITE_NAME, ldJson } from "@/lib/seo";
 import { easeClass } from "../ease";
+import { ogImages } from "@/lib/og";
 
 type Props = { params: Promise<{ role: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
+    openGraph: { title, description, url, type: "article", images: ogImages(title, "Career guide") },
   };
 }
 
